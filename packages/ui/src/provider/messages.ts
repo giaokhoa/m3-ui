@@ -20,6 +20,7 @@ export const defaultMessages = {
     invalidRange: 'End date must be on or after start date.',
   },
   timePicker: {
+    selectField: 'Hour or minute',
     hour: 'Hour',
     minute: 'Minute',
     hourDial: 'Hour dial',

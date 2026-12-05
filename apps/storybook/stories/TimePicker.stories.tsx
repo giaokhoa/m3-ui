@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { TimeInput, TimePicker, TimeScroll, UIProvider, type TimeInputDraftValue, type TimeOfDay } from '@m3-ui/ui';
+import { TimeInput, TimePicker, TimeScroll, TextButton, UIProvider, type TimeInputDraftValue, type TimeOfDay } from '@m3-ui/ui';
 
 const meta = {
   title: 'Components/TimePicker',
@@ -170,3 +170,56 @@ function ExternalUpdateExample() {
 }
 
 export const ExternalUpdates: Story = { render: () => <ExternalUpdateExample /> };
+
+function UncontainedScrollDemo({ is24Hour = false, disabled = false }: { is24Hour?: boolean; disabled?: boolean }) {
+  const [value, setValue] = useState<TimeOfDay>({ hour: 10, minute: 30 });
+  const [inputMode, setInputMode] = useState(false);
+  return (
+    <div>
+      {inputMode ? (
+        <TimeInput variant="vibrant" value={value} onChange={setValue} is24Hour={is24Hour} />
+      ) : (
+        <TimeScroll
+          value={value}
+          onChange={setValue}
+          is24Hour={is24Hour}
+          disabled={disabled}
+          toggle={<TextButton aria-label="Use text input" onPress={() => setInputMode(true)}>Input</TextButton>}
+        />
+      )}
+      <output data-testid="uncontained-time">{value.hour}:{value.minute}</output>
+    </div>
+  );
+}
+
+export const ScrollUncontained: Story = { render: () => <UncontainedScrollDemo /> };
+export const ScrollUncontainedTwentyFourHour: Story = { render: () => <UncontainedScrollDemo is24Hour /> };
+export const ScrollUncontainedRtl: Story = {
+  render: () => <UIProvider locale="ar-EG"><UncontainedScrollDemo /></UIProvider>,
+};
+export const ScrollUncontainedDisabled: Story = { render: () => <UncontainedScrollDemo disabled /> };
+
+function SelectionDemo() {
+  const [selection, setSelection] = useState<'hour' | 'minute'>('minute');
+  const [changes, setChanges] = useState<string[]>([]);
+  return (
+    <div>
+      <TimePicker
+        is24Hour
+        selection={selection}
+        onSelectionChange={(next) => { setSelection(next); setChanges((previous) => [...previous, next]); }}
+      />
+      <button type="button" onClick={() => setSelection('hour')}>Select hour externally</button>
+      <output data-testid="selection-changes">{changes.join(',')}</output>
+    </div>
+  );
+}
+export const ControlledSelection: Story = { render: () => <SelectionDemo /> };
+
+export const LocalizedSelection: Story = {
+  render: () => (
+    <UIProvider locale="ar-EG" messages={{ timePicker: { selectField: 'حدد الحقل', hour: 'ساعة', minute: 'دقيقة' } }}>
+      <TimePicker layout="vertical" defaultValue={{ hour: 8, minute: 10 }} />
+    </UIProvider>
+  ),
+};
