@@ -15,7 +15,7 @@ interface SwitchDragAreaProps
 }
 
 interface DragSession {
-  cancel: () => void;
+  cancel: (event?: Event) => void;
   dispose: () => void;
 }
 
@@ -36,7 +36,11 @@ export function SwitchDragArea({
     if (isDisabled || isReadOnly) session.current?.cancel();
   }, [state, isDisabled, isReadOnly]);
 
-  useEffect(() => () => session.current?.dispose(), []);
+  useEffect(() => () => {
+    const active = session.current;
+    session.current = null;
+    active?.dispose();
+  }, []);
 
   function onPointerDown(event: ReactPointerEvent<HTMLSpanElement>) {
     if (isDisabled || isReadOnly || event.button !== 0 || !event.isPrimary) return;
@@ -89,7 +93,7 @@ export function SwitchDragArea({
     }
 
     function cancel(event?: Event) {
-      if (event instanceof PointerEvent && event.pointerId !== pointerId) return;
+      if (event && 'pointerId' in event && event.pointerId !== pointerId) return;
       finish(false);
     }
 
@@ -130,7 +134,9 @@ export function SwitchDragArea({
       data-dragging={progress !== undefined || undefined}
       style={progress === undefined ? undefined : { '--_switch-drag-progress': progress } as CSSProperties}
       onPointerDown={onPointerDown}
-      onLostPointerCapture={() => session.current?.cancel()}
+      onLostPointerCapture={(event) => {
+        if (event.target === event.currentTarget) session.current?.cancel(event.nativeEvent);
+      }}
       onClickCapture={(event) => {
         if (!suppressClick.current) return;
         suppressClick.current = false;

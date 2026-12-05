@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Switch, ThemeProvider } from '@m3-ui/ui';
+import { useState } from 'react';
+import { Switch, ThemeProvider, UIProvider } from '@m3-ui/ui';
 
 const meta = {
   title: 'Components/Switch',
@@ -151,6 +152,57 @@ export const ThemeMatrix: Story = {
         <h3>Dynamic dark · #B3261E</h3>
         <StateSet />
       </ThemeProvider>
+    </div>
+  ),
+};
+
+function DragExamples() {
+  const [selected, setSelected] = useState(false);
+  const [controlledChanges, setControlledChanges] = useState(0);
+  const [nativeChanges, setNativeChanges] = useState(0);
+  const [disabled, setDisabled] = useState(false);
+  const [readOnly, setReadOnly] = useState(false);
+  return (
+    <div className="storybook-center">
+      <div style={{ display: 'grid', gap: 16 }}>
+        <p>Drag the thumb horizontally, or click the switch and use Space.</p>
+        <Switch isSelected={selected} onChange={(next) => {
+          setSelected(next);
+          setControlledChanges((count) => count + 1);
+        }}>Controlled</Switch>
+        <output aria-label="Controlled changes">{controlledChanges}</output>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button type="button" onClick={() => setSelected(true)}>Select externally</button>
+          <button type="button" onClick={() => setSelected(false)}>Clear externally</button>
+        </div>
+        <Switch isSelected={false} onChange={() => {}}>Rejected update</Switch>
+        <form aria-label="Switch form">
+          <Switch name="notifications" value="enabled"
+            onChange={() => setNativeChanges((count) => count + 1)}>Native form</Switch>
+          <output aria-label="Native changes">{nativeChanges}</output>
+          <button type="reset">Reset form</button>
+        </form>
+        <Switch isDisabled={disabled} isReadOnly={readOnly}>Availability</Switch>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button type="button" onClick={() => setDisabled((value) => !value)}>Toggle disabled</button>
+          <button type="button" onClick={() => setReadOnly((value) => !value)}>Toggle read-only</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export const Dragging: Story = {
+  render: () => <DragExamples />,
+};
+
+export const MotionAndDirection: Story = {
+  render: () => (
+    <div className="storybook-center" style={{ display: 'grid', gap: 24 }}>
+      <UIProvider motion="auto"><Switch>Auto motion</Switch></UIProvider>
+      <UIProvider motion="reduced"><Switch>Reduced motion</Switch></UIProvider>
+      <UIProvider motion="full"><Switch>Full motion</Switch></UIProvider>
+      <UIProvider locale="ar-EG" motion="full"><Switch>RTL switch</Switch></UIProvider>
     </div>
   ),
 };
