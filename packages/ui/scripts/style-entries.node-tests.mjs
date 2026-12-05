@@ -154,3 +154,12 @@ test('every modular artifact contains its transitive source CSS', () => {
     }
   }
 });
+
+
+test('navigation suite closure contains only the navigation families it composes', () => {
+  const sources = styleEntries['navigation-suite-scaffold'];
+  assert.ok(sources.some((source) => source.includes('NavigationBar/navigation-bar.css')));
+  assert.ok(sources.some((source) => source.includes('NavigationDrawer/navigation-drawer.css')));
+  assert.ok(sources.some((source) => source.includes('WideNavigationRail/wide-navigation-rail.css')));
+  assert.equal(sources.some((source) => /DatePicker|TimePicker|Carousel|TextField/.test(source)), false);
+});
