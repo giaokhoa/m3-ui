@@ -81,23 +81,23 @@ test.describe('Material 3 BottomSheet browser contract', () => {
     expectClose(barBox?.height, 4);
     expectClose(
       sheetBox?.y,
-      (stageBox?.y ?? 0) + (stageBox?.height ?? 0) / 2,
+      (stageBox?.y ?? 0) + (stageBox?.height ?? 0) - (sheetBox?.height ?? 0) / 2,
     );
     await expect(sheet).toHaveAttribute('data-state', 'partially-expanded');
   });
 
-  test('deterministic partial anchor converges to Expanded for a short sheet', async ({
+  test('a short sheet exposes half its content while remaining PartiallyExpanded', async ({
     page,
   }) => {
     await openStory(page, 'components-bottomsheet--short-content');
     const stage = page.getByTestId('bottom-sheet-stage');
     const sheet = page.getByTestId('bottom-sheet-short');
-    await expect(sheet).toHaveAttribute('data-state', 'expanded');
+    await expect(sheet).toHaveAttribute('data-state', 'partially-expanded');
     const stageBox = await stage.boundingBox();
     const sheetBox = await sheet.boundingBox();
 
     expectClose(
-      (sheetBox?.y ?? 0) + (sheetBox?.height ?? 0),
+      (sheetBox?.y ?? 0) + (sheetBox?.height ?? 0) / 2,
       (stageBox?.y ?? 0) + (stageBox?.height ?? 0),
     );
     expect((sheetBox?.height ?? 0) < (stageBox?.height ?? 0) / 2).toBe(true);

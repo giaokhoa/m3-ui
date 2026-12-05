@@ -18,6 +18,7 @@
   flex: none;
   align-items: center;
   justify-content: center;
+  touch-action: pan-y;
 }
 
 .switch__track {
@@ -40,20 +41,24 @@
   position: absolute;
   z-index: 1;
   inset-block-start: 50%;
-  inset-inline-start: var(--_switch-unchecked-thumb-offset);
+  inset-inline-start: calc(var(--_switch-track-height) / 2);
   inline-size: var(--_switch-unchecked-thumb-size);
   block-size: var(--_switch-unchecked-thumb-size);
-  transform: translateY(-50%);
+  transform: translate(-50%, -50%);
   transition: var(--m3-motion-transition, inset-inline-start var(--_switch-geometry-duration) var(--_switch-geometry-easing),
     inline-size var(--_switch-geometry-duration) var(--_switch-geometry-easing),
     block-size var(--_switch-geometry-duration) var(--_switch-geometry-easing));
+}
+
+.switch__thumb-shell:dir(rtl) {
+  transform: translate(50%, -50%);
 }
 
 .switch__state-layer {
   position: absolute;
   z-index: 0;
   inset-block-start: 50%;
-  inset-inline-start: 50%;
+  left: 50%;
   inline-size: var(--_switch-state-layer-size);
   block-size: var(--_switch-state-layer-size);
   border-radius: 50%;
@@ -91,7 +96,6 @@
 }
 
 .switch[data-has-thumb-content]:not([data-selected]) .switch__thumb-shell {
-  inset-inline-start: var(--_switch-content-thumb-offset);
   inline-size: var(--_switch-checked-thumb-size);
   block-size: var(--_switch-checked-thumb-size);
 }
@@ -103,7 +107,7 @@
 }
 
 .switch[data-selected] .switch__thumb-shell {
-  inset-inline-start: var(--_switch-checked-thumb-offset);
+  inset-inline-start: calc(var(--_switch-track-width) - var(--_switch-track-height) / 2);
   inline-size: var(--_switch-checked-thumb-size);
   block-size: var(--_switch-checked-thumb-size);
 }
@@ -113,19 +117,19 @@
   color: var(--_switch-checked-icon-color);
 }
 
-/* ThumbNode uses SnapSpec while pressed. Release returns through FastSpatial. */
-.switch[data-pressed] .switch__thumb-shell {
+/* Both press and release animate; the center stays fixed while the thumb grows. */
+.switch[data-pressed] .switch__thumb-shell,
+.switch__control-slot[data-dragging] .switch__thumb-shell {
   inline-size: var(--_switch-pressed-thumb-size);
   block-size: var(--_switch-pressed-thumb-size);
-  transition: none;
 }
 
-.switch[data-pressed]:not([data-selected]) .switch__thumb-shell {
-  inset-inline-start: var(--_switch-pressed-unchecked-thumb-offset);
-}
-
-.switch[data-pressed][data-selected] .switch__thumb-shell {
-  inset-inline-start: var(--_switch-pressed-checked-thumb-offset);
+/* Pointer position follows the drag immediately; only the thumb size interpolates. */
+.switch__control-slot[data-dragging] .switch__thumb-shell {
+  inset-inline-start: calc(var(--_switch-track-height) / 2 +
+    var(--_switch-drag-progress) * (var(--_switch-track-width) - var(--_switch-track-height)));
+  transition: var(--m3-motion-transition, inline-size var(--_switch-geometry-duration) var(--_switch-geometry-easing),
+    block-size var(--_switch-geometry-duration) var(--_switch-geometry-easing));
 }
 
 .switch[data-disabled] {

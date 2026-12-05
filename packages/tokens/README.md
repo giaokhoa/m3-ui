@@ -230,7 +230,7 @@ Not every source can honestly use commit-based freshness semantics. `scripts/sou
 - **Figma Material 3 Design Kit:** track the explicit kit `version` and `releasedAt` already recorded in the source registry. Re-review when maintainers intentionally confirm a newer kit version is available, and during the same periodic Material evidence review. Do not claim an unavailable Figma API gives authoritative latest-version freshness.
 - **Material Components Android and Flutter:** these are corroborating implementation references, not active scheduled monitors in the current freshness contract because they have no `freshness` scopes. Refresh them on demand when the semantic area they corroborate is being audited or when other reviewed evidence exposes a discrepancy worth cross-checking.
 
-The JSON report includes a separate `referenceEvidence` section, and the Actions summary renders its status next to the Git report. Evidence older than 90 days is overdue. An unsuccessful latest-version check stays `unverified`, retains `lastVerifiedAt`, and can also be overdue; it never turns an old Figma snapshot into new evidence. Missing, impossible or future dates are `invalid`; unreadable evidence is `unavailable`. These reference statuses do not redefine the Git exit codes above.
+The JSON report includes a separate `referenceEvidence` section, and the Actions summary renders its status next to the Git report. Evidence older than 90 days is overdue. An unsuccessful latest-version check stays `unverified`, retains `lastVerifiedAt`, and can also be overdue; it never turns an old Figma snapshot into new evidence. A pinned kit version that differs from the verified snapshot also remains `unverified`. Missing, impossible or future dates are `invalid`; unreadable evidence is `unavailable`. These reference statuses do not redefine the Git exit codes above.
 
 The current manual review is [the December 2026 reference review](audit/material-reference-review-2026-12-05.json). It records the official content endpoints, response hashes, scope and decisions for the ten normative page references. Textual guidance was accessible through the site's public content endpoints; embedded numeric tables were not extracted. Figma's official Community page returned HTTP 403, so kit 1.25 remains a verified August snapshot with an unverified latest release. When conducting the next review, add a new dated record, update the CLI's review-file reference and the actually verified dates, and preserve old evidence.
 
@@ -247,6 +247,16 @@ node packages/ui/scripts/audit-material-color.mjs /path/to/material-color-utilit
 The command verifies the exact clean upstream revision and installed package version, bundles the same public helper with each library using the existing Vite dependency, and emits JSON to stdout. All build output is temporary and cleaned up. It does not edit the source checkout, canonical DTCG or the repository. A nonzero exit reports differences or invalid prerequisites; capturing a new evidence record is an intentional review action.
 
 If policy later promotes another Git-backed source to active monitoring, add an explicit path/module-aware `freshness` scope and deterministic tests first; do not infer active monitoring from the mere presence of a repository URL.
+
+## December 2026 Compose source review
+
+The current reviewed corpus contains 132 token files (18 foundation and 114 component files). The source-file coverage report classifies 131 as reconciled and explicitly excludes the internal `MeasurementTokens` alias scale; no files are pending. This denominator does not claim one-to-one Kotlin declaration or public API parity.
+
+`audit/compose-token-refresh-2026-12-05.json` records every exact source hash and semantic disposition. `pnpm audit:compose-refresh` verifies all 132 source hashes and independently compares all 166 declarations from the 12 added component files with existing canonical semantics. Run it with `pnpm inventory:compose` and `pnpm coverage:compose:complete` when reviewing this generation. Audit inputs never become Style Dictionary inputs.
+
+The separate official typography rounding correction changes three canonical baseline tracking values. `audit/typography-resolution-2026-12-05.json` records the new evidence and the remaining emphasized weight discrepancy; the earlier September review remains immutable. Current provenance uses the new pin, while dated source-drift and reconciliation records retain the revision they actually reviewed.
+
+The strict cross-source drift audit distinguishes current observations from the seven immutable September component manifests in `audit/historical-drift-manifests.json`. Each historical exception records its original source revision and SHA-256; changed or missing historical files fail the gate. Unregistered files and current foundation evidence still require the active source pin. This preserves evidence without hiding newly stale observations.
 
 ## Related implementation docs
 

@@ -25,4 +25,10 @@ The token lane owns the Compose source re-pin to `b31421bc22fc24b2f987f9858e397c
 
 ## Completion evidence
 
-Implementation and exact verification results will be appended after the public contracts above are exercised. External content that cannot be accessed remains explicitly unverified.
+The real [Actions run on integrated commit cc0a64a](https://github.com/giaokhoa/m3-ui/actions/runs/47491283242) completed successfully: all eight monitored scopes are current, with zero newer scopes and zero unavailable results. The workflow uses Node directly and has no workspace dependency installation step. Deterministic CLI tests run from a temporary directory without `node_modules`, including unavailable reference evidence and malformed configuration cases.
+
+`material-reference-review-2026-12-05.json` records the public normative content retrieved from Material's own versioned JSON content service. Eight documents cover the ten monitored URLs. Their exact hashes and review boundaries are recorded; embedded typography numeric tables were not extracted and are not claimed as new direct evidence. Typography values instead use the separately reviewed upstream correction in #480.
+
+The same review preserves Figma kit 1.25 and its August 23 verification. The December 5 access attempt returned HTTP 403, so it reports unverified/overdue and leaves the original verification date intact. The reference status remains `attention-required` even when all Git scopes are current. A mismatched pinned kit version is also unverified rather than borrowing an older snapshot's verification.
+
+`material-color-review-2026-12-05.json` records the reproducible comparison of the installed MCU 0.4.0 against reviewed TypeScript source `fac5217ed82f8e9674d4b23e590afd33862fcd2b`. Running the same public `createDynamicColorScheme` path for ten seeds, two modes and five contrast values compared 4,900 role values with zero differences. `packages/ui/scripts/audit-material-color.mjs` reproduces this against a clean checkout at the exact pin. It verifies the current 2021-spec public scheme; it makes no claim for newer opt-in spec variants, watch platforms, quantization, or APIs the library does not consume. No dependency upgrade is needed for the observed color behavior.

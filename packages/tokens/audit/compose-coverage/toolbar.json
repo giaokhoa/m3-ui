@@ -1,1 +1,1 @@
-{"family":"toolbar","status":"reconciled","sources":["DockedToolbarTokens.kt","FloatingToolbarTokens.kt"],"canonical":["tokens/component/surface-controls.json"]}
+{"family":"toolbar","status":"reconciled","sources":["DockedToolbarTokens.kt","FloatingToolbarTokens.kt","FloatingToolbarFabTokens.kt","StandardToolbarTokens.kt","VibrantToolbarTokens.kt"],"canonical":["tokens/component/surface-controls.json","tokens/component/toolbar-web-current.json"]}

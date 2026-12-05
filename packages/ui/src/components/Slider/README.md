@@ -22,7 +22,7 @@ Semantic colors alias `color.role.*`, so `ThemeProvider sourceColor` updates Sli
 
 Pinned references:
 
-- AndroidX Compose Material3 runtime review: `b31421bc22fc24b2f987f9858e397c2d426ee1b8`.
+- AndroidX Compose Material3 `Slider.kt` runtime review: `b31421bc22fc24b2f987f9858e397c2d426ee1b8`.
 - Material Web public slider adapter: `cac97678831d48d4eb4a606ca50f92673a1dc20c`.
 - Material Web generated tokens: 34.0.21.
 - Material Web labs track-icon contract: `7513f667486a2d37e089779d10ada87f6516e1ec`.

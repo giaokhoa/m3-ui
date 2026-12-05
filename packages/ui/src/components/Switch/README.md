@@ -1,12 +1,14 @@
 # Switch parity notes
 
-The React Switch ports the Material 3 Compose runtime contract while React Aria Components owns native web switch semantics, form behavior and keyboard interaction.
+The React Switch follows the Material 3 Compose visual and selection contract while React Aria Components owns native switch semantics, controlled/uncontrolled state, form behavior, keyboard interaction and normalized press events.
 
 ## Pinned AndroidX baseline
 
 - Repository: `https://android.googlesource.com/platform/frameworks/support`
-- Revision: `160825094a81825468a95b115bfb1b541e549856`
+- Revision: `b31421bc22fc24b2f987f9858e397c2d426ee1b8`
 - Module: `compose/material3/material3`
+- [Drag and animated press change](https://github.com/androidx/androidx/commit/fe454c7f8a2b54027679854b6238683a4f81a555)
+- [Click handling and animation reversal correction](https://github.com/androidx/androidx/commit/02d69c659693e30564c4cd13b22c86e48ff11dd0)
 
 ### Source files
 
@@ -15,42 +17,51 @@ The React Switch ports the Material 3 Compose runtime contract while React Aria 
 - `src/androidDeviceTest/kotlin/androidx/compose/material3/SwitchTest.kt`
 - `src/androidDeviceTest/kotlin/androidx/compose/material3/SwitchScreenshotTest.kt`
 
-## Ported runtime contract
+## Geometry and motion
 
-- visual track: 52 × 32px, full shape, 2px outline;
-- interactive minimum: 48px, producing a 52 × 48px default web interaction box;
-- thumb state layer: 40px;
-- unchecked thumb: 16px;
-- checked thumb: 24px;
-- thumb with content: 24px even when unchecked;
-- pressed thumb: 28px;
-- thumb content guidance: 16px;
-- unchecked offsets: 8px without content, 4px with content;
-- checked offset: 24px;
-- pressed offsets snap to 2px unchecked and 22px checked;
-- checked/unchecked and press-release geometry uses the pinned standard `FastSpatial` motion; entering the pressed target snaps immediately, matching `SnapSpec` in `ThumbNode`;
-- logical inline positioning mirrors Compose `placeRelative` in RTL.
+| Part / state | Geometry |
+| --- | --- |
+| Track | 52 × 32px, full shape, 2px outline |
+| Interactive minimum | 48px; the default visual slot is 52 × 48px |
+| Thumb state layer | 40px |
+| Unchecked thumb | 16px; 24px when it contains content |
+| Checked thumb | 24px |
+| Pressed or dragged thumb | 28px |
+| Thumb content guidance | 16px |
+| Thumb centers | 16px unchecked and 36px checked from inline start |
+| Thumb travel | 20px |
 
-`SwitchColors` at the pinned revision resolves track/thumb/border/icon colors only from `enabled × checked`. Generated hover/focus/pressed handle and track colors are not promoted into runtime behavior because `SwitchImpl` does not consume those generated interaction colors.
+These centers produce unchecked offsets of 8px without content or 4px with content, a checked offset of 24px, and pressed offsets of 2px / 22px. CSS positions the center independently of the animated thumb size, matching the current `ThumbNode` measurement contract. Logical positioning mirrors `placeRelative` in RTL, including the centered state layer.
 
-Disabled colors follow `SwitchDefaults.colors`: token colors with opacity are composited over the active `surface` role rather than mixed with transparency. This is especially important for the disabled track, border and thumb on non-Surface page backgrounds.
+Entering and leaving a press, changing selection, and settling a released/canceled drag use generated standard `FastSpatial` timing. Pointer position follows a recognized drag immediately while thumb size continues animating. A new click does not wait for an existing transition to finish; reversing a controlled selection redirects the CSS transition from its currently painted position. `UIProvider` reduced motion removes interpolation while retaining the same final geometry and feedback. Explicit `full` preserves Material timing.
+
+`SwitchColors` resolves track/thumb/border/icon colors only from `enabled × checked`. Generated hover/focus/pressed handle and track colors are not promoted into runtime behavior because `SwitchImpl` does not consume those generated interaction colors. Disabled token colors and opacity are composited over the active `surface` role rather than transparency.
+
+## Dragging and React Aria ownership
+
+Dragging begins on the visual switch slot. The adjacent label retains normal click behavior. The adapter measures the currently painted thumb and track, follows the active primary pointer horizontally, clamps to the two endpoints and captures the pointer once a drag is recognized. It commits through RAC's public render-prop `ToggleState` only when the resulting selection differs from the current authoritative value. The following browser click is canceled so the drag produces one selection request.
+
+Releasing returns geometry to RAC's authoritative selection. This also rolls back a rejected controlled update when the parent does not render again. Pointer cancellation, lost capture, window blur, disabling or making the switch read-only abort the drag without a selection change. Listener and capture cleanup are scoped to the active gesture and unmount. Keyboard and form operations continue through the existing native input.
+
+The official React Aria skill and current [Switch](https://react-aria.adobe.com/Switch) / [useMove](https://react-aria.adobe.com/useMove) capabilities were checked against installed RAC 1.21.1 and React Aria 3.52.1. RAC already supplies the semantic host and selection state. `useMove` does not distinguish pointer cancellation from successful release in `onMoveEnd` and stops pointer-down propagation from a visual child to its semantic parent. The small `SwitchDragArea` therefore owns measured drag geometry and click arbitration only; it does not implement a second press, hover, focus or keyboard engine.
 
 ## Ripple and focus
 
-The thumb owns the normal unbounded Material indication with a fixed 20px radius / 40px state-layer diameter. Hover/focus state ordering follows the latest still-active interaction, as in the shared Material ripple behavior.
+The thumb owns the normal unbounded Material indication with a fixed 20px radius / 40px state-layer diameter. Shared Ripple consumes RAC's current hover/focus state and normalized PressEvents. Simultaneous states follow the repository's web precedence, `disabled > pressed > hovered > focused > default`.
 
-When `ThemeProvider rippleFocus="inset-ring"` is enabled, Compose disables focus indication on the thumb and adds a focus-only indication around the full 52 × 32px track. The web implementation follows the same split using the shared Ripple primitive. Hover and press indication remain on the thumb.
+With `ThemeProvider rippleFocus="inset-ring"`, focus indication moves to the full 52 × 32px track. Hover and press indication stay on the thumb. Drag recognition does not create separate synthetic press events; RAC ends its existing press when it observes the canceled post-drag click or pointer cancellation.
 
-## Web translations and remaining gaps
+## Intentional web translations
 
-- React Aria `Switch` provides role=`switch`, keyboard interaction, controlled/uncontrolled state, form naming and native hidden-input behavior.
-- Visible `children` are a web convenience label; Compose `Switch` itself does not render adjacent text.
-- `thumbContent` is rendered inside the visual control and inherits the Material icon color. The visual control is aria-hidden because the native switch is the semantic source of truth.
-- RAC `isReadOnly` is the closest web state to Compose `onCheckedChange = null`, but it is intentionally not a literal port. Compose removes its toggleable modifier and minimum-interactive enforcement when the callback is null; the web component retains native switch semantics and the normal 52 × 48px interaction layout.
+- RAC `Switch` provides `role="switch"`, controlled/uncontrolled selection, keyboard interaction, form naming, native reset and the hidden input. Its API and semantic host remain unchanged.
+- Visible `children` are a web convenience label; Compose `Switch` does not render adjacent text. `thumbContent` inherits the Material icon color inside the aria-hidden visual control.
+- RAC `isReadOnly` maps the no-change capability of Compose `onCheckedChange = null` while retaining native semantics and the normal 52 × 48px web interaction layout.
+- Drag recognition uses 4 CSS pixels of web gesture slop; vertical touch panning remains available. Release chooses the nearest endpoint at the halfway position. Native Android fling velocity/gesture physics are not ported into a second web gesture framework.
 - `LocalMinimumInteractiveComponentSize` has no public ThemeProvider equivalent yet.
-- Compose itself still has a TODO for swipeable Switch behavior, so no drag gesture is added on the web.
 - Standard Compose springs are sampled into CSS `linear()` curves; custom runtime MotionScheme instances are not dynamically translated.
 
 ## Verification
 
-Unit coverage locks geometry, theme-role mappings, surface compositing and FastSpatial timing. Storybook/Chromium coverage verifies native switch toggling, thumb geometry/offsets, press snap/release motion, disabled composites, RTL positioning, thumb content sizing, ambient state-layer behavior and opacity-vs-inset focus placement. The corresponding AndroidX screenshot matrix covers checked/unchecked, RTL, pressed, disabled, hover, opacity focus, inset focus, transition frames and checked/unchecked thumb icons.
+Unit coverage locks generated geometry, theme-role mappings, surface compositing and FastSpatial timing. Public Storybook/Chromium tests cover pointer and keyboard toggling; mouse and touch dragging; cancellation and vertical page panning; both endpoints; one change callback; controlled acceptance/rejection without a rerender; uncontrolled native form values and reset; clicks during settling; external reversal during animation; changing disabled/read-only state; RTL geometry and state-layer centering; and automatic, reduced and explicit full motion. Existing geometry, disabled color, thumb content and opacity/inset-focus checks remain in place.
+
+The source decision and red/green evidence are recorded in `docs/research/material-2026-12-05/switch.md`. Integrated screenshots and the final independent review are tracked by parent #479.

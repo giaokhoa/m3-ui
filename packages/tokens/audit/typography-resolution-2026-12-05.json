@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "issue": 480,
+  "parentIssue": 479,
+  "reviewedAt": "2026-12-05",
+  "buildInput": false,
+  "supersedesDecision": "typography-normative-review.json",
+  "historicalDecision": "The September review correctly retained the then-current Compose values because direct normative numerical evidence was unavailable. It remains unchanged as a dated record.",
+  "sources": {
+    "compose": {
+      "repository": "androidx/androidx",
+      "revision": "b31421bc22fc24b2f987f9858e397c2d426ee1b8",
+      "revisionAt": "2026-12-04T03:26:40Z",
+      "tokenFile": "TypeScaleTokens.kt",
+      "generatedVersion": "41.1.19",
+      "fixRevision": "ac364f3c7f575c0e10f089b254a8eedb5b7d705a",
+      "fixUrl": "https://github.com/androidx/androidx/commit/ac364f3c7f575c0e10f089b254a8eedb5b7d705a",
+      "reason": "The official implementation change identifies prior one-decimal generator rounding and explicitly corrects the tracking values to the Material type scale specification."
+    }
+  },
+  "normative": {
+    "pages": [
+      "https://m3.material.io/styles/typography/overview",
+      "https://m3.material.io/styles/typography/tokens"
+    ],
+    "contentUrl": "https://m3.material.io/_dsm/content/m3/2026-12-01_23-50-07/f6a1d89a-1bbf-46d1-a177-f13b074897a5.json",
+    "contentSha256": "1a9dd1295ec4a3bcf02af2eb199f659890221685bd128e7f08cbfe6753786ad3",
+    "updatedAt": "2026-11-23T18:47:37.354Z",
+    "retrievalResult": "official-guidance-retrieved-numeric-tables-resource-embedded",
+    "resourceName": "designSystems/20543ce18892f7d9",
+    "tokenSets": [
+      "Type scale",
+      "Type scale - Emphasized ",
+      "Fonts & weights"
+    ],
+    "findings": [
+      "The official guidance describes 15 baseline styles and 15 emphasized styles.",
+      "The token tables are resource modules. This retrieved page does not itself expose the three numerical values; the official corrective source commit is the decisive numerical evidence."
+    ],
+    "thirdPartyValuesAcceptedAsNormative": false
+  },
+  "baseline": {
+    "disposition": "resolved-by-official-spec-correction",
+    "driftId": "typography-baseline-tracking-source-lag",
+    "units": "px; upstream sp at the reference scale",
+    "changes": [
+      {
+        "role": "displayLarge",
+        "from": -0.2,
+        "to": -0.25
+      },
+      {
+        "role": "titleMedium",
+        "from": 0.2,
+        "to": 0.15
+      },
+      {
+        "role": "bodyMedium",
+        "from": 0.2,
+        "to": 0.25
+      }
+    ],
+    "corroboration": "All 15 baseline tracking values now agree with the independently recorded Figma, latest Material Web, Material Components Android and Flutter evidence.",
+    "canonicalChange": true
+  },
+  "emphasized": {
+    "canonicalChange": false,
+    "composeBlockMarkedTodo": true,
+    "resolvedTracking": {
+      "displayLarge": -0.25,
+      "bodyLarge": 0.5
+    },
+    "remainingDifferences": {
+      "roles": [
+        "titleMediumEmphasized",
+        "titleSmallEmphasized",
+        "labelLargeEmphasized",
+        "labelMediumEmphasized",
+        "labelSmallEmphasized"
+      ],
+      "canonicalWeight": 600,
+      "composeWeight": 700
+    },
+    "disposition": "retain-reviewed-web-weights-and-explicit-source-drift"
+  },
+  "decision": {
+    "canonicalDtcgChanged": true,
+    "generatedOutputsChanged": true,
+    "majorityVoteUsed": false,
+    "upstreamCopiedIntoCanonical": false,
+    "generatedOutputsEditedByHand": false,
+    "canonicalChanges": [
+      "typography.displayLarge.letterSpacing",
+      "typography.titleMedium.letterSpacing",
+      "typography.bodyMedium.letterSpacing"
+    ],
+    "reason": "The exact official correction resolves the earlier evidentiary gap. Author only these three values in DTCG and regenerate all adapters through Style Dictionary."
+  }
+}

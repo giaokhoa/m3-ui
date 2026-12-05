@@ -9,17 +9,18 @@ import {
   type KeyboardEvent,
   type PointerEvent as ReactPointerEvent,
   type RefObject,
+  type ReactNode,
 } from 'react';
 import {
   I18nProvider,
   Radio as AriaRadio,
   RadioGroup as AriaRadioGroup,
 } from 'react-aria-components';
-import { TextButton } from '../Button';
 import { useUI } from '../../provider/UIContext';
 import { ScrollField } from '../ScrollField';
 import { Ripple, useRipple } from '../../internal/ripple';
 import { getTimePickerStyle, timePickerRuntime } from './TimePicker.defaults';
+import { PeriodLabel } from './PeriodLabel';
 import {
   hour12,
   normalizeTime,
@@ -59,7 +60,10 @@ export interface TimeInputProps extends SharedProps {
   onDraftValueChange?: (value: TimeInputDraftValue) => void;
 }
 
-export interface TimeScrollProps extends Omit<SharedProps, 'variant'> {}
+export interface TimeScrollProps extends Omit<SharedProps, 'variant'> {
+  /** Optional mode control. Supplying it uses the uncontained 136px fields and 60px item pitch. */
+  toggle?: ReactNode;
+}
 
 type TimeStateProps = Pick<SharedProps, 'value' | 'defaultValue' | 'onChange'>;
 type DialTrackStyle = CSSProperties & {
@@ -305,6 +309,36 @@ function Dial({
   );
 }
 
+function TimeSelectorRadio({
+  field,
+  label,
+  children,
+}: {
+  field: TimePickerSelection;
+  label: string;
+  children: string;
+}) {
+  const ripple = useRipple({ origin: 'center' });
+  return (
+    <AriaRadio
+      {...ripple.getPressProps()}
+      value={field}
+      aria-label={`${label}: ${children}`}
+      className="time-picker__time-selector"
+    >
+      {(state) => (
+        <>
+          <Ripple
+            controller={ripple}
+            state={{ isFocusVisible: state.isFocusVisible, isHovered: state.isHovered }}
+          />
+          <span className="time-picker__time-label">{children}</span>
+        </>
+      )}
+    </AriaRadio>
+  );
+}
+
 function PeriodRadio({
   period,
   disabled,
@@ -332,7 +366,7 @@ function PeriodRadio({
               isHovered: renderProps.isHovered,
             }}
           />
-          <span className="time-picker__period-label">{format.period(period)}</span>
+          <PeriodLabel>{format.period(period)}</PeriodLabel>
         </>
       )}
     </AriaRadio>
@@ -417,25 +451,24 @@ function TimePickerContent({
       style={{ ...getTimePickerStyle(), ...style }}
     >
       <div className="time-picker__selectors">
-        <TextButton
+        <AriaRadioGroup
+          className="time-picker__time-selection"
+          aria-label={format.text.selectField}
+          orientation="horizontal"
+          value={active}
           isDisabled={disabled}
-          aria-pressed={active === 'hour'}
-          className="time-picker__time-selector"
-          data-selected={active === 'hour' || undefined}
-          onPress={() => setSelection('hour')}
+          onChange={(field) => {
+            if (field === 'hour' || field === 'minute') setSelection(field);
+          }}
         >
-          {format.number(is24Hour ? value.hour : hour12(value.hour))}
-        </TextButton>
-        <span className="time-picker__separator">:</span>
-        <TextButton
-          isDisabled={disabled}
-          aria-pressed={active === 'minute'}
-          className="time-picker__time-selector"
-          data-selected={active === 'minute' || undefined}
-          onPress={() => setSelection('minute')}
-        >
-          {format.number(value.minute)}
-        </TextButton>
+          <TimeSelectorRadio field="hour" label={format.text.hour}>
+            {format.number(is24Hour ? value.hour : hour12(value.hour))}
+          </TimeSelectorRadio>
+          <span className="time-picker__separator" aria-hidden="true">:</span>
+          <TimeSelectorRadio field="minute" label={format.text.minute}>
+            {format.number(value.minute)}
+          </TimeSelectorRadio>
+        </AriaRadioGroup>
         {!is24Hour ? (
           <PeriodSelector
             value={value}
@@ -474,6 +507,7 @@ export function TimeScroll({ locale, ...props }: TimeScrollProps) {
 }
 
 function TimeScrollContent({
+  toggle,
   is24Hour = false,
   disabled,
   value: controlled,
@@ -485,6 +519,7 @@ function TimeScrollContent({
 }: Omit<TimeScrollProps, 'locale'>) {
   const format = useTimeFormat();
   const [value, setValue] = useTime({ value: controlled, defaultValue, onChange });
+  const hasToggle = toggle != null && toggle !== false;
   const hourIndex = scrollHourIndex(value, is24Hour);
   const displayHour = is24Hour ? value.hour : hour12(value.hour);
 
@@ -493,6 +528,7 @@ function TimeScrollContent({
       dir={format.direction}
       {...domProps}
       className={cx('time-scroll', className)}
+      data-uncontained={hasToggle || undefined}
       data-24-hour={is24Hour || undefined}
       data-variant="vibrant"
       style={{ ...getTimePickerStyle(), ...style }}
@@ -535,7 +571,12 @@ function TimeScrollContent({
           onSelectionChange={(minute) => setValue({ ...value, minute })}
         />
       </div>
-      {!is24Hour ? (
+      {hasToggle ? (
+        <div className="time-scroll__side-controls">
+          {!is24Hour ? <PeriodSelector value={value} setValue={setValue} disabled={disabled} /> : null}
+          <div className="time-scroll__toggle" inert={disabled || undefined} aria-disabled={disabled || undefined}>{toggle}</div>
+        </div>
+      ) : !is24Hour ? (
         <PeriodSelector value={value} setValue={setValue} disabled={disabled} />
       ) : null}
     </div>

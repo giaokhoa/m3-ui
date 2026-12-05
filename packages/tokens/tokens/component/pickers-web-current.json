@@ -71,6 +71,55 @@
           "value": 16,
           "unit": "px"
         }
+      },
+      "uncontainedTimeFieldHeight": {
+        "$type": "dimension",
+        "$value": {
+          "value": 136,
+          "unit": "px"
+        }
+      },
+      "uncontainedScrollItemPitch": {
+        "$type": "dimension",
+        "$value": {
+          "value": 60,
+          "unit": "px"
+        }
+      },
+      "uncontainedSideControlHeight": {
+        "$type": "dimension",
+        "$value": {
+          "value": 140,
+          "unit": "px"
+        }
+      },
+      "uncontainedControlTargetSize": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      },
+      "uncontainedPeriodVisualSize": {
+        "$type": "dimension",
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        }
+      },
+      "periodLabelHorizontalPadding": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "periodLabelMinFontSize": {
+        "$type": "dimension",
+        "$value": {
+          "value": 6,
+          "unit": "px"
+        }
       }
     }
   }
