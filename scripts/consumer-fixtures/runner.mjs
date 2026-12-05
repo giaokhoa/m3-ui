@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
-import { build } from 'vite';
+import { build, createServer } from 'vite';
+import { createElement } from 'react';
+import { renderToString } from 'react-dom/server';
 
 const root = process.cwd();
 const budgets = JSON.parse(await readFile(resolve(root, 'consumer-budgets.json'), 'utf8'));
@@ -56,3 +58,39 @@ for (const [name, source] of Object.entries(fixtures)) {
 assert.ok(reports.button.cssGzip < reports.full.cssGzip, 'modular CSS must stay smaller than the full stylesheet');
 await writeFile(resolve(root, 'consumer-bundle-report.json'), JSON.stringify(reports, null, 2) + '\n');
 console.log('Packed representative bundles and budgets passed:', JSON.stringify(reports));
+
+// A real SSR -> hydrateRoot browser fixture uses the installed React version.
+// Next's browser runtime is framework-managed and cannot prove this support floor.
+const interactiveRoot = resolve(root, 'fixtures/interactive');
+await mkdir(interactiveRoot, { recursive: true });
+await writeFile(resolve(interactiveRoot, 'app.js'), `
+import { createElement as h } from 'react';
+import RuntimeProbe from '../../runtime-probe.js';
+import { ThemeProvider } from '@m3-ui/ui/theme';
+import { Button } from '@m3-ui/ui/button';
+import { TimeScroll } from '@m3-ui/ui/time-picker';
+import { ThreePaneScaffold } from '@m3-ui/ui/three-pane-scaffold';
+import { calculateWindowAdaptiveInfo, calculatePaneScaffoldDirective, PaneAdaptedValue, supportingPaneScaffoldOrder } from '@m3-ui/ui/layout/core';
+import '@m3-ui/ui/styles/button.css';
+import '@m3-ui/ui/styles/time-picker.css';
+import '@m3-ui/ui/styles/three-pane-scaffold.css';
+const directive = calculatePaneScaffoldDirective(calculateWindowAdaptiveInfo({width:1024,height:900}));
+const value = {primary:PaneAdaptedValue.Expanded,secondary:PaneAdaptedValue.Expanded,tertiary:PaneAdaptedValue.Hidden};
+export function App() {
+  return h(ThemeProvider,{loadFonts:false},
+    h(RuntimeProbe),
+    h('input',{'aria-label':'Pre-hydration input',defaultValue:'Server value'}),
+    h(Button,{},'Ready'),
+    h(TimeScroll,{defaultValue:{hour:10,minute:30}}),
+    h(ThreePaneScaffold,{directive,value,paneOrder:supportingPaneScaffoldOrder,primaryPane:h('p',{},'Primary'),secondaryPane:h('p',{},'Secondary'),style:{height:300}}));
+}
+`);
+await writeFile(resolve(interactiveRoot, 'entry.js'), "import {createElement} from 'react'; import {hydrateRoot} from 'react-dom/client'; import {App} from './app.js'; hydrateRoot(document.getElementById('root'),createElement(App));\n");
+const server = await createServer({configFile:false,root:interactiveRoot,server:{middlewareMode:true},ssr:{noExternal:['@m3-ui/ui','@material/material-color-utilities']}});
+let markup;
+try {
+  const { App } = await server.ssrLoadModule('/app.js');
+  markup = renderToString(createElement(App));
+} finally { await server.close(); }
+await writeFile(resolve(interactiveRoot,'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"></head><body><div id="root">${markup}</div><script type="module" src="./entry.js"></script></body></html>`);
+await build({configFile:false,root:interactiveRoot,logLevel:'error',build:{target:'es2022'}});

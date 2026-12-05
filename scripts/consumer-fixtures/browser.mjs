@@ -9,9 +9,10 @@ import { extname, resolve, sep } from 'node:path';
 // and ThreePaneScaffold(primary+secondary Expanded), with only their modular CSS.
 // All imports should resolve to the npm-installed packed artifacts.
 // argv: <baseURL> <installed-ui-package-root> <absolute-playwright-test-index.mjs>
-export async function checkPackedNextPage({ baseURL, uiPackageRoot, playwrightModule }) {
+export async function checkPackedPage({ baseURL, uiPackageRoot, playwrightModule, expectedReactVersion }) {
   const { chromium, expect } = await import(pathToFileURL(playwrightModule).href);
   const browser = await chromium.launch();
+  let releaseScripts = () => {};
   try {
     const page = await browser.newPage({ locale: 'en-US', colorScheme: 'light' });
     const errors = [];
@@ -19,7 +20,30 @@ export async function checkPackedNextPage({ baseURL, uiPackageRoot, playwrightMo
     page.on('console', (message) => {
       if (message.type() === 'error') errors.push(message.text());
     });
-    await page.goto(baseURL);
+    const scriptsReady = new Promise((resolve) => { releaseScripts = resolve; });
+    await page.route(/\.js(?:\?|$)/, async (route) => { await scriptsReady; await route.continue(); });
+    await page.goto(baseURL, { waitUntil: 'commit' });
+    const input = page.getByRole('textbox', { name: 'Pre-hydration input' });
+    await input.fill('Typed before hydration');
+    await input.evaluate((node) => { window.__m3BeforeHydrationInput = node; });
+    releaseScripts();
+    const runtime = page.locator('[data-runtime-version]');
+    await expect(runtime).toHaveAttribute('data-hydrated', 'true');
+    const actualReactVersion = await runtime.getAttribute('data-runtime-version');
+    if (expectedReactVersion) assert.equal(actualReactVersion, expectedReactVersion);
+    await expect(input).toHaveValue('Typed before hydration');
+    assert.equal(await input.evaluate((node) => node === window.__m3BeforeHydrationInput), true, 'hydrateRoot must retain the server input node');
+    const callbackCount = page.locator('[data-callback-count]');
+    await expect(callbackCount).toHaveText('0');
+    const controlledHour = page.getByRole('textbox', { name: 'Hour', exact: true });
+    await controlledHour.fill('10');
+    await controlledHour.blur();
+    await expect(callbackCount).toHaveText('1');
+    await expect(page.locator('[data-last-change]')).toHaveText('{"hour":10,"minute":30}');
+    await controlledHour.fill('99');
+    await controlledHour.blur();
+    await expect(controlledHour).toHaveValue('99');
+    await expect(callbackCount).toHaveText('1');
     const hour = page.getByRole('spinbutton', { name: 'Hour', exact: true });
     const minute = page.getByRole('spinbutton', { name: 'Minute', exact: true });
     await expect(hour).toHaveAttribute('aria-valuetext', '10 AM');
@@ -66,14 +90,15 @@ export async function checkPackedNextPage({ baseURL, uiPackageRoot, playwrightMo
     await expect(page.getByRole('region', { name: 'Primary pane', exact: true })).toBeVisible();
     await expect(page.getByRole('region', { name: 'Secondary pane', exact: true })).toBeVisible();
     assert.deepEqual(errors, [], 'no client runtime or hydration errors');
-    return { modular, full, errors, finalTime: '11:29 AM' };
+    return { actualReactVersion, modular, full, errors, finalTime: '11:29 AM', controlledChanges: 1 };
   } finally {
+    releaseScripts();
     await browser.close();
   }
 }
 
 
-export async function checkPackedBrowser({ outputRoot, uiPackageRoot, playwrightModule }) {
+export async function checkPackedBrowser({ outputRoot, uiPackageRoot, playwrightModule, expectedReactVersion }) {
   const root = resolve(outputRoot);
   const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png' };
   const server = createServer(async (request, response) => {
@@ -87,7 +112,7 @@ export async function checkPackedBrowser({ outputRoot, uiPackageRoot, playwright
   });
   await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });
   try {
-    return await checkPackedNextPage({ baseURL: `http://127.0.0.1:${server.address().port}`, uiPackageRoot, playwrightModule });
+    return await checkPackedPage({ baseURL: `http://127.0.0.1:${server.address().port}`, uiPackageRoot, playwrightModule, expectedReactVersion });
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

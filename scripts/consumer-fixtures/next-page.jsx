@@ -1,3 +1,4 @@
+import RuntimeProbe from './runtime-probe';
 import { Button, ThemeProvider } from '@m3-ui/ui';
 import { Button as SelectiveButton } from '@m3-ui/ui/button';
 import { getBaselineColorScheme } from '@m3-ui/ui/core';
@@ -16,6 +17,8 @@ export default function Page() {
   const value = { primary: PaneAdaptedValue.Expanded, secondary: PaneAdaptedValue.Expanded, tertiary: PaneAdaptedValue.Hidden };
   return (
     <ThemeProvider loadFonts={false}>
+      <RuntimeProbe />
+      <input aria-label="Pre-hydration input" defaultValue="Server value" />
       <p style={getMaterialTypeCssProperties('bodyMedium')}>Server core: {primary}</p>
       <p>Adaptive core: {JSON.stringify(adaptive)}</p>
       <Button>Direct root client boundary</Button>

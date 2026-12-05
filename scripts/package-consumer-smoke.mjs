@@ -265,6 +265,7 @@ try {
   // Exercise installed tarballs, never workspace aliases, across the supported
   // runtime floor and the locked development version.
   await copyFile(join(repoRoot, 'scripts/consumer-fixtures/runner.mjs'), join(consumerDir, 'consumer-runner.mjs'));
+  await copyFile(join(repoRoot, 'scripts/consumer-fixtures/runtime-probe.js'), join(consumerDir, 'runtime-probe.js'));
   await copyFile(join(repoRoot, 'scripts/consumer-fixtures/budgets.json'), join(consumerDir, 'consumer-budgets.json'));
   const nextDir = join(consumerDir, 'next-consumer');
   await mkdir(join(nextDir, 'app'), { recursive: true });
@@ -272,6 +273,7 @@ try {
   await writeFile(join(nextDir, 'next.config.mjs'), "export default { output: 'export', experimental: { cpus: 2 } };\n");
   await writeFile(join(nextDir, 'app/layout.jsx'), 'export default function Layout({children}) { return <html lang="en"><body>{children}</body></html>; }\n');
   await copyFile(join(repoRoot, 'scripts/consumer-fixtures/next-page.jsx'), join(nextDir, 'app/page.jsx'));
+  await copyFile(join(repoRoot, 'scripts/consumer-fixtures/runtime-probe.js'), join(nextDir, 'app/runtime-probe.jsx'));
   const consumerMatrix = [];
   for (const variant of [
     { name: 'current', react: react.version, reactDom: reactDom.version, types: reactTypes.version },
@@ -302,7 +304,10 @@ try {
     if (browserChecks) {
       const require = createRequire(join(repoRoot, 'apps/storybook/package.json'));
       const playwrightModule = join(dirname(require.resolve('@playwright/test/package.json')), 'index.mjs');
-      browser = await checkPackedBrowser({ outputRoot: join(nextDir, 'out'), uiPackageRoot: join(consumerDir, 'node_modules/@m3-ui/ui'), playwrightModule });
+      const options = { uiPackageRoot: join(consumerDir, 'node_modules/@m3-ui/ui'), playwrightModule };
+      const vite = await checkPackedBrowser({ ...options, outputRoot: join(consumerDir, 'fixtures/interactive/dist'), expectedReactVersion: variant.react });
+      const next = await checkPackedBrowser({ ...options, outputRoot: join(nextDir, 'out') });
+      browser = { vite, next: { ...next, frameworkManagedReact: true } };
     }
     consumerMatrix.push({ ...variant, browser, next: next.version, bundles: await readJson(join(consumerDir, 'consumer-bundle-report.json')), nextServerComponents: true });
   }

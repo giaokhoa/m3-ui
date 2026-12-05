@@ -9,7 +9,7 @@ The hardening initiative is tracked in #451. The packages remain private and unp
 - Next App Router production fixtures import root and selective client boundaries directly and call `/core`, `/layout/core`, and `/typography` helpers on the server. No consumer wrapper is needed merely to repair library boundaries.
 - Representative Vite production builds cover native React, Button with baseline theme, dynamic color, the full stylesheet, and TimeScroll with modular styles. Reviewed limits live in `scripts/consumer-fixtures/budgets.json`.
 - `pnpm test:hydration-browser` builds public artifacts through Turbo, serves real server-rendered markup, and hydrates in Chromium. It covers typed input preservation, owned/external/nested portals, initially open dialogs, and abandoned adaptive renders.
-- `pnpm test:package-browser` runs the same packed matrix with Chromium: actual Next hydration, TimeScroll keyboard changes, two retained pane regions, and modular-versus-full computed CSS equivalence. It runs in the docs-browser CI job after Chromium installation.
+- `pnpm test:package-browser` runs the same packed matrix with Chromium: actual Vite SSR/hydrateRoot with an exact React.version assertion, Next hydration with its separately reported framework-managed React runtime, TimeScroll keyboard changes, controlled TimeInput callback counts and invalid drafts, two retained pane regions, and modular-versus-full computed CSS equivalence. It runs in the docs-browser CI job after Chromium installation.
 - Existing Storybook interaction/visual and docs Chromium checks remain required. The new hydration gate runs in the existing docs-browser CI job, so the aggregate required job includes it.
 
 ## What the bundle numbers mean
