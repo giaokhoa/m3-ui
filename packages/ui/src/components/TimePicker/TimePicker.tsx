@@ -560,15 +560,15 @@ export function TimeInput({
     if (controlledDraft !== undefined) return;
     setInnerDraft((current) => ({
       hour:
-        document.activeElement === hourRef.current
+        document.activeElement === hourRef.current || !inputValid(current.hour, 'hour', is24Hour)
           ? current.hour
           : formattedDraft.hour,
       minute:
-        document.activeElement === minuteRef.current
+        document.activeElement === minuteRef.current || !inputValid(current.minute, 'minute', is24Hour)
           ? current.minute
           : formattedDraft.minute,
     }));
-  }, [controlledDraft, formattedDraft.hour, formattedDraft.minute]);
+  }, [controlledDraft, formattedDraft.hour, formattedDraft.minute, is24Hour]);
 
   const field = (
     kind: 'hour' | 'minute',
@@ -586,6 +586,11 @@ export function TimeInput({
         aria-label={kind === 'hour' ? 'Hour' : 'Minute'}
         aria-invalid={(draftText !== '' && !inputValid(draftText, kind, is24Hour)) || undefined}
         onFocus={(event) => event.currentTarget.select()}
+        onBlur={() => {
+          if (controlledDraft === undefined && inputValid(draftText, kind, is24Hour)) {
+            setInnerDraft((current) => ({ ...current, [kind]: formattedDraft[kind] }));
+          }
+        }}
         onChange={(event) => {
           const raw = event.target.value.replace(/\D/g, '').slice(0, 2);
           const nextDraft = { ...draft, [kind]: raw };

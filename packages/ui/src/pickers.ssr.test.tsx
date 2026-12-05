@@ -19,6 +19,16 @@ function renderLane7(element: ReactElement) {
 }
 
 describe('Lane 7 picker SSR contracts', () => {
+  it('renders the requested calendar grid and selected date before effects run', () => {
+    const markup = renderLane7(
+      <DatePicker value="2026-08-26" displayedMonth="2026-08-01" locale="en-US" />,
+    );
+
+    expect(markup).toContain('aria-label="Date picker calendar, August 2026"');
+    const selectedDay = markup.match(/<[^>]+aria-label="[^"]*August 26, 2026[^"]*"[^>]*>/)?.[0];
+    expect(selectedDay).toContain('data-selected="true"');
+  });
+
   it('renders DatePicker deterministically from explicit calendar-date and locale inputs', () => {
     const tree = (
       <DatePicker
@@ -38,6 +48,22 @@ describe('Lane 7 picker SSR contracts', () => {
     expect(first).toContain('Aug');
     expect(first).toContain('26');
     expect(first).not.toContain('NaN');
+  });
+
+  it('renders the requested range grid and selected endpoints before effects run', () => {
+    const markup = renderLane7(
+      <DateRangePicker
+        value={{ start: '2026-08-20', end: '2026-08-25' }}
+        displayedMonth="2026-08-01"
+        locale="en-US"
+      />,
+    );
+
+    expect(markup).toContain('aria-label="Date range picker calendar, August 2026"');
+    for (const day of [20, 25]) {
+      const selectedDay = markup.match(new RegExp(`<[^>]+aria-label="[^"]*August ${day}, 2026[^"]*"[^>]*>`))?.[0];
+      expect(selectedDay).toContain('data-selected="true"');
+    }
   });
 
   it('renders DateRangePicker deterministically without converting its ISO range through a timezone', () => {

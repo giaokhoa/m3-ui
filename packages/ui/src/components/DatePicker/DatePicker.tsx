@@ -50,23 +50,6 @@ import './date-picker.css';
 const ISO_DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 type DateParts = { year: number; month: number; day: number };
-type RacCalendarDate = DateParts & {
-  set(fields: Partial<DateParts>): RacCalendarDate;
-  toString(): string;
-};
-type RacCalendarState = {
-  value: RacCalendarDate | null;
-  setValue(value: RacCalendarDate | null): void;
-  focusedDate: RacCalendarDate;
-  setFocusedDate(value: RacCalendarDate): void;
-  visibleRange: { start: RacCalendarDate; end: RacCalendarDate };
-  focusPreviousPage(): void;
-  focusNextPage(): void;
-};
-type RacRangeState = Omit<RacCalendarState, 'value' | 'setValue'> & {
-  value: { start: RacCalendarDate; end: RacCalendarDate } | null;
-  setValue(value: { start: RacCalendarDate; end: RacCalendarDate } | null): void;
-};
 
 function parts(value: DatePickerDate): DateParts | null {
   const match = ISO_DATE.exec(value);
@@ -154,12 +137,8 @@ function isWithinYearRange(value: DatePickerDate, range: readonly [number, numbe
   return Boolean(parsed && parsed.year >= range[0] && parsed.year <= range[1]);
 }
 
-function racDateFromIso(base: RacCalendarDate, value: DatePickerDate): RacCalendarDate {
-  const parsed = parts(value);
-  if (!parsed) throw new TypeError(`Invalid ISO calendar date: ${value}`);
-  return base.set(parsed);
-}
-
+function dateFieldValue(value: DatePickerDate): CalendarDate;
+function dateFieldValue(value: DatePickerDate | null): CalendarDate | null;
 function dateFieldValue(value: DatePickerDate | null): CalendarDate | null {
   if (value === null) return null;
   if (!isDatePickerDate(value)) throw new TypeError(`Invalid ISO calendar date: ${value}`);
@@ -241,44 +220,43 @@ function PickerHeader({
   );
 }
 
-function useCalendarState(): RacCalendarState | RacRangeState {
-  const single = useContext(CalendarStateContext) as unknown as RacCalendarState | null;
-  const range = useContext(RangeCalendarStateContext) as unknown as RacRangeState | null;
+function useCalendarState() {
+  const single = useContext(CalendarStateContext);
+  const range = useContext(RangeCalendarStateContext);
   const state = single ?? range;
   if (!state) throw new Error('DatePicker calendar state is unavailable');
   return state;
 }
-function CalendarSync({
-  value,
-  displayedMonth,
-  isRange,
-}: {
-  value: DatePickerDate | DatePickerRangeValue | null;
-  displayedMonth: DatePickerDate;
-  isRange: boolean;
-}) {
-  const state = useCalendarState();
-  useEffect(() => {
-    const base = state.focusedDate;
-    const targetMonth = racDateFromIso(base, displayedMonth);
-    if (state.focusedDate.year !== targetMonth.year || state.focusedDate.month !== targetMonth.month) {
-      state.setFocusedDate(targetMonth);
-    }
-    if (isRange) {
-      const rangeState = state as RacRangeState;
-      const next = value && typeof value !== 'string'
-        ? { start: racDateFromIso(base, value.start), end: racDateFromIso(base, value.end) }
-        : null;
-      const current = rangeState.value;
-      const same = (!current && !next) || Boolean(current && next && current.start.toString() === next.start.toString() && current.end.toString() === next.end.toString());
-      if (!same) rangeState.setValue(next);
-    } else {
-      const singleState = state as RacCalendarState;
-      const next = typeof value === 'string' ? racDateFromIso(base, value) : null;
-      if ((singleState.value?.toString() ?? null) !== (next?.toString() ?? null)) singleState.setValue(next);
-    }
-  }, [displayedMonth, isRange, state, value]);
-  return null;
+
+/** Adapt the public month anchor to RAC's day-based focus without resetting each arrow-key move. */
+function useCalendarFocus(
+  displayedMonth: DatePickerDate,
+  selectedDate: DatePickerDate | null,
+  onDisplayedMonthChange: (value: DatePickerDate) => void,
+) {
+  const initialFocus = selectedDate && monthStart(selectedDate) === displayedMonth
+    ? selectedDate
+    : displayedMonth;
+  const [focus, setFocus] = useState(() => {
+    const date = dateFieldValue(initialFocus);
+    return { requested: date, previous: date };
+  });
+  const focusedValue = monthStart(focus.requested.toString()) === displayedMonth
+    ? focus.requested
+    : monthStart(focus.previous.toString()) === displayedMonth
+      ? focus.previous
+      : dateFieldValue(initialFocus);
+
+  return {
+    focusedValue,
+    onFocusChange(next: CalendarDate) {
+      // A controlled month may decline navigation. Keep its last focused day
+      // until the caller accepts the requested month.
+      setFocus({ requested: next, previous: focusedValue });
+      const nextMonth = monthStart(next.toString());
+      if (nextMonth !== displayedMonth) onDisplayedMonthChange(nextMonth);
+    },
+  };
 }
 
 function MonthYearButton({ children, onPress }: { children: ReactNode; onPress: () => void }) {
@@ -543,17 +521,18 @@ interface CalendarBodyBase {
 
 function SingleCalendarBody(props: CalendarBodyBase & { value: DatePickerDate | null; onChange: (value: DatePickerDate) => void }) {
   const [showYears, setShowYears] = useState(false);
+  const focusProps = useCalendarFocus(props.displayedMonth, props.value, props.onDisplayedMonthChange);
   return (
     <AriaCalendar
       aria-label="Date picker calendar"
+      value={dateFieldValue(props.value)}
+      {...focusProps}
       onChange={(date) => props.onChange(date.toString())}
-      onFocusChange={(date) => props.onDisplayedMonthChange(date.toString())}
       firstDayOfWeek={props.firstDayOfWeek}
       isDateUnavailable={(date) => !isWithinYearRange(date.toString(), props.yearRange) || Boolean(props.isDateUnavailable?.(date.toString()))}
       isDisabled={props.disabled}
       className="date-picker__calendar"
     >
-      <CalendarSync value={props.value} displayedMonth={props.displayedMonth} isRange={false} />
       <CalendarNavigation yearRange={props.yearRange} displayedMonth={props.displayedMonth} locale={props.locale} onToggleYears={() => setShowYears((v) => !v)} />
       <div hidden={showYears}><DateGrid /></div>
       {showYears && <YearPicker yearRange={props.yearRange} onClose={() => setShowYears(false)} />}
@@ -563,17 +542,18 @@ function SingleCalendarBody(props: CalendarBodyBase & { value: DatePickerDate | 
 
 function RangeCalendarBody(props: CalendarBodyBase & { value: DatePickerRangeValue | null; onChange: (value: DatePickerRangeValue) => void }) {
   const [showYears, setShowYears] = useState(false);
+  const focusProps = useCalendarFocus(props.displayedMonth, props.value?.start ?? null, props.onDisplayedMonthChange);
   return (
     <AriaRangeCalendar
       aria-label="Date range picker calendar"
+      value={props.value ? { start: dateFieldValue(props.value.start), end: dateFieldValue(props.value.end) } : null}
+      {...focusProps}
       onChange={(range) => props.onChange({ start: range.start.toString(), end: range.end.toString() })}
-      onFocusChange={(date) => props.onDisplayedMonthChange(date.toString())}
       firstDayOfWeek={props.firstDayOfWeek}
       isDateUnavailable={(date) => !isWithinYearRange(date.toString(), props.yearRange) || Boolean(props.isDateUnavailable?.(date.toString()))}
       isDisabled={props.disabled}
       className="date-picker__calendar"
     >
-      <CalendarSync value={props.value} displayedMonth={props.displayedMonth} isRange />
       <CalendarNavigation yearRange={props.yearRange} displayedMonth={props.displayedMonth} locale={props.locale} onToggleYears={() => setShowYears((v) => !v)} />
       <div hidden={showYears}><DateGrid /></div>
       {showYears && <YearPicker yearRange={props.yearRange} onClose={() => setShowYears(false)} />}
