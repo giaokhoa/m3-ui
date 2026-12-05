@@ -66,6 +66,28 @@ function Demo({
 }
 
 export const PrimaryFixed: Story = { render: () => <Demo /> };
+
+function ChangingLabelsDemo() {
+  const [detailed, setDetailed] = useState(false);
+  const [reversed, setReversed] = useState(false);
+  const items = reversed ? [...fixedItems].reverse() : fixedItems;
+  return (
+    <div>
+      <button onClick={() => setDetailed((value) => !value)}>
+        {detailed ? 'Show short labels' : 'Show detailed labels'}
+      </button>
+      <button onClick={() => setReversed((value) => !value)}>Reverse tab order</button>
+      <Demo
+        items={items.map((item) => ({
+          ...item,
+          label: detailed && item.id === 'overview' ? 'Latest overview' : item.label,
+        }))}
+      />
+    </div>
+  );
+}
+
+export const ChangingLabels: Story = { render: () => <ChangingLabelsDemo /> };
 export const SecondaryFixed: Story = {
   render: () => <Demo variant="secondary" />,
 };

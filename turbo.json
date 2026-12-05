@@ -52,6 +52,17 @@
         "build"
       ],
       "cache": false
+    },
+    "test:hydration-browser": {
+      "dependsOn": [
+        "@m3-ui/ui#build"
+      ],
+      "cache": false,
+      "passThroughEnv": [
+        "M3_HYDRATION_PORT",
+        "LD_LIBRARY_PATH",
+        "FONTCONFIG_FILE"
+      ]
     }
   },
   "globalDependencies": [

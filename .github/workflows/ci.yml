@@ -277,6 +277,10 @@ jobs:
         run: pnpm --filter @m3-ui/storybook exec playwright install --with-deps --only-shell chromium
       - name: Docs Chromium regression
         run: pnpm test:docs-browser
+      - name: Built-package SSR hydration contracts
+        run: pnpm test:hydration-browser
+      - name: Packed minimum and current React browser contracts
+        run: pnpm test:package-browser
       - name: Upload docs browser failures
         if: failure()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -285,6 +289,7 @@ jobs:
           path: |
             apps/storybook/docs-test-results
             apps/storybook/docs-playwright-report
+            apps/storybook/hydration-test-results
           if-no-files-found: ignore
 
   required:
