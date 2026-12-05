@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { libraryEntries } from './scripts/library-entries.mjs';
+import { libraryBoundaries } from './scripts/library-boundaries.mjs';
 import { createRuntimeExternalPredicate } from './scripts/runtime-externals.mjs';
 
 const packageManifest = JSON.parse(
@@ -8,7 +10,7 @@ const packageManifest = JSON.parse(
 );
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [libraryBoundaries(), react()],
   ssr: {
     noExternal: ['@material/material-color-utilities'],
   },
@@ -17,11 +19,7 @@ export default defineConfig({
     // language selectors, which is not equivalent to DOM directionality.
     cssTarget: ['chrome120', 'edge120', 'firefox114', 'safari16.4', 'ios16.4'],
     lib: {
-      entry: {
-        index: 'src/index.ts',
-        layout: 'src/layout/index.ts',
-        typography: 'src/theme/typography/typeScale.ts',
-      },
+      entry: libraryEntries,
       formats: ['es'],
       fileName: (_format, entryName) => `${entryName}.js`,
       cssFileName: 'styles',

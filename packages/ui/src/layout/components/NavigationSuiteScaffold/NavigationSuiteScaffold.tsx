@@ -6,21 +6,16 @@ import {
   type HTMLAttributes,
   type ReactNode,
 } from 'react';
+import { NavigationBar, NavigationBarItem } from '../../../components/NavigationBar';
+import { NavigationDrawerItem, NavigationDrawerList, PermanentDrawerSheet } from '../../../components/NavigationDrawer';
+import { NavigationRail, NavigationRailItem } from '../../../components/NavigationRail';
+import { ShortNavigationBar, ShortNavigationBarItem } from '../../../components/ShortNavigationBar';
 import {
-  NavigationBar,
-  NavigationBarItem,
-  NavigationDrawerItem,
-  NavigationDrawerList,
-  NavigationRail,
-  NavigationRailItem,
-  PermanentDrawerSheet,
-  ShortNavigationBar,
-  ShortNavigationBarItem,
   WideNavigationRail,
   WideNavigationRailItem,
   WideNavigationRailState,
   WideNavigationRailValue,
-} from '../../../components';
+} from '../../../components/WideNavigationRail';
 import type { WindowAdaptiveInfo } from '../../adaptive/paneScaffoldDirective';
 import { useWindowAdaptiveInfo } from '../../adaptive/useWindowAdaptiveInfo';
 import {

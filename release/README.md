@@ -40,7 +40,7 @@ After a first version is selected, releases follow Semantic Versioning 2.0.0. Th
 
 The supported runtime shape is **browser-oriented ESM through a CSS-aware bundler**. `@m3-ui/ui` has CSS side-effect imports and is not promising direct execution by Node's native ESM loader. Framework SSR is supported only insofar as the framework/bundler processes the package's ESM and CSS contract.
 
-React and React DOM `^19.0.0` remain UI peer dependencies. TypeScript consumers are validated with `moduleResolution: "Bundler"`. Packed artifacts are package-manager agnostic: the external-consumer smoke installs them with npm and verifies that no `workspace:` protocol leaks into consumer-visible manifests.
+React and React DOM `^19.2.0` are the minimum UI peer dependencies because adaptive pane retention uses React Activity. TypeScript consumers are validated with `moduleResolution: "Bundler"`. Packed artifacts are package-manager agnostic: the external-consumer smoke installs them with npm and verifies that no `workspace:` protocol leaks into consumer-visible manifests.
 
 The UI library build derives Rollup externals from `packages/ui/package.json` `dependencies` and `peerDependencies`, including package subpaths. Declared runtime packages remain ESM imports in the packed library artifact instead of being duplicated into the UI bundle; the consuming package manager/bundler owns their resolution. This boundary applies to the library artifact only and does not change app/docs bundling semantics. The packed-consumer smoke verifies the currently used runtime packages remain external imports.
 

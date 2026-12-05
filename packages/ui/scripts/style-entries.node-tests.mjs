@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
+import { collectSourceStyles } from './source-style-graph.mjs';
 import { expandStyleSources } from './generated-style-dependencies.mjs';
 import {
   publicComponentModules,
@@ -136,4 +137,29 @@ test('all expanded style sources exist', async () => {
   await Promise.all(
     [...sources].map((source) => readFile(resolve(packageRoot, source), 'utf8')),
   );
+});
+
+
+test('catalog covers the actual public CSS graph, including new families', () => {
+  const actual = collectSourceStyles('src/index.ts')
+    .filter((source) => /^src\/(?:components|layout\/components)\//.test(source));
+  assert.deepEqual([...new Set(Object.values(publicComponentStyleSources))].sort(), actual.sort());
+});
+
+test('every modular artifact contains its transitive source CSS', () => {
+  for (const [name, module] of Object.entries(publicComponentModules)) {
+    const expanded = expandStyleSources(styleEntries[name]);
+    for (const source of collectSourceStyles(module)) {
+      assert.ok(expanded.includes(source), `${name} omits runtime style dependency ${source}`);
+    }
+  }
+});
+
+
+test('navigation suite closure contains only the navigation families it composes', () => {
+  const sources = styleEntries['navigation-suite-scaffold'];
+  assert.ok(sources.some((source) => source.includes('NavigationBar/navigation-bar.css')));
+  assert.ok(sources.some((source) => source.includes('NavigationDrawer/navigation-drawer.css')));
+  assert.ok(sources.some((source) => source.includes('WideNavigationRail/wide-navigation-rail.css')));
+  assert.equal(sources.some((source) => /DatePicker|TimePicker|Carousel|TextField/.test(source)), false);
 });
