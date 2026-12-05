@@ -191,19 +191,21 @@ Freshness is a separate read-only signal from pinned conformance. Normal PR/main
 Run the focused probe locally with:
 
 ```bash
-pnpm --filter @m3-ui/tokens freshness:upstream
+node packages/tokens/scripts/upstream-freshness.mjs
 ```
 
 The command emits the machine-readable report from the freshness foundation and never rewrites source pins, canonical DTCG, generated CSS, audit snapshots, public APIs or GitHub issues. In GitHub Actions it also writes the same result as a concise Markdown table to `GITHUB_STEP_SUMMARY`, including each monitored scope, reviewed pin/timestamp, latest relevant revision/timestamp and status.
 
-The workflow-facing outcomes are intentionally distinct:
+The probe monitors Compose core, ripple, adaptive and navigation-suite paths; Material Web token and runtime/labs paths have separate pins; MCU TypeScript source has its own pin without implying a newer npm release.
+
+The workflow-facing Git outcomes are intentionally distinct:
 
 - `current` — exit `0`; every monitored Git-backed scope is at or behind the reviewed pin for that relevant path.
 - `newer-upstream` — exit `1`; at least one monitored relevant path has a newer upstream commit and requires semantic triage.
 - `unavailable` — exit `2`; network, GitHub API, rate-limit, malformed-response or ancestry tooling prevented a reliable freshness decision. This is not semantic drift.
 - `invalid-configuration` — exit `3`; checked-in freshness metadata is invalid and must be repaired before the signal can be trusted.
 
-`.github/workflows/material-freshness.yml` runs this probe weekly and supports manual `workflow_dispatch`. It has read-only repository permissions and deliberately does not install the workspace, run Storybook, docs Chromium, the full build, conformance suites or issue mutation merely to detect upstream movement.
+`.github/workflows/material-freshness.yml` runs this probe weekly and supports manual `workflow_dispatch`. It invokes Node directly with no package-manager setup, has read-only repository permissions and deliberately does not install the workspace, run Storybook, docs Chromium, the full build, conformance suites or issue mutation merely to detect upstream movement.
 
 ### Reviewed re-pin procedure
 
@@ -227,6 +229,22 @@ Not every source can honestly use commit-based freshness semantics. `scripts/sou
 - **Material Design normative pages:** `retrievedAt` records the last intentional retrieval/review, not a machine-verifiable publication timestamp. Re-review the captured normative pages at least every 90 days and earlier when public Material guidance changes materially or an affected semantic area is under audit. Update `retrievedAt` only after that review.
 - **Figma Material 3 Design Kit:** track the explicit kit `version` and `releasedAt` already recorded in the source registry. Re-review when maintainers intentionally confirm a newer kit version is available, and during the same periodic Material evidence review. Do not claim an unavailable Figma API gives authoritative latest-version freshness.
 - **Material Components Android and Flutter:** these are corroborating implementation references, not active scheduled monitors in the current freshness contract because they have no `freshness` scopes. Refresh them on demand when the semantic area they corroborate is being audited or when other reviewed evidence exposes a discrepancy worth cross-checking.
+
+The JSON report includes a separate `referenceEvidence` section, and the Actions summary renders its status next to the Git report. Evidence older than 90 days is overdue. An unsuccessful latest-version check stays `unverified`, retains `lastVerifiedAt`, and can also be overdue; it never turns an old Figma snapshot into new evidence. Missing, impossible or future dates are `invalid`; unreadable evidence is `unavailable`. These reference statuses do not redefine the Git exit codes above.
+
+The current manual review is [the December 2026 reference review](audit/material-reference-review-2026-12-05.json). It records the official content endpoints, response hashes, scope and decisions for the ten normative page references. Textual guidance was accessible through the site's public content endpoints; embedded numeric tables were not extracted. Figma's official Community page returned HTTP 403, so kit 1.25 remains a verified August snapshot with an unverified latest release. When conducting the next review, add a new dated record, update the CLI's review-file reference and the actually verified dates, and preserve old evidence.
+
+### Reproducing the color-runtime comparison
+
+[The December color report](audit/material-color-review-2026-12-05.json) compares the public `createDynamicColorScheme(sourceColor, mode, contrastLevel)` implementation with installed MCU 0.4.0 and the reviewed upstream source: ten seeds, two modes, five contrast levels, 49 roles and 4,900 equal values. It does not claim equivalence for unexposed 2025/2026 algorithms, watch platforms, quantization or other variants.
+
+With frozen workspace dependencies installed, obtain a clean official MCU checkout at the report's `upstreamRevision` and run from the repository root:
+
+```bash
+node packages/ui/scripts/audit-material-color.mjs /path/to/material-color-utilities
+```
+
+The command verifies the exact clean upstream revision and installed package version, bundles the same public helper with each library using the existing Vite dependency, and emits JSON to stdout. All build output is temporary and cleaned up. It does not edit the source checkout, canonical DTCG or the repository. A nonzero exit reports differences or invalid prerequisites; capturing a new evidence record is an intentional review action.
 
 If policy later promotes another Git-backed source to active monitoring, add an explicit path/module-aware `freshness` scope and deterministic tests first; do not infer active monitoring from the mere presence of a repository URL.
 
