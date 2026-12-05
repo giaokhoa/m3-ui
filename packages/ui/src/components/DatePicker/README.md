@@ -29,6 +29,12 @@ The year chooser composes React Aria `CalendarYearPicker` with a `ListBox`/`List
 
 Modal DatePicker remains semantically `level0` even in isolated stories; the standalone story does not change its role as dialog content. Docked DatePicker remains canonical `level3` unless the Material/token source changes.
 
+## State ownership and SSR
+
+The public ISO date-only value is converted to `CalendarDate` and passed directly to React Aria Calendar/RangeCalendar as controlled `value`. The calendar never copies that value through a context-mutating effect. Initial rendering, including SSR, therefore uses the supplied selection and month; mounting or applying new props does not emit selection callbacks.
+
+`displayedMonth` is a month anchor, while React Aria focus is a specific day. The local focus adapter supplies `focusedValue`, retains the current day for movement inside a month, and reports only user navigation to another month through `onDisplayedMonthChange`. If a controlled caller declines that month request, the previously focused day remains active. External month updates are applied without feedback callbacks. React Aria remains responsible for keyboard movement, month/year navigation, selection, and calendar semantics.
+
 ## CSS packaging
 
 Source/dev and modular style consumers currently include generated elevation CSS and shared elevation paint CSS before `date-picker.css`. Generated shadow geometry remains centralized under the token build output rather than copied into DatePicker CSS.

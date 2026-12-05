@@ -29,9 +29,10 @@ export interface DatePickerCommonProps
   firstDayOfWeek?: DatePickerFirstDayOfWeek;
   /** Inclusive year limits. Mirrors the current Material 3 default of 1900–2100. */
   yearRange?: readonly [number, number];
-  /** Date that anchors the visible month. Use an ISO calendar date, not a JS Date. */
+  /** ISO date anchoring the visible month, normalized to its first day. Day focus is independent. */
   displayedMonth?: DatePickerDate;
   defaultDisplayedMonth?: DatePickerDate;
+  /** Reports user navigation to a different month; external prop updates do not emit it. */
   onDisplayedMonthChange?: (month: DatePickerDate) => void;
   displayMode?: DatePickerDisplayMode;
   defaultDisplayMode?: DatePickerDisplayMode;

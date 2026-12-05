@@ -146,3 +146,27 @@ function ModeSwitchDemo() {
   );
 }
 export const ModeSwitch: Story = { render: () => <ModeSwitchDemo /> };
+
+
+function ExternalUpdateExample() {
+  const [value, setValue] = useState<TimeOfDay>({ hour: 9, minute: 15 });
+  const [changes, setChanges] = useState<TimeOfDay[]>([]);
+  const [draftChanges, setDraftChanges] = useState<TimeInputDraftValue[]>([]);
+  return (
+    <div>
+      <TimeInput
+        value={value}
+        onChange={(next) => { setValue(next); setChanges((previous) => [...previous, next]); }}
+        onDraftValueChange={(next) => setDraftChanges((previous) => [...previous, next])}
+      />
+      <button type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => setValue({ hour: 10, minute: 45 })}>Apply external time</button>
+      <button type="button" onMouseDown={(event) => event.preventDefault()} onClick={() => setValue({ hour: 11, minute: 30 })}>Apply another time</button>
+      <button type="button">Leave input</button>
+      <output data-testid="time-value">{JSON.stringify(value)}</output>
+      <output data-testid="time-changes">{JSON.stringify(changes)}</output>
+      <output data-testid="draft-changes">{JSON.stringify(draftChanges)}</output>
+    </div>
+  );
+}
+
+export const ExternalUpdates: Story = { render: () => <ExternalUpdateExample /> };

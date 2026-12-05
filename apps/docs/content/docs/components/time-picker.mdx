@@ -67,6 +67,8 @@ interface TimeInputDraftValue {
 
 A valid draft updates `value`/`onChange`. An invalid draft remains visible and exposes `aria-invalid`, while `TimeOfDay` stays at its previous valid value. Blur does not silently conflate the invalid draft with that last valid time. Applications can choose when to reset, validate, submit, or replace the draft.
 
+When only `value` is controlled, an external update refreshes valid fields that are not being edited. A focused valid field keeps its current text until blur, then reconciles to the latest public value without emitting `onChange` or `onDraftValueChange`. Invalid or empty drafts remain visible across blur and external time updates, so incoming data does not erase unfinished edits. Use controlled `draftValue` when the application needs to replace that raw text explicitly; it remains authoritative and is never rewritten by automatic reconciliation.
+
 The string contract is deliberate: unlike an integer-only Kotlin state object, it can represent browser-native intermediate states such as an empty field.
 
 ## 12-hour and 24-hour presentation

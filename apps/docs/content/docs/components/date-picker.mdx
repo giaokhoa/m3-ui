@@ -33,6 +33,14 @@ This avoids accidental timezone shifts when a value represents a calendar date r
 
 `DateRangePicker` publishes `{ start, end }` date-only values. Range drafts that are incomplete or reversed remain local until valid rather than corrupting application state. `isDateUnavailable` can keep a date navigable/focusable while preventing selection, and `yearRange` constrains supported dates.
 
+## Controlled selection and visible month
+
+`value` remains authoritative in a controlled picker. `onChange` reports user selection; mounting the picker, changing its props, or declining a proposed value does not emit a synthetic change or rollback event.
+
+Use `displayedMonth` / `onDisplayedMonthChange` when the application controls the visible month, or `defaultDisplayedMonth` to choose its initial month. Values are normalized to the first day of the Gregorian month. Day focus remains independent, so arrow keys can move through dates without changing the public month value. `onDisplayedMonthChange` reports user navigation to another month, and a controlled caller may keep the current month by declining that request.
+
+For deterministic server rendering, supply the selected value and an explicit displayed/default displayed month. The rendered calendar grid and selected cells use those inputs before browser effects run.
+
 ## Calendar and input modes
 
 Calendar mode uses React Aria Calendar/RangeCalendar semantics. Input mode uses React Aria DateField/DateInput/DateSegment primitives while preserving the same public ISO date-only state.
