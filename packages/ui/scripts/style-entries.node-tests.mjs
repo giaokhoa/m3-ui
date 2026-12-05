@@ -4,6 +4,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { collectSourceStyles } from './source-style-graph.mjs';
+import { publicSurfaces } from './public-surfaces.mjs';
 import { expandStyleSources } from './generated-style-dependencies.mjs';
 import {
   publicComponentModules,
@@ -141,9 +142,10 @@ test('all expanded style sources exist', async () => {
 
 
 test('catalog covers the actual public CSS graph, including new families', () => {
-  const actual = collectSourceStyles('src/index.ts')
-    .filter((source) => /^src\/(?:components|layout\/components)\//.test(source));
-  assert.deepEqual([...new Set(Object.values(publicComponentStyleSources))].sort(), actual.sort());
+  const actual = new Set(publicSurfaces
+    .flatMap((surface) => collectSourceStyles(surface.source))
+    .filter((source) => /^src\/(?:components|layout\/components)\//.test(source)));
+  assert.deepEqual([...new Set(Object.values(publicComponentStyleSources))].sort(), [...actual].sort());
 });
 
 test('every modular artifact contains its transitive source CSS', () => {
