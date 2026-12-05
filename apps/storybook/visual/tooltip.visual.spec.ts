@@ -350,7 +350,7 @@ test.describe('Material 3 RichTooltip browser contract', () => {
       fontSize: '14px',
       lineHeight: '20px',
       fontWeight: '400',
-      letterSpacing: '0.2px',
+      letterSpacing: '0.25px',
     });
   });
 

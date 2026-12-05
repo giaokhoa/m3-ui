@@ -123,3 +123,11 @@ Completed checks in the isolated PR worktree:
 The parent initiative owns the integrated browser/visual matrix, typography
 baseline regeneration, and independent Standards/Spec review across all child
 PRs. This child does not close the parent or claim those integrated gates passed.
+
+## Browser integration verification
+
+The full 596-case browser run passed 594 cases and exposed two stale Body Medium assertions in Snackbar and RichTooltip. Both now assert the independently reviewed 0.25px tracking. The affected Button/Snackbar/Tooltip families then passed 92 browser cases without updating snapshots.
+
+Generated CSS comparison against the baseline build showed only propagation of the three accepted tracking corrections. Of 25 PNGs that differed byte-for-byte during capture, 24 remained within the existing pinned Playwright comparator tolerance and were restored. The single accepted baseline update is the pressed Medium button: its content-driven width changes from 188px to 186px. Before/after/diff images were visually reviewed; no tolerance was widened.
+
+The complete integrated CI and independent Standards/Spec review remain tracked by parent #479.
