@@ -124,16 +124,19 @@ Storybook is the primary component visual-review surface. Playwright provides co
 
 ## Layout subsystem
 
-Material layout is available through the dedicated entrypoint:
+Material layout has dedicated entrypoints for common application flows, explicit renderer control, and server-callable calculations:
 
 ```ts
 import {
   ListDetailPaneScaffold,
   SupportingPaneScaffold,
-  ThreePaneScaffold,
+  useListDetail,
+} from '@m3-ui/ui/layout';
+import { ThreePaneScaffold } from '@m3-ui/ui/layout/advanced';
+import {
   calculatePaneScaffoldDirective,
   calculateWindowAdaptiveInfo,
-} from '@m3-ui/ui/layout';
+} from '@m3-ui/ui/layout/core';
 ```
 
 Source layout:
@@ -145,7 +148,7 @@ packages/ui/src/layout/
 └── index.ts       public layout barrel
 ```
 
-The package root also re-exports layout APIs for compatibility. See [`packages/ui/src/layout/README.md`](packages/ui/src/layout/README.md) for the current adaptive-layout implementation and parity coverage.
+The package root exposes the stable application components and hooks. Use `/layout/advanced` for explicit renderers and advanced React hooks, and `/layout/core` for server-callable state controllers and calculations. See the [public API tiers and migration guide](apps/docs/content/docs/develop/public-api.mdx) for the complete import map and [`packages/ui/src/layout/README.md`](packages/ui/src/layout/README.md) for adaptive-layout behavior and parity coverage.
 
 ## CSS consumption
 
@@ -179,7 +182,11 @@ import '@m3-ui/ui/styles/button.css';
 
 export default function Page() {
   const baseline = getBaselineColorScheme('light');
-  return <ThemeProvider loadFonts={false}><Button>{baseline.primary}</Button></ThemeProvider>;
+  return (
+    <ThemeProvider>
+      <Button>{baseline.primary}</Button>
+    </ThemeProvider>
+  );
 }
 ```
 
