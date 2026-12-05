@@ -6,7 +6,13 @@ import {
   UIProvider, type UIMessageOverrides, type MotionPolicy,
 } from '@m3-ui/ui';
 
-import { MutableThreePaneScaffoldState, PaneAdaptedValue, ThreePaneScaffold, defaultPaneScaffoldDirective, supportingPaneScaffoldOrder } from '@m3-ui/ui/layout';
+import { ThreePaneScaffold } from '@m3-ui/ui/layout/advanced';
+import {
+  MutableThreePaneScaffoldState,
+  PaneAdaptedValue,
+  defaultPaneScaffoldDirective,
+  supportingPaneScaffoldOrder,
+} from '@m3-ui/ui/layout/core';
 
 const meta = { title: 'Foundations/UIProvider', parameters: { layout: 'fullscreen' } } satisfies Meta;
 export default meta;

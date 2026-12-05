@@ -1061,6 +1061,12 @@ export const materialConformanceRegistry = {
   ],
   nonComponents: [
     {
+      id: 'ui-preferences',
+      sourcePrefixes: ['packages/ui/src/provider/'],
+      reason:
+        'UIProvider, inherited locale and message preferences, and web motion policy are shared application infrastructure. Material component families consume these preferences without owning a competing state model.',
+    },
+    {
       id: 'theme-runtime',
       sourcePrefixes: ['packages/ui/src/theme/'],
       reason:
