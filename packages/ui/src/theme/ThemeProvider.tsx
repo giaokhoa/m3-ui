@@ -1,27 +1,30 @@
 import '@m3-ui/tokens/theme.css';
 import {
-  createContext,
-  useContext,
   useMemo,
   useState,
   type CSSProperties,
   type HTMLAttributes,
   type PropsWithChildren,
 } from 'react';
-import { UNSAFE_PortalProvider } from 'react-aria';
+import { UNSAFE_PortalProvider, useIsSSR } from 'react-aria';
 import { createPortal } from 'react-dom';
 import { getBaselineColorScheme } from './baseline';
 import { schemeToCssVariables } from './cssVariables';
 import { createDynamicColorScheme } from './dynamic';
-import type { ColorScheme, ThemeMode } from './types';
+import { ThemeContext, type RippleFocusIndication } from './ThemeContext';
+import type { ThemeMode } from './types';
+
+export {
+  useTheme,
+  type RippleFocusIndication,
+  type ThemeContextValue,
+} from './ThemeContext';
 
 const defaultFontStylesheet =
   'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap';
 
 export type ThemeStyle = CSSProperties &
   Record<`--${string}`, string | number | undefined>;
-
-export type RippleFocusIndication = 'opacity' | 'inset-ring';
 
 export interface ThemeProviderProps
   extends PropsWithChildren<
@@ -46,16 +49,6 @@ export interface ThemeProviderProps
   style?: ThemeStyle;
 }
 
-export interface ThemeContextValue {
-  mode: ThemeMode;
-  sourceColor?: string;
-  contrastLevel: number;
-  rippleFocus: RippleFocusIndication;
-  scheme: ColorScheme;
-}
-
-const ThemeContext = createContext<ThemeContextValue | null>(null);
-
 export function ThemeProvider({
   mode = 'light',
   sourceColor,
@@ -66,6 +59,8 @@ export function ThemeProvider({
   style,
   ...props
 }: ThemeProviderProps) {
+  // Match the server tree during hydration; React Aria unlocks portals after it.
+  const isSSR = useIsSSR();
   const scheme = useMemo(
     () =>
       sourceColor
@@ -104,7 +99,7 @@ export function ThemeProvider({
         <div {...props} data-m3-theme="" data-theme={mode} style={themeStyle}>
           {children}
         </div>
-        {externalPortalContainer !== undefined || typeof document === 'undefined'
+        {externalPortalContainer !== undefined || isSSR
           ? null
           : createPortal(
               <div
@@ -119,12 +114,4 @@ export function ThemeProvider({
       </UNSAFE_PortalProvider>
     </ThemeContext.Provider>
   );
-}
-
-export function useTheme(): ThemeContextValue {
-  const context = useContext(ThemeContext);
-  if (!context) {
-    throw new Error('useTheme must be used within a ThemeProvider');
-  }
-  return context;
 }

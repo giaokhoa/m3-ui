@@ -1,7 +1,7 @@
 import '@m3-ui/tokens/ripple.css';
 import clsx from 'clsx';
 import type { CSSProperties, HTMLAttributes } from 'react';
-import { useTheme } from '../../theme/ThemeProvider';
+import { useTheme } from '../../theme/ThemeContext';
 import type { RippleController } from './useRipple';
 import './ripple.css';
 

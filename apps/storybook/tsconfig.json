@@ -1,4 +1,12 @@
 {
   "extends": "../../tsconfig.base.json",
-  "include": [".storybook/**/*.ts", ".storybook/**/*.tsx", "stories/**/*.ts", "stories/**/*.tsx"]
+  "include": [
+    ".storybook/**/*.ts",
+    ".storybook/**/*.tsx",
+    "stories/**/*.ts",
+    "stories/**/*.tsx",
+    "hydration-browser/**/*.ts",
+    "hydration-browser/**/*.tsx",
+    "playwright.hydration.config.ts"
+  ]
 }

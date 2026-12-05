@@ -5,7 +5,7 @@ import {
 } from 'react-aria-components';
 import '@m3-ui/tokens/switch.css';
 import { Ripple, useRipple } from '../../internal/ripple';
-import { useTheme } from '../../theme/ThemeProvider';
+import { useTheme } from '../../theme/ThemeContext';
 import {
   switchStateLayerRadius,
   switchTrackFocusRingRadius,

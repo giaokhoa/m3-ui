@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
-import { ThemeProvider } from './ThemeProvider';
+import { ThemeProvider, useTheme } from './ThemeProvider';
 
 describe('ThemeProvider ownership boundary', () => {
   it('supports an externally rendered portal container without creating a body portal', () => {
@@ -52,5 +52,31 @@ describe('ThemeProvider ownership boundary', () => {
     );
 
     expect(markup).toContain('--primary:hotpink');
+  });
+});
+
+describe('public theme readers', () => {
+  function ThemeName() {
+    const { mode, rippleFocus } = useTheme();
+    return <span>{mode}:{rippleFocus}</span>;
+  }
+
+  it('reads the nearest provider for nested theme scopes', () => {
+    const markup = renderToStaticMarkup(
+      <ThemeProvider mode="light" rippleFocus="opacity">
+        <ThemeName />
+        <ThemeProvider mode="dark" rippleFocus="inset-ring">
+          <ThemeName />
+        </ThemeProvider>
+      </ThemeProvider>,
+    );
+    expect(markup).toContain('<span>light:opacity</span>');
+    expect(markup).toContain('<span>dark:inset-ring</span>');
+  });
+
+  it('reports a missing provider to public hook callers', () => {
+    expect(() => renderToStaticMarkup(<ThemeName />)).toThrow(
+      'useTheme must be used within a ThemeProvider',
+    );
   });
 });
