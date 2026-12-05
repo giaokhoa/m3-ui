@@ -289,7 +289,7 @@ export function ThreePaneScaffold({
   style,
   ...props
 }: ThreePaneScaffoldProps) {
-  const { messages } = useUI();
+  const { direction: uiDirection, messages } = useUI();
   const reducedMotion = usePrefersReducedMotion();
   const paneExpansionHandleAriaLabel = paneExpansionHandleAriaLabelProp ?? messages.layout.expansionHandle;
   const defaultPaneAriaLabels = {
@@ -370,6 +370,8 @@ export function ThreePaneScaffold({
     () => getLevitatedResizeStatesSnapshot(resizeStates),
   );
 
+  // A locale scope can change direction without changing the root's size.
+  // Measure computed direction after commit so local DOM/CSS overrides still win.
   useLayoutEffect(() => {
     const root = rootRef.current;
     if (root === null || typeof window === 'undefined') return;
@@ -403,7 +405,7 @@ export function ThreePaneScaffold({
       window.removeEventListener('resize', measure);
       window.removeEventListener('scroll', measure, true);
     };
-  }, [className, props.dir, style?.direction]);
+  }, [className, props.dir, style?.direction, uiDirection]);
 
   useLayoutEffect(() => {
     expansionState.onMeasured(geometry.width, geometry.direction);
