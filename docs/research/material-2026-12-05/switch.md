@@ -19,3 +19,11 @@ The existing web component has the correct Material static geometry and React Ar
 ## Delivery
 
 Implementation and focused validation are recorded in this PR. The parent initiative runs the complete integrated CI matrix and independent Standards/Spec code review before reporting readiness.
+
+## React Aria capability decision
+
+The official [AI entrypoint](https://react-aria.adobe.com/ai), locked `react-aria` skill, [Switch](https://react-aria.adobe.com/Switch) and [useMove](https://react-aria.adobe.com/useMove) were checked against the installed RAC 1.21.1 / React Aria 3.52.1 implementation. RAC exposes the existing Switch `ToggleState` through public render props; selection commits use that state directly. No dependency upgrade or mirrored selection state is necessary.
+
+`useMove` normalizes deltas, but reports pointer cancellation through the same `onMoveEnd` callback as successful release, and stops pointer-down propagation when attached to a visual child. The required canceled-drag rollback and existing parent Switch press therefore need a narrow pointer geometry adapter. It measures the currently painted thumb, follows horizontal movement, distinguishes release/cancel, and suppresses the one click produced by a completed drag. RAC retains its press cancellation/cleanup, keyboard, focus and hidden input behavior; shared Ripple continues to receive RAC PressEvents. Browser gesture slop and vertical pan handling are explicit web adaptations. There is no second generic press/focus state machine.
+
+Initial red/green evidence: two browser regressions first failed with the old `0s` pressed transition and fixed 16px thumb center during a 12px drag. The implementation passes both and the seven existing Switch behavior/geometry checks. Pointer movement is immediate while press/release and settling use the existing generated FastSpatial timing.
