@@ -1,3 +1,5 @@
+import { usePrefersReducedMotion } from '../../internal/motion/usePrefersReducedMotion';
+import { useUI } from '../../provider/UIContext';
 import clsx from 'clsx';
 import {
   useLayoutEffect,
@@ -123,9 +125,14 @@ export function Tabs({
   indicatorColor,
   className,
   style,
-  'aria-label': ariaLabel = 'Tabs',
+  'aria-label': ariaLabelProp,
   ...props
 }: TabsProps) {
+  const reducedMotion = usePrefersReducedMotion();
+
+  const { messages } = useUI();
+  const ariaLabel = ariaLabelProp ?? messages.navigation.tabs;
+
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -156,11 +163,8 @@ export function Tabs({
       );
 
       if (mode === 'scrollable') {
-        const reduceMotion = window.matchMedia(
-          '(prefers-reduced-motion: reduce)',
-        ).matches;
         selected.scrollIntoView({
-          behavior: reduceMotion ? 'auto' : 'smooth',
+          behavior: reducedMotion ? 'auto' : 'smooth',
           block: 'nearest',
           inline: 'nearest',
         });
@@ -181,7 +185,7 @@ export function Tabs({
       resizeObserver.disconnect();
       mutationObserver.disconnect();
     };
-  }, [items.length, mode, variant]);
+  }, [items.length, mode, variant, reducedMotion]);
 
   const tabsStyle = {
     ...getTabsStyle(variant, mode, {

@@ -73,15 +73,15 @@
 .date-picker__content {
   min-block-size: 0;
   flex: 1;
-  animation-duration: var(--_date-picker-effects-in-duration), var(--_date-picker-spatial-duration);
+  animation-duration: var(--m3-motion-duration, var(--_date-picker-effects-in-duration), var(--_date-picker-spatial-duration));
   animation-timing-function: var(--_date-picker-effects-in-easing), var(--_date-picker-spatial-easing);
   animation-fill-mode: both, both;
 }
 .date-picker[data-display-mode='calendar'] .date-picker__content {
-  animation-name: date-picker-fade-in, date-picker-calendar-enter;
+  animation-name: var(--m3-motion-animation, date-picker-fade-in, date-picker-calendar-enter);
 }
 .date-picker[data-display-mode='input'] .date-picker__content {
-  animation-name: date-picker-fade-in, date-picker-input-enter;
+  animation-name: var(--m3-motion-animation, date-picker-fade-in, date-picker-input-enter);
 }
 .date-picker__calendar { box-sizing: border-box; inline-size: 100%; block-size: 100%; padding-inline: var(--_date-picker-horizontal-padding); outline: none; }
 .date-picker__calendar-nav { display: flex; min-block-size: var(--_date-picker-month-year-height); align-items: center; justify-content: space-between; padding-inline: 4px; }
@@ -131,7 +131,7 @@
   gap: 12px 16px;
   overflow: auto;
   padding: 8px 24px 24px;
-  animation: date-picker-year-enter var(--_date-picker-effects-in-duration) var(--_date-picker-effects-in-easing) both;
+  animation: var(--m3-motion-animation, date-picker-year-enter var(--_date-picker-effects-in-duration) var(--_date-picker-effects-in-easing) both);
 }
 .date-picker__year { position: relative; display: flex; box-sizing: border-box; min-block-size: 36px; align-items: center; justify-content: center; overflow: hidden; border: 0; border-radius: 999px; padding: 0; background: transparent; color: var(--on-surface-variant); cursor: pointer; font-family: var(--_date-picker-body-font-family); font-size: var(--_date-picker-body-font-size); --ripple-color: currentColor; }
 .date-picker__year[data-selected] { background: var(--primary); color: var(--on-primary); }
@@ -188,13 +188,6 @@
 @keyframes date-picker-calendar-enter { from { transform: translateY(calc(0px - var(--_date-picker-mode-parallax))); } to { transform: translateY(0); } }
 @keyframes date-picker-input-enter { from { transform: translateY(100%); } to { transform: translateY(0); } }
 @keyframes date-picker-year-enter { from { opacity: 0.6; transform: scaleY(0.92); transform-origin: top; } to { opacity: 1; transform: scaleY(1); transform-origin: top; } }
-
-@media (prefers-reduced-motion: reduce) {
-  .date-picker__content,
-  .date-picker__year-picker {
-    animation-duration: 0s;
-  }
-}
 
 @media (forced-colors: active) {
   .date-picker__month-button:focus-visible,

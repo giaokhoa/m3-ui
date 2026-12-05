@@ -23,7 +23,7 @@ export interface DatePickerCommonProps
     HTMLAttributes<HTMLDivElement>,
     'defaultValue' | 'onChange' | 'title'
   > {
-  /** Locale used for month, weekday and headline formatting. */
+  /** Inherits UIProvider/React Aria. Formats Gregorian ISO dates using locale language/digits/week rules. */
   locale?: string;
   /** Logical first day of the week. React Aria otherwise uses the locale default. */
   firstDayOfWeek?: DatePickerFirstDayOfWeek;

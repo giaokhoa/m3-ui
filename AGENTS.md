@@ -54,3 +54,7 @@ Do not bypass the parent/subissue structure by implementing a multi-agent resear
 Do not mix unrelated `packages/ui/src/layout/**` work into component/theme/token migrations. Layout parity work has its own scope unless the task explicitly requires both.
 
 Upstream AndroidX/Figma/Material Web research is for Material facts, behavior, semantic identity, API capability, and drift. It is not permission to reopen the repository's token/theme/runtime ownership model without a concrete requirement that the documented architecture cannot satisfy.
+
+## Approved web UI policies
+
+`UIProvider` owns inheritable locale, typed library messages and `auto | reduced | full` motion policy. The root motion default is `auto`, which respects the browser's reduced-motion preference; explicit `full` retains Material timing for application/parity use. Runtime CSS/effects may apply this web preference without rewriting immutable tokens. Locale determines React Aria keyboard direction and the matching DOM direction; do not add a conflicting global `dir` override. ThemeProvider mirrors UI scope into its owned portal but does not own these policies. See `packages/ui/src/provider/README.md` for the provider and SSR contract.

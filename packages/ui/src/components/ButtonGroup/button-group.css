@@ -40,7 +40,7 @@
 
 .button-group__item {
   overflow: visible;
-  transition: inline-size var(--_button-group-motion-duration) var(--_button-group-motion-easing);
+  transition: var(--m3-motion-transition, inline-size var(--_button-group-motion-duration) var(--_button-group-motion-easing));
 }
 
 .button-group__item > .button {
@@ -119,7 +119,6 @@
   block-size: 100%;
 }
 
-
 .button-group--connected .button-group__row {
   align-items: center;
 }
@@ -127,7 +126,7 @@
 .button-group__connected-item {
   min-block-size: var(--_button-group-height);
   border-radius: var(--_button-group-inner-corner);
-  transition: border-radius var(--_button-group-motion-duration) var(--_button-group-motion-easing);
+  transition: var(--m3-motion-transition, border-radius var(--_button-group-motion-duration) var(--_button-group-motion-easing));
   --ripple-color: var(--_button-content-color);
 }
 
@@ -161,13 +160,6 @@
 
 .button-group__connected-item[data-selected] {
   border-radius: var(--_button-group-full-corner);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .button-group__item,
-  .button-group__connected-item {
-    transition-duration: 0s;
-  }
 }
 
 @media (forced-colors: active) {

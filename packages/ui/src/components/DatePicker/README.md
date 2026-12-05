@@ -48,3 +48,7 @@ Tests should cover the actual semantic/rendering result:
 - existing clipping, calendar geometry, date selection, keyboard behavior, locale behavior, motion, and Dialog composition remain correct.
 
 Do not add a source-regex guard for `.elevation-host`, wrapper names, or a particular DOM hierarchy. If the paint implementation changes, update these notes and validate the resulting Material behavior directly.
+
+## Locale and calendar values
+
+Omitted `locale` inherits UIProvider/React Aria. Library labels inherit `messages.datePicker`; explicit title/label props remain caller-owned. Values, displayed-month anchors and year limits are Gregorian ISO dates. Both the React Aria calendar and Intl headline/month use the Gregorian calendar for every locale, including locales with non-Gregorian defaults. Language, digits and week conventions still follow locale. See [UI preferences](../../provider/README.md).

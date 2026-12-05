@@ -135,12 +135,12 @@
   opacity: calc(var(--_scrim-container-opacity) * var(--_scrim-alpha, 1));
   pointer-events: none;
   transition-property: opacity;
-  transition-duration: var(--_navigation-drawer-open-duration);
+  transition-duration: var(--m3-motion-duration, var(--_navigation-drawer-open-duration));
   transition-timing-function: var(--_navigation-drawer-open-easing);
 }
 
 .modal-navigation-drawer-overlay[data-state='closed']::before {
-  transition-duration: var(--_navigation-drawer-close-duration);
+  transition-duration: var(--m3-motion-duration, var(--_navigation-drawer-close-duration));
   transition-timing-function: var(--_navigation-drawer-close-easing);
 }
 
@@ -168,19 +168,19 @@
 .dismissible-navigation-drawer[data-ready]:not([data-dragging]) .dismissible-navigation-drawer__sheet-frame,
 .dismissible-navigation-drawer[data-ready]:not([data-dragging]) .dismissible-navigation-drawer__content {
   transition-property: transform;
-  transition-duration: var(--_navigation-drawer-settle-duration);
+  transition-duration: var(--m3-motion-duration, var(--_navigation-drawer-settle-duration));
   transition-timing-function: var(--_navigation-drawer-settle-easing);
 }
 
 .modal-navigation-drawer-overlay[data-state='open']:not([data-dragging]) .modal-navigation-drawer__sheet-frame {
-  transition-duration: var(--_navigation-drawer-open-duration);
+  transition-duration: var(--m3-motion-duration, var(--_navigation-drawer-open-duration));
   transition-timing-function: var(--_navigation-drawer-open-easing);
 }
 
 .modal-navigation-drawer-overlay[data-state='closed']:not([data-dragging]) .modal-navigation-drawer__sheet-frame,
 .dismissible-navigation-drawer[data-ready][data-state='closed']:not([data-dragging]) .dismissible-navigation-drawer__sheet-frame,
 .dismissible-navigation-drawer[data-ready][data-state='closed']:not([data-dragging]) .dismissible-navigation-drawer__content {
-  transition-duration: var(--_navigation-drawer-close-duration);
+  transition-duration: var(--m3-motion-duration, var(--_navigation-drawer-close-duration));
   transition-timing-function: var(--_navigation-drawer-close-easing);
 }
 
@@ -203,20 +203,4 @@
 
 .dismissible-navigation-drawer[data-state='closed']:not([data-dragging]) .dismissible-navigation-drawer__sheet-frame {
   visibility: hidden;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .modal-navigation-drawer-overlay,
-  .dismissible-navigation-drawer {
-    --_navigation-drawer-open-duration: 0ms;
-    --_navigation-drawer-settle-duration: 0ms;
-    --_navigation-drawer-close-duration: 0ms;
-  }
-
-  .modal-navigation-drawer-overlay::before,
-  .modal-navigation-drawer__sheet-frame,
-  .dismissible-navigation-drawer__sheet-frame,
-  .dismissible-navigation-drawer__content {
-    transition-duration: 0ms;
-  }
 }

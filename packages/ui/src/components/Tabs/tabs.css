@@ -102,7 +102,7 @@
   display: inline-flex;
   flex: 0 0 auto;
   height: var(--_tabs-icon-size);
-  transition: color var(--_tabs-motion-duration) var(--_tabs-motion-easing);
+  transition: var(--m3-motion-transition, color var(--_tabs-motion-duration) var(--_tabs-motion-easing));
   width: var(--_tabs-icon-size);
 }
 
@@ -121,7 +121,7 @@
   letter-spacing: var(--_tabs-label-letter-spacing);
   line-height: var(--_tabs-label-line-height);
   text-align: center;
-  transition: color var(--_tabs-motion-duration) var(--_tabs-motion-easing);
+  transition: var(--m3-motion-transition, color var(--_tabs-motion-duration) var(--_tabs-motion-easing));
 }
 
 .tabs__indicator {
@@ -133,9 +133,8 @@
   pointer-events: none;
   position: absolute;
   transform: translateX(var(--_tabs-indicator-x, 0px));
-  transition:
-    transform var(--_tabs-motion-duration) var(--_tabs-motion-easing),
-    width var(--_tabs-motion-duration) var(--_tabs-motion-easing);
+  transition: var(--m3-motion-transition, transform var(--_tabs-motion-duration) var(--_tabs-motion-easing),
+    width var(--_tabs-motion-duration) var(--_tabs-motion-easing));
   width: var(--_tabs-indicator-width, 0px);
   z-index: 3;
 }
@@ -160,12 +159,4 @@
 
 .tabs__divider {
   width: 100%;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tabs__icon,
-  .tabs__indicator,
-  .tabs__label {
-    transition: none;
-  }
 }

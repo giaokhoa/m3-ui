@@ -144,3 +144,9 @@ Visual behavior of theme-sensitive components is additionally covered through St
 - Repository overview and commands: root `README.md`
 
 For agent implementation work, root `AGENTS.md` selects the required Material parity/compiler skills.
+
+## Application UI scope
+
+Locale, library messages and motion policy are owned by the separate lightweight `UIProvider`. Place it outside ThemeProvider so the theme's owned body portal mirrors its `lang`, `dir` and resolved motion CSS variables. ThemeProvider does not compute or override those preferences. A nested UI scope that owns overlays should contain its own ThemeProvider; external portal hosts remain caller-owned. See [UI preferences](../provider/README.md).
+
+Without an enclosing UIProvider, ThemeProvider leaves native `lang` and `dir` inheritance intact rather than imposing the browser locale on the document. Its ordinary scope follows wrapper/document direction changes, and its body portal follows document direction. Explicit ThemeProvider HTML `lang`/`dir` attributes still apply to both owned surfaces. Use UIProvider when locale and React Aria keyboard direction need to travel together into a portal.

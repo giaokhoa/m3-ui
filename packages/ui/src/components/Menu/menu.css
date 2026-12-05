@@ -5,9 +5,8 @@
   max-block-size: calc(100vh - 16px);
   overflow: visible;
   transform-origin: var(--trigger-anchor-point);
-  transition:
-    opacity var(--_menu-motion-duration) var(--_menu-motion-easing),
-    transform var(--_menu-motion-duration) var(--_menu-motion-easing);
+  transition: var(--m3-motion-transition, opacity var(--_menu-motion-duration) var(--_menu-motion-easing),
+    transform var(--_menu-motion-duration) var(--_menu-motion-easing));
 }
 
 .menu-surface {
@@ -59,9 +58,8 @@
   outline: none;
   opacity: var(--_menu-item-opacity);
   user-select: none;
-  transition:
-    border-radius var(--_menu-motion-duration) var(--_menu-motion-easing),
-    background-color var(--_menu-motion-duration) var(--_menu-motion-easing);
+  transition: var(--m3-motion-transition, border-radius var(--_menu-motion-duration) var(--_menu-motion-easing),
+    background-color var(--_menu-motion-duration) var(--_menu-motion-easing));
   --ripple-color: var(--_menu-item-label-color);
 }
 
@@ -131,9 +129,8 @@
   border-start-end-radius: var(--_menu-group-radius-top-end);
   border-end-start-radius: var(--_menu-group-radius-bottom-start);
   border-end-end-radius: var(--_menu-group-radius-bottom-end);
-  transition:
-    border-radius var(--_menu-motion-duration) var(--_menu-motion-easing),
-    background-color var(--_menu-motion-duration) var(--_menu-motion-easing);
+  transition: var(--m3-motion-transition, border-radius var(--_menu-motion-duration) var(--_menu-motion-easing),
+    background-color var(--_menu-motion-duration) var(--_menu-motion-easing));
 }
 
 .menu-section--segmented + .menu-section--segmented {
@@ -175,12 +172,4 @@
 
 [dir='rtl'] .menu-item {
   text-align: start;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .menu-popover,
-  .menu-item,
-  .menu-section--segmented {
-    transition: none;
-  }
 }

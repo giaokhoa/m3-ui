@@ -112,3 +112,7 @@ The reviewed Compose mapping includes `TimePicker`, `TimeInput`, `TimeScroll`, a
 - [Date pickers](/docs/components/date-picker) — calendar-date selection.
 - [Text field](/docs/components/text-field) — general typed input.
 - [Adaptive layout](/docs/develop/layout) — window-level adaptation, distinct from TimePicker's local `layout="auto"`.
+
+## Application locale
+
+Time components inherit the UIProvider/React Aria locale and `messages.timePicker`; an explicit component `locale` wins. Dial/scroll numbers, period names and unit descriptions are localized. TimeInput retains ASCII raw draft digits and the numeric `{ hour, minute }` / explicit `is24Hour` contract.

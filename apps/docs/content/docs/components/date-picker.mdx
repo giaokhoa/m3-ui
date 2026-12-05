@@ -93,3 +93,7 @@ Material supplies picker hierarchy, calendar/input presentation, shape, typograp
 - [Time pickers](/docs/components/time-picker) — time-of-day selection.
 - [Dialog](/docs/components/dialog) — browser modal lifecycle for modal picker composition.
 - [Forms and validation](/docs/develop/forms) — form ownership and application validation.
+
+## Application locale
+
+Date pickers inherit the UIProvider/React Aria locale and `messages.datePicker`; an explicit component `locale` or `title` wins. Public values and visible-month anchors are Gregorian ISO dates for every locale, including locales with another default calendar. Language, digits and week rules remain localized.

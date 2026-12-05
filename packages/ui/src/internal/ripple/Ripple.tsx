@@ -4,6 +4,7 @@ import type { CSSProperties, HTMLAttributes } from 'react';
 import { useTheme } from '../../theme/ThemeContext';
 import type { RippleController } from './useRipple';
 import './ripple.css';
+import { usePrefersReducedMotion } from '../motion/usePrefersReducedMotion';
 
 type RippleStyle = CSSProperties & Record<`--${string}`, string | number>;
 
@@ -48,6 +49,7 @@ export function Ripple({
   ...props
 }: RippleProps) {
   const { rippleFocus } = useTheme();
+  const reducedMotion = usePrefersReducedMotion();
   const resolvedStateInteraction = resolveRippleStateInteraction(state ?? {});
   const hasFocus = state?.isFocusVisible ?? false;
 
@@ -67,6 +69,7 @@ export function Ripple({
       ref={controller.containerRef}
       aria-hidden="true"
       className={clsx('ripple', className)}
+      data-reduced-motion={reducedMotion || undefined}
       data-focus-ring-radius={focusRingRadius === undefined ? undefined : true}
       data-focus-visible={
         rippleFocus === 'opacity' && hasFocus ? true : undefined

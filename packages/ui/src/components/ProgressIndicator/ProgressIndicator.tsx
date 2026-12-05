@@ -565,6 +565,8 @@ function ProgressRoot({
     wavy: boolean;
     bufferValue?: number;
   }) {
+  const reducedMotion = usePrefersReducedMotion();
+
   const bufferFraction = progressFraction(bufferValue, minValue, maxValue);
 
   return (
@@ -577,6 +579,7 @@ function ProgressRoot({
         kind === 'linear' && bufferValue !== undefined ? bufferValue : undefined
       }
       data-four-color={fourColor || undefined}
+      data-reduced-motion={reducedMotion || undefined}
       data-kind={kind}
       data-variant={wavy ? 'wavy' : 'standard'}
       className={(renderProps) => {

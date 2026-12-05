@@ -365,14 +365,6 @@
   transform: translateY(-50%);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .slider__handle,
-  .slider__handle-nub,
-  .slider__value-indicator {
-    transition: none;
-  }
-}
-
 @media (forced-colors: active) {
   .slider__segment,
   .slider__handle-nub,

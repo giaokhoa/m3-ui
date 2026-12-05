@@ -1,3 +1,5 @@
+import { usePrefersReducedMotion } from '../../internal/motion/usePrefersReducedMotion';
+import { useUI } from '../../provider/UIContext';
 import clsx from 'clsx';
 import {
   useEffect,
@@ -311,10 +313,13 @@ export interface NavigationDrawerListProps extends NavigationSelectionProps {
 
 /** Selects in-page panels with RAC tabs, or groups route links without tab roles. */
 export function NavigationDrawerList({
-  'aria-label': label = 'Navigation panels',
+  'aria-label': labelProp,
   children,
   ...props
 }: NavigationDrawerListProps) {
+  const { messages } = useUI();
+  const label = labelProp ?? messages.navigation.panels;
+
   return (
     <NavigationCollection
       {...props}
@@ -402,12 +407,15 @@ function DrawerSheet({
   className,
   style,
   children,
-  'aria-label': ariaLabel = 'Navigation menu',
+  'aria-label': ariaLabelProp,
   ...props
 }: DrawerSheetDomProps &
   PermanentDrawerSheetStyleOptions & {
     variant: 'permanent' | 'dismissible' | 'modal';
   }) {
+  const { messages } = useUI();
+  const ariaLabel = ariaLabelProp ?? messages.navigation.menu;
+
   const styleFactory =
     variant === 'modal'
       ? getModalDrawerSheetStyle
@@ -532,6 +540,10 @@ export function ModalNavigationDrawer({
   children,
   ...props
 }: ModalNavigationDrawerProps) {
+  const reducedMotion = usePrefersReducedMotion();
+
+  const { messages } = useUI();
+
   const internalState = useDrawerState();
   const drawerState = state ?? internalState;
   useSyncExternalStore(drawerState.subscribe, drawerState.getSnapshot, drawerState.getSnapshot);
@@ -568,13 +580,12 @@ export function ModalNavigationDrawer({
     }
     if (!keepOverlayMounted) return;
 
-    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const delay = reducedMotion
       ? 0
       : durationToMilliseconds(navigationDrawerRuntime.motion.close.duration) + 32;
     closeTimerRef.current = setTimeout(finishClose, delay);
     return clearCloseTimer;
-  }, [drawerState.isOpen, gesture.isDragging, keepOverlayMounted]);
+  }, [drawerState.isOpen, gesture.isDragging, keepOverlayMounted, reducedMotion]);
 
   useEffect(() => () => clearCloseTimer(), []);
 
@@ -640,7 +651,7 @@ export function ModalNavigationDrawer({
         <AriaModal className="modal-navigation-drawer__modal">
           <AriaDialog
             ref={frameRef}
-            aria-label="Navigation menu"
+            aria-label={props['aria-label'] ?? messages.navigation.menu}
             className="modal-navigation-drawer__sheet-frame"
             style={motionStyle}
             onTransitionEnd={handleSheetTransitionEnd}

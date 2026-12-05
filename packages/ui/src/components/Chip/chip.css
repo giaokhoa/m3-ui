@@ -46,13 +46,13 @@
   min-block-size: var(--_chip-height);
   align-items: stretch;
   border-radius: var(--_chip-container-radius);
-  transition: var(--_chip-shape-transition);
+  transition: var(--m3-motion-transition, var(--_chip-shape-transition));
 }
 
 .chip__visual > .elevation {
   z-index: 0;
   transition-property: box-shadow;
-  transition-duration: var(--_chip-elevation-duration, 0ms);
+  transition-duration: var(--m3-motion-duration, var(--_chip-elevation-duration, 0ms));
   transition-timing-function: var(--_chip-elevation-easing, linear);
 }
 
@@ -141,13 +141,6 @@
 .chip__avatar > svg {
   inline-size: 100%;
   block-size: 100%;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .chip__visual,
-  .chip__visual > .elevation {
-    transition: none !important;
-  }
 }
 
 @media (forced-colors: active) {

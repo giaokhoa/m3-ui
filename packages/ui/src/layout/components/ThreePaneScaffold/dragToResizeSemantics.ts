@@ -1,3 +1,4 @@
+import { defaultMessages } from '../../../provider/messages';
 import {
   DragToResizeValue,
   type DragToResizeState,
@@ -15,16 +16,7 @@ export interface DragToResizeHandleAriaStrings {
 
 /** Pinned English defaults from AndroidX adaptive-layout strings.xml. */
 export const defaultDragToResizeHandleAriaStrings: DragToResizeHandleAriaStrings =
-  Object.freeze({
-    expandedState: 'expanded',
-    collapsedState: 'collapsed',
-    partiallyExpandedState: 'partially expanded',
-    expandAction: 'expand',
-    collapseAction: 'collapse',
-    partiallyExpandAction: 'partially expand',
-    describe: (stateDescription: string, actionDescription: string) =>
-      `${stateDescription}. ${actionDescription}`,
-  });
+  Object.freeze(defaultMessages.paneResize);
 
 function stateDescription(
   value: DragToResizeValue,

@@ -22,7 +22,7 @@
 .card > .elevation {
   z-index: 0;
   transition-property: box-shadow;
-  transition-duration: var(--_card-elevation-duration, 0ms);
+  transition-duration: var(--m3-motion-duration, var(--_card-elevation-duration, 0ms));
   transition-timing-function: var(--_card-elevation-easing, linear);
 }
 
@@ -58,12 +58,6 @@
   min-inline-size: 0;
   flex-direction: column;
   color: inherit;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card > .elevation {
-    transition: none !important;
-  }
 }
 
 @media (forced-colors: active) {

@@ -53,36 +53,21 @@ The standard and expressive schemes distinguish those categories because spatial
 
 Material guidance describes the design intent of motion. Browser reduced-motion behavior is a web adaptation layered on top of that intent.
 
-For CSS-only transitions and animations, honor the user's `prefers-reduced-motion` preference in CSS. Removing the transition is usually clearer than replacing it with an arbitrary docs-only duration:
+`UIProvider` owns one inheritable browser policy:
 
-```css
-.component {
-  transition: transform var(--component-motion-duration)
-    var(--component-motion-easing);
-}
+- `auto` is the root default and observes live `prefers-reduced-motion` changes.
+- `reduced` removes nonessential interpolation and renders final feedback.
+- `full` deliberately preserves generated Material timing even when the system prefers reduced motion.
 
-@media (prefers-reduced-motion: reduce) {
-  .component {
-    transition: none;
-  }
-}
+```tsx
+<UIProvider motion="auto">
+  <ThemeProvider>{children}</ThemeProvider>
+</UIProvider>
 ```
 
-When JavaScript coordinates motion because layout measurement, delayed cleanup, or interaction state requires it, read the same browser preference before scheduling motion-dependent work:
+Runtime CSS and JavaScript effects read the same policy. Nested providers may override it; the owned theme portal mirrors the resolved CSS scope. The policy preserves geometry, navigation, selection, disclosure, operation completion and focus. ThreePaneScaffold renders its target frame and requests a zero-duration timeline from the standard transition driver. Custom application drivers retain lifecycle ownership.
 
-```ts
-const reducedMotion = window.matchMedia?.(
-  '(prefers-reduced-motion: reduce)',
-).matches;
-
-if (reducedMotion) {
-  finishTransitionImmediately();
-} else {
-  scheduleAnimatedTransition();
-}
-```
-
-Reduced motion should preserve the state change and interaction result. It should not disable navigation, selection, disclosure, loading completion, focus transfer, or other functional behavior merely because their visual transition is removed.
+This web policy follows [W3C guidance on animation from interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html). See [UI preferences](/docs/foundations/ui-provider) for inheritance, SSR and portal behavior.
 
 ## Component consumption
 
@@ -94,6 +79,6 @@ Do not port Compose animation APIs literally. Preserve the Material timing, easi
 
 ## Source-of-truth boundary
 
-This guide documents the Material motion contract; it does not create a new public motion theme API. Canonical motion values live in `packages/tokens/tokens/core/motion.json` and are emitted through `@m3-ui/tokens`.
+UIProvider exposes an application motion preference; it does not redefine the Material timing graph. Canonical motion values live in `packages/tokens/tokens/core/motion.json` and are emitted through `@m3-ui/tokens`.
 
 The pinned motion evidence audit records where Compose and Material Web agree and where they differ. Documentation should describe those differences explicitly instead of hiding them behind a generic claim of cross-platform parity.

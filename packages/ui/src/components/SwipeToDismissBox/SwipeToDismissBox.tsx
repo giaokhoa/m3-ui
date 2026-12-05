@@ -1,3 +1,5 @@
+import { usePrefersReducedMotion } from '../../internal/motion/usePrefersReducedMotion';
+import { useUI } from '../../provider/UIContext';
 import {
   type CSSProperties,
   type HTMLAttributes,
@@ -61,13 +63,6 @@ function joinClassName(...values: Array<string | undefined | false>) {
   return values.filter(Boolean).join(' ');
 }
 
-function prefersReducedMotion() {
-  return (
-    typeof window !== 'undefined' &&
-    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-  );
-}
-
 export function SwipeToDismissBox({
   value: controlledValue,
   defaultValue = 'settled',
@@ -84,6 +79,9 @@ export function SwipeToDismissBox({
   dir,
   ...props
 }: SwipeToDismissBoxProps) {
+  const reducedMotion = usePrefersReducedMotion();
+  const { direction: localeDirection } = useUI();
+
   const isControlled = controlledValue !== undefined;
   const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);
   const value = controlledValue ?? uncontrolledValue;
@@ -138,7 +136,7 @@ export function SwipeToDismissBox({
 
   useEffect(() => () => clearDismissTimer(), []);
 
-  const rtl = dir === 'rtl';
+  const rtl = (dir ?? localeDirection) === 'rtl';
   const logicalSign = rtl ? -1 : 1;
   const restingLogicalOffset =
     renderedValue === 'start-to-end'
@@ -162,7 +160,7 @@ export function SwipeToDismissBox({
     } else {
       pendingDismissRef.current = target;
       clearDismissTimer();
-      if (prefersReducedMotion()) {
+      if (reducedMotion) {
         setSettling(false);
         finishPendingDismiss();
       } else {
@@ -267,7 +265,7 @@ export function SwipeToDismissBox({
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
-    if (prefersReducedMotion()) setSettling(false);
+    if (reducedMotion) setSettling(false);
   };
 
   const direction = dismissValueForLogicalOffset(dragOffset ?? restingLogicalOffset);
@@ -279,7 +277,7 @@ export function SwipeToDismissBox({
       data-direction={direction}
       data-gestures-enabled={gesturesEnabled || undefined}
       data-state={renderedValue}
-      dir={dir}
+      dir={dir ?? localeDirection}
       ref={rootRef}
       style={
         {

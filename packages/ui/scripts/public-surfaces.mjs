@@ -38,6 +38,14 @@ function surface(subpath, source, output, tier, server, include) {
 
 export const publicSurfaces = [
   surface(
+    './provider',
+    'src/provider/index.ts',
+    'entries/provider',
+    'stable',
+    false,
+    (s) => s.scope === 'provider' && s.tier === 'stable',
+  ),
+  surface(
     '.',
     'src/index.ts',
     'index',
@@ -139,5 +147,6 @@ export function canonicalPublicImport(symbol) {
   }
   if (symbol.scope === 'layout') return '@m3-ui/ui/layout';
   if (symbol.scope === 'theme') return '@m3-ui/ui/theme';
+  if (symbol.scope === 'provider') return '@m3-ui/ui/provider';
   return symbol.family ? `@m3-ui/ui/${symbol.family}` : '@m3-ui/ui';
 }

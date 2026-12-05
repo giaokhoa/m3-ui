@@ -56,7 +56,7 @@
   border-radius: var(--_checkbox-container-radius);
   background: transparent;
   color: transparent;
-  transition: background-color var(--_checkbox-box-out-duration) var(--_checkbox-box-out-easing), border-color var(--_checkbox-box-out-duration) var(--_checkbox-box-out-easing), color var(--_checkbox-box-out-duration) var(--_checkbox-box-out-easing);
+  transition: var(--m3-motion-transition, background-color var(--_checkbox-box-out-duration) var(--_checkbox-box-out-easing), border-color var(--_checkbox-box-out-duration) var(--_checkbox-box-out-easing), color var(--_checkbox-box-out-duration) var(--_checkbox-box-out-easing));
 }
 
 .checkbox__box[data-state='checked'],
@@ -64,7 +64,7 @@
   border-color: var(--_checkbox-selected-container);
   background: var(--_checkbox-selected-container);
   color: var(--_checkbox-selected-icon);
-  transition-duration: var(--_checkbox-box-in-duration);
+  transition-duration: var(--m3-motion-duration, var(--_checkbox-box-in-duration));
   transition-timing-function: var(--_checkbox-box-in-easing);
 }
 
@@ -85,14 +85,14 @@
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   opacity: 0;
-  transition: stroke-dashoffset 0ms linear var(--_checkbox-mark-out-delay), opacity 0ms linear var(--_checkbox-mark-out-delay);
+  transition: var(--m3-motion-transition, stroke-dashoffset 0ms linear var(--_checkbox-mark-out-delay), opacity 0ms linear var(--_checkbox-mark-out-delay));
 }
 
 .checkbox__box[data-state='checked'] .checkbox__check-path,
 .checkbox__box[data-state='indeterminate'] .checkbox__indeterminate-path {
   stroke-dashoffset: 0;
   opacity: 1;
-  transition: stroke-dashoffset var(--_checkbox-mark-duration) var(--_checkbox-mark-easing), opacity 0ms linear;
+  transition: var(--m3-motion-transition, stroke-dashoffset var(--_checkbox-mark-duration) var(--_checkbox-mark-easing), opacity 0ms linear);
 }
 
 .checkbox__label {
@@ -126,18 +126,6 @@
 
 .checkbox[data-disabled] .checkbox__label {
   color: var(--_checkbox-disabled-label-color);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .checkbox__box,
-  .checkbox__box[data-state='checked'],
-  .checkbox__box[data-state='indeterminate'],
-  .checkbox__check-path,
-  .checkbox__indeterminate-path,
-  .checkbox__box[data-state='checked'] .checkbox__check-path,
-  .checkbox__box[data-state='indeterminate'] .checkbox__indeterminate-path {
-    transition: none;
-  }
 }
 
 @media (forced-colors: active) {

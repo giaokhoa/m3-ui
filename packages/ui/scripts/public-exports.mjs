@@ -2,6 +2,27 @@
 // Edit named exports and their tier here, then run pnpm --filter @m3-ui/ui exports:generate.
 export const publicExports = [
   {
+    from: 'src/provider/UIProvider.tsx',
+    tier: 'stable',
+    scope: 'provider',
+    values: ['UIProvider'],
+    types: ['UIProviderProps'],
+  },
+  {
+    from: 'src/provider/UIContext.ts',
+    tier: 'stable',
+    scope: 'provider',
+    values: ['useUI'],
+    types: ['MotionPolicy', 'UIDirection', 'UIPreferences'],
+  },
+  {
+    from: 'src/provider/messages.ts',
+    tier: 'stable',
+    scope: 'provider',
+    values: [],
+    types: ['UIMessages', 'UIMessageOverrides'],
+  },
+  {
     from: 'src/components/AppBarColumn/AppBarColumn.tsx',
     tier: 'stable',
     scope: 'components',

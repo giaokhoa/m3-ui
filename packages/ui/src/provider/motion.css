@@ -1,0 +1,13 @@
+/* System fallback for standalone components. A UI scope overrides these inherited
+   variables, including resetting them to initial for explicit full motion. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --m3-motion-transition: none;
+    --m3-motion-duration: 0ms;
+    --m3-motion-delay: 0ms;
+    --m3-motion-animation: none;
+    --m3-motion-scroll-behavior: auto;
+    --m3-motion-tooltip-opacity: 1;
+    --m3-motion-tooltip-scale: 1;
+  }
+}

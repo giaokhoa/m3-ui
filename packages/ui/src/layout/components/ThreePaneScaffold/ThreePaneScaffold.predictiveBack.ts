@@ -286,6 +286,7 @@ export function samplePredictiveBackReturnSpring(
 export function usePredictiveBackScale(
   state: PredictiveBackScaffoldState | undefined,
   stateIdentity: object | undefined = state,
+  reducedMotion = false,
 ): number {
   const progressFraction = composeFloat(state?.progressFraction ?? 0);
   const isPredictiveBackInProgress = state?.isPredictiveBackInProgress ?? false;
@@ -357,14 +358,22 @@ export function usePredictiveBackScale(
   }, [stateIdentity]);
 
   useLayoutEffect(() => {
+    if (reducedMotion) {
+      if (frameRef.current !== null) cancelFrame(frameRef.current);
+      frameRef.current = null;
+      collector.cancelReturn();
+      scaleRef.current = 1;
+      setAnimatedScale(1);
+      return;
+    }
     const emission = collector.collect({
       progressFraction,
       isPredictiveBackInProgress: predictiveBackRef.current,
     });
     processEmissionRef.current(emission);
-  }, [stateIdentity, progressFraction]);
+  }, [stateIdentity, progressFraction, reducedMotion]);
 
-  return animatedScale;
+  return reducedMotion ? 1 : animatedScale;
 }
 
 /**

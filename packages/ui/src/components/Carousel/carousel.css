@@ -36,15 +36,5 @@
   overflow: hidden;
   clip-path: inset(0 var(--_carousel-mask-inset, 0px) 0 var(--_carousel-mask-inset, 0px));
   transform: translateX(var(--_carousel-translation, 0px));
-  transition: clip-path 120ms linear, transform 120ms linear;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .carousel__item {
-    transition: none;
-  }
-
-  .carousel__viewport {
-    scroll-behavior: auto;
-  }
+  transition: var(--m3-motion-transition, clip-path 120ms linear, transform 120ms linear);
 }

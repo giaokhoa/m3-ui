@@ -1,3 +1,4 @@
+import { useUI } from '../../provider/UIContext';
 import '@m3-ui/tokens/elevation.css';
 import {
   createContext,
@@ -328,6 +329,8 @@ export function ExpandedDockedSearchBar({
   onDismiss,
   ...props
 }: ExpandedDockedSearchBarProps) {
+  const { messages } = useUI();
+
   const {
     dismiss,
     overlayRef,
@@ -344,7 +347,7 @@ export function ExpandedDockedSearchBar({
           {...mergedProps}
           ref={overlayRef}
           role="dialog"
-          aria-label={props['aria-label'] ?? 'Search'}
+          aria-label={props['aria-label'] ?? messages.common.search}
           data-elevation={searchViewTokens.containerElevation}
           data-state="expanded"
           className={join('search-view', 'search-view--docked', 'elevation-host', className)}
@@ -383,6 +386,8 @@ export function ExpandedDockedSearchBarWithGap({
   dropdownScrimColor,
   ...props
 }: ExpandedDockedSearchBarWithGapProps) {
+  const { messages } = useUI();
+
   const {
     dismiss,
     overlayRef,
@@ -410,7 +415,7 @@ export function ExpandedDockedSearchBarWithGap({
           {...mergedProps}
           ref={overlayRef}
           role="dialog"
-          aria-label={props['aria-label'] ?? 'Search'}
+          aria-label={props['aria-label'] ?? messages.common.search}
           data-state="expanded"
           className={join('search-view', 'search-view--docked-gap', className)}
           style={{
@@ -458,6 +463,8 @@ function FullScreenSearchSurface({
   contained = false,
   ...props
 }: FullScreenSearchSurfaceProps) {
+  const { messages } = useUI();
+
   const dismiss = () => {
     state.collapse();
     onDismiss?.();
@@ -473,7 +480,7 @@ function FullScreenSearchSurface({
       className="search-view-overlay"
     >
       <AriaModal className="search-view-modal">
-        <AriaDialog aria-label="Search" className="search-view-dialog">
+        <AriaDialog aria-label={props['aria-label'] ?? messages.common.search} className="search-view-dialog">
           <div
             {...props}
             data-elevation={searchViewTokens.containerElevation}

@@ -1,3 +1,5 @@
+import { useUI } from '../../../provider/UIContext';
+import { usePrefersReducedMotion } from '../../../internal/motion/usePrefersReducedMotion';
 import clsx from 'clsx';
 import {
   Activity,
@@ -209,11 +211,6 @@ const ResizeInteractiveSelector = [
   '[role="tab"]',
   '[role="treeitem"]',
 ].join(', ');
-const defaultPaneAriaLabels: Record<ThreePaneScaffoldRole, string> = {
-  primary: 'Primary pane',
-  secondary: 'Secondary pane',
-  tertiary: 'Tertiary pane',
-};
 
 function sameGeometry(a: ScaffoldGeometry, b: ScaffoldGeometry) {
   return (
@@ -282,7 +279,7 @@ export function ThreePaneScaffold({
   paneExpansionState,
   paneExpansionDragHandle,
   paneExpansionDragHandleMinTouchTargetSize = 48,
-  paneExpansionHandleAriaLabel = 'Pane expansion drag handle',
+  paneExpansionHandleAriaLabel: paneExpansionHandleAriaLabelProp,
   paneExpansionHandleAriaStrings,
   paneAriaLabels,
   levitatedPaneDragHandles,
@@ -292,6 +289,14 @@ export function ThreePaneScaffold({
   style,
   ...props
 }: ThreePaneScaffoldProps) {
+  const { messages } = useUI();
+  const reducedMotion = usePrefersReducedMotion();
+  const paneExpansionHandleAriaLabel = paneExpansionHandleAriaLabelProp ?? messages.layout.expansionHandle;
+  const defaultPaneAriaLabels = {
+    primary: messages.layout.primaryPane,
+    secondary: messages.layout.secondaryPane,
+    tertiary: messages.layout.tertiaryPane,
+  };
   if ((value === undefined) === (scaffoldState === undefined)) {
     throw new Error('ThreePaneScaffold requires exactly one of value or scaffoldState');
   }
@@ -449,7 +454,7 @@ export function ThreePaneScaffold({
     );
 
   const rawTransitionFrame = transitionActive
-    ? calculateTransitionFrameAt(stateFrame.progressFraction)
+    ? calculateTransitionFrameAt(reducedMotion ? 1 : stateFrame.progressFraction)
     : undefined;
   const currentTransitionSnapshot: ThreePaneScaffoldTransitionSnapshot | undefined =
     transitionActive
@@ -478,7 +483,7 @@ export function ThreePaneScaffold({
     animationPlayTimeMs,
     initialValueAnimationsClearRevision,
   );
-  const transitionFrame = candidateFrame.renderedFrame;
+  const transitionFrame = reducedMotion ? rawTransitionFrame : candidateFrame.renderedFrame;
 
   const expansionLayout = expansionState.getLayoutState(geometry.width, geometry.direction);
   const transitionScrimBlocks =
@@ -581,6 +586,7 @@ export function ThreePaneScaffold({
     return transitionSource.attach(
       transitionOwnerRef.current,
       (from, to, operation) => {
+        if (reducedMotion) return 0;
         const committedFrame = committedFrameRef.current;
         const localExcludedBounds: LayoutBounds[] = directive.excludedBounds.map((bound) => ({
           left: bound.left - geometry.viewportLeft,
@@ -658,6 +664,7 @@ export function ThreePaneScaffold({
       },
     );
   }, [
+    reducedMotion,
     transitionSource,
     geometry.width,
     geometry.height,
@@ -878,13 +885,13 @@ export function ThreePaneScaffold({
 
   const dragHandleAriaState = getPaneExpansionHandleAriaState(
     expansionState,
-    paneExpansionHandleAriaStrings,
+    { ...messages.paneExpansion, ...paneExpansionHandleAriaStrings },
   );
   const dragHandleAriaDescription =
     [dragHandleAriaState.valueText, dragHandleAriaState.description]
       .filter((value): value is string => value !== undefined)
       .join('. ') || undefined;
-  const predictiveBackScale = usePredictiveBackScale(stateFrame, activeScaffoldState);
+  const predictiveBackScale = usePredictiveBackScale(stateFrame, activeScaffoldState, reducedMotion);
 
   return (
     <div
@@ -961,7 +968,7 @@ export function ThreePaneScaffold({
               ? undefined
               : getDragToResizeHandleAriaState(
                   paneResizeState,
-                  levitatedPaneDragHandleAriaStrings,
+                  { ...messages.paneResize, ...levitatedPaneDragHandleAriaStrings },
                 );
           const paneResizeActionLabel =
             levitatedPaneDragHandleAriaLabel ?? paneResizeAriaState?.actionDescription;

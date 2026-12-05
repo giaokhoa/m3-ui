@@ -1,3 +1,4 @@
+import { useUI } from '../../provider/UIContext';
 import clsx from 'clsx';
 import {
   createContext,
@@ -84,9 +85,12 @@ export function WideNavigationRail({
   className,
   style,
   children,
-  'aria-label': ariaLabel = 'Primary navigation',
+  'aria-label': ariaLabelProp,
   ...props
 }: WideNavigationRailProps) {
+  const { messages } = useUI();
+  const ariaLabel = ariaLabelProp ?? messages.navigation.primary;
+
   const fallbackState = useWideNavigationRailState();
   const railState = state ?? fallbackState;
   useSyncExternalStore(
