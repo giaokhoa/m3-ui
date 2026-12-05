@@ -206,6 +206,7 @@ export function BottomSheet({
   const [handleFocusVisible, setHandleFocusVisible] = useState(false);
   const [layout, setLayout] = useState<SheetLayout | null>(null);
   const [dragOffset, setDragOffset] = useState<number | null>(null);
+  const remeasureRef = useRef<() => void>(() => {});
 
   useLayoutEffect(() => {
     const sheet = sheetRef.current;
@@ -244,6 +245,7 @@ export function BottomSheet({
       );
     };
 
+    remeasureRef.current = measure;
     measure();
     if (typeof ResizeObserver === 'undefined') {
       window.addEventListener('resize', measure);
@@ -256,7 +258,12 @@ export function BottomSheet({
       observer.observe(sheet.offsetParent);
     }
     return () => observer.disconnect();
-  }, [partialExpandedHeight, sheetState, sheetRevision]);
+  }, [partialExpandedHeight, sheetState]);
+
+  // Reconcile revised sheet values without tearing down the layout observer.
+  useLayoutEffect(() => {
+    remeasureRef.current();
+  }, [sheetRevision]);
 
   const beginDrag = (event: ReactPointerEvent<HTMLButtonElement>) => {
     if (

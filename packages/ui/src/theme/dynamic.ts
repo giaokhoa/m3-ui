@@ -3,9 +3,15 @@ import {
   Hct,
   hexFromArgb,
   SchemeTonalSpot,
+  SchemeVibrant,
+  SchemeExpressive,
+  SchemeNeutral,
+  SchemeFidelity,
+  SchemeContent,
+  SchemeMonochrome,
   type DynamicScheme,
 } from '@material/material-color-utilities';
-import type { ColorScheme, ThemeMode } from './types';
+import type { ColorScheme, ThemeMode, DynamicSchemeVariant } from './types';
 
 function toHex(argb: number) {
   return hexFromArgb(argb).toLowerCase();
@@ -69,12 +75,23 @@ export function createDynamicColorScheme(
   sourceColor: string,
   mode: ThemeMode = 'light',
   contrastLevel = 0,
+  variant: DynamicSchemeVariant = 'tonalSpot',
 ): ColorScheme {
   if (contrastLevel < -1 || contrastLevel > 1) {
     throw new RangeError('contrastLevel must be between -1 and 1');
   }
 
   const source = Hct.fromInt(argbFromHex(sourceColor));
-  const scheme = new SchemeTonalSpot(source, mode === 'dark', contrastLevel);
+  const variants = {
+    tonalSpot: SchemeTonalSpot,
+    vibrant: SchemeVibrant,
+    expressive: SchemeExpressive,
+    neutral: SchemeNeutral,
+    fidelity: SchemeFidelity,
+    content: SchemeContent,
+    monochrome: SchemeMonochrome,
+  };
+  const Scheme = variants[variant];
+  const scheme = new Scheme(source, mode === 'dark', contrastLevel);
   return dynamicSchemeToColorScheme(scheme);
 }

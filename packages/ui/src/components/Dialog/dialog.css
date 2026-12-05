@@ -110,3 +110,11 @@
   font-weight: var(--_dialog-action-font-weight);
   letter-spacing: var(--_dialog-action-letter-spacing);
 }
+
+/* full-screen-dialog.css */
+.full-screen-dialog-overlay { position: fixed; inset: 0; z-index: 100; }
+.full-screen-dialog-modal { inline-size: 100%; block-size: 100%; }
+.full-screen-dialog { display: flex; flex-direction: column; inline-size: 100%; block-size: 100%; background: var(--_full-dialog-color); color: var(--on-surface); outline: none; }
+.full-screen-dialog__header { flex: none; display: flex; align-items: center; gap: 16px; min-block-size: var(--_full-dialog-header-height); box-sizing: border-box; padding-inline: 8px; background: var(--_full-dialog-header-color); }
+.full-screen-dialog__title { margin: 0; min-inline-size: 0; flex: 1; color: var(--_full-dialog-title-color); font: var(--_full-dialog-title-weight) var(--_full-dialog-title-size)/var(--_full-dialog-title-line-height) var(--_full-dialog-title-family); }
+.full-screen-dialog__content { min-block-size: 0; flex: 1; overflow: auto; overscroll-behavior: contain; }

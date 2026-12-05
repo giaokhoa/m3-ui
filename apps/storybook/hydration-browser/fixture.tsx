@@ -1,3 +1,5 @@
+import { Issue492HardeningFixture } from './issue-492-hardening-fixture';
+import { Issue492Fixture } from './issue-492-fixture';
 import { ThemeDirectionFixture } from './theme-direction-fixture';
 import { DirectionFixture } from './direction-fixture';
 import { UIFixture } from './ui-fixture';
@@ -7,6 +9,9 @@ import { ListDetailFixture } from './list-detail-fixture';
 import { ThemeFixture } from './theme-fixture';
 
 export function Fixture({ scenario }: { scenario: string }) {
+  if (scenario === 'issue-492-hardening') return <Issue492HardeningFixture />;
+  if (scenario === 'issue-492-tooltips') return <Issue492HardeningFixture tooltipsOnly />;
+  if (scenario.startsWith('issue-492')) return <Issue492Fixture scenario={scenario} />;
   if (scenario === 'theme-direction') return <ThemeDirectionFixture />;
   if (scenario === 'direction') return <DirectionFixture />;
   if (scenario === 'ui') return <UIFixture />;

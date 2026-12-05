@@ -48,7 +48,7 @@ test('generated Button CSS owns static component mapping but not runtime theme c
 
   assert.match(css, /\.button \{/);
   assert.match(css, /--_button-min-width: 58px;/);
-  assert.match(css, /--_button-container-radius: 9999px;/);
+  assert.match(css, /--_button-container-radius: var\(--m3-shape-full, 9999px\);/);
   assert.match(css, /--_button-font-family: var\(--font-family-plain\);/);
 
   assert.match(css, /\.button--filled \{/);

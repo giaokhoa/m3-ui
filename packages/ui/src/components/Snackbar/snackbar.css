@@ -81,3 +81,12 @@
     color: CanvasText;
   }
 }
+
+/* snackbar-host.css */
+.snackbar-host {
+  max-inline-size: 100%;
+  inline-size: max-content;
+  pointer-events: auto;
+}
+.snackbar-host:empty { display: none; }
+.snackbar-host > .snackbar { max-inline-size: min(100%, var(--_snackbar-max-width)); }

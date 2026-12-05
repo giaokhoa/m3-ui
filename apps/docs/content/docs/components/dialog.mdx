@@ -53,6 +53,25 @@ Keep action sets concise and directly related to the dialog decision. `DialogAct
 
 The Material scrim is presentation inside the overlay contract. It is not a second modal/focus manager.
 
+## Modal dialog compositions
+
+`DatePickerDialog` and `TimePickerDialog` render existing pickers inside React Aria modal overlays. Changes are drafts until the confirm action; Escape and Cancel discard drafts. Both accept a controlled `value` or an initial `defaultValue` and return final changes through `onConfirm`.
+
+```tsx
+import { DatePickerDialog, TimePickerDialog, FullScreenDialog } from '@m3-ui/ui';
+
+<DatePickerDialog isOpen={dateOpen} onOpenChange={setDateOpen}
+  value={date} onConfirm={setDate} />
+<TimePickerDialog isOpen={timeOpen} onOpenChange={setTimeOpen}
+  value={time} is24Hour onConfirm={setTime} />
+<FullScreenDialog isOpen={editorOpen} onOpenChange={setEditorOpen}
+  title="Edit document" onSave={saveDocument}>
+  <form>Editor content</form>
+</FullScreenDialog>
+```
+
+For date ranges, set `selectionMode="range"` and supply an ISO `{ start, end }` value; all public date values remain Gregorian `YYYY-MM-DD` strings. Time selection toggles between dial, numeric entry, and scroll modes. `FullScreenDialog` consumes the canonical full-screen-dialog tokens, uses a scrollable body and top-level close/save controls, and relies on React Aria for Escape, focus trapping/restoration, and themed portal routing.
+
 ## Accessibility
 
 Use `DialogTitle` and, when useful, `DialogDescription` so the dialog has a clear accessible name and supporting relationship. Keep focusable content purposeful and ensure a non-dismissable dialog always offers a reachable way to complete or cancel the task.

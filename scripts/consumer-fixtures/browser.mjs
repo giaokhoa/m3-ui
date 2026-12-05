@@ -5,7 +5,7 @@ import { createServer } from 'node:http';
 import { extname, resolve, sep } from 'node:path';
 
 // Caller serves a Next production/export fixture containing:
-// ThemeProvider(loadFonts=false), selective Button, TimeScroll(defaultValue 10:30),
+// ThemeProvider(loadExternalFonts=false), selective Button, TimeScroll(defaultValue 10:30),
 // and ThreePaneScaffold(primary+secondary Expanded), with only their modular CSS.
 // All imports should resolve to the npm-installed packed artifacts.
 // argv: <baseURL> <installed-ui-package-root> <absolute-playwright-test-index.mjs>
@@ -23,6 +23,7 @@ export async function checkPackedPage({ baseURL, uiPackageRoot, playwrightModule
     const scriptsReady = new Promise((resolve) => { releaseScripts = resolve; });
     await page.route(/\.js(?:\?|$)/, async (route) => { await scriptsReady; await route.continue(); });
     await page.goto(baseURL, { waitUntil: 'commit' });
+    await expect(page.locator('link[href*="fonts.googleapis.com"]')).toHaveCount(0);
     const input = page.getByRole('textbox', { name: 'Pre-hydration input' });
     await input.fill('Typed before hydration');
     await input.evaluate((node) => { window.__m3BeforeHydrationInput = node; });

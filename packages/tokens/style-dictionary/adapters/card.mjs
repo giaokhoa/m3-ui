@@ -3,6 +3,7 @@ import {
   cssValue,
   defineCssAdapter,
   tokenReader,
+  themeShape,
 } from '../adapter-helpers.mjs';
 
 export function createCardCss(context) {
@@ -45,7 +46,7 @@ export function createCardCss(context) {
 
   return [
     '.card {',
-    line('--_card-container-radius', get(`${base}.shapeRadius`)),
+    line('--_card-container-radius', themeShape(get, 'medium')),
     line('--_card-min-interactive-size', get(`${base}.minimumInteractiveSize`)),
     line(
       '--_card-disabled-content-color',

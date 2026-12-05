@@ -665,9 +665,7 @@ const feedbackStatusFamilyDimensions = {
       FEEDBACK_STATUS_SSR_EVIDENCE,
     ),
     rtlLocalization: requiredEvidence(FEEDBACK_STATUS_SHARED_EVIDENCE),
-    motion: notApplicable(
-      'Snackbar owns no entrance, exit, replacement, timeout, or host animation contract in the current component. Application state owns queue/timing lifecycle, while action state-layer motion belongs to the shared button/ripple boundary.',
-    ),
+    motion: requiredEvidence('packages/ui/src/issue-492.test.tsx', SNACKBAR_VISUAL_EVIDENCE),
     theme: requiredEvidence(FEEDBACK_STATUS_SHARED_EVIDENCE),
     browser: requiredEvidence(
       SNACKBAR_VISUAL_EVIDENCE,
@@ -782,6 +780,19 @@ const pickerFamilyDimensions = {
 };
 
 const reviewedCapabilities = {
+  dialog: [
+    supportedCapability('date-picker-dialog', 'Modal transactional date and date-range picker',
+      ['DatePickerDialog'], ['packages/ui/src/issue-492.test.tsx', 'apps/storybook/hydration-browser/issue-492.spec.ts', 'apps/docs/content/docs/components/dialog.mdx']),
+    supportedCapability('time-picker-dialog', 'Modal dial, scroll and numeric time picker',
+      ['TimePickerDialog'], ['packages/ui/src/issue-492.test.tsx', 'apps/storybook/hydration-browser/issue-492.spec.ts', 'apps/docs/content/docs/components/dialog.mdx']),
+    supportedCapability('full-screen-dialog', 'Full-viewport Material dialog composition',
+      ['FullScreenDialog'], ['packages/ui/src/issue-492.test.tsx', 'apps/storybook/hydration-browser/issue-492.spec.ts', 'apps/docs/content/docs/components/dialog.mdx']),
+  ],
+  snackbar: [
+    supportedCapability('host-queue', 'FIFO snackbar host and promise controller',
+      ['SnackbarHost', 'SnackbarHostProvider', 'useSnackbarHost', 'SnackbarHostState'],
+      ['packages/ui/src/issue-492.test.tsx', 'apps/storybook/hydration-browser/issue-492.spec.ts', 'apps/docs/content/docs/components/snackbar.mdx']),
+  ],
   menu: [
     supportedCapability(
       'action-items',
@@ -828,6 +839,12 @@ const reviewedCapabilities = {
     ),
   ],
   'list-item': [
+    supportedCapability('expandable', 'Expandable disclosure list rows',
+      ['ExpandableListItem'], ['packages/ui/src/issue-492.test.tsx', 'apps/storybook/hydration-browser/issue-492.spec.ts', 'apps/docs/content/docs/components/list-item.mdx']),
+    supportedCapability('reveal', 'Swipe and keyboard-accessible reveal rows',
+      ['RevealListItem'], ['packages/ui/src/issue-492.test.tsx', 'apps/storybook/hydration-browser/issue-492.spec.ts', 'apps/docs/content/docs/components/list-item.mdx']),
+    supportedCapability('reorder', 'Pointer and keyboard reorder rows',
+      ['ReorderableList'], ['packages/ui/src/issue-492.test.tsx', 'apps/storybook/hydration-browser/issue-492.spec.ts', 'apps/docs/content/docs/components/list-item.mdx']),
     supportedCapability(
       'standard',
       'Standard passive and action rows',
@@ -1061,6 +1078,11 @@ export const materialConformanceRegistry = {
   ],
   nonComponents: [
     {
+      id: 'locale-message-packs',
+      sourcePrefixes: ['packages/ui/src/locales/'],
+      reason: 'Opt-in English and Vietnamese UIProvider dictionaries and helpers are application infrastructure, not Material component families.',
+    },
+    {
       id: 'ui-preferences',
       sourcePrefixes: ['packages/ui/src/provider/'],
       reason:
@@ -1134,6 +1156,7 @@ export const materialConformanceRegistry = {
       ['packages/ui/src/components/Dialog/'],
       'dialog',
       surfaceOverlayFamilyDimensions.dialog,
+      reviewedCapabilities.dialog,
     ),
     component(
       'divider',
@@ -1268,6 +1291,7 @@ export const materialConformanceRegistry = {
       ['packages/ui/src/components/Snackbar/'],
       'snackbar',
       feedbackStatusFamilyDimensions.snackbar,
+      reviewedCapabilities.snackbar,
     ),
     component(
       'split-button',

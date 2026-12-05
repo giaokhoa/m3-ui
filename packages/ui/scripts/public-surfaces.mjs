@@ -38,6 +38,11 @@ function surface(subpath, source, output, tier, server, include) {
 
 export const publicSurfaces = [
   surface(
+    './locales', 'src/locales/index.ts', 'locales/index',
+    'stable', true, (s) => s.scope === 'locales',
+  ),
+  // Locale packs are opt-in: they do not participate in the root symbol allowlist.
+  surface(
     './provider',
     'src/provider/index.ts',
     'entries/provider',
@@ -51,7 +56,7 @@ export const publicSurfaces = [
     'index',
     'stable',
     false,
-    (s) => s.tier === 'stable',
+    (s) => s.tier === 'stable' && s.scope !== 'locales',
   ),
   surface(
     './layout',
@@ -148,5 +153,6 @@ export function canonicalPublicImport(symbol) {
   if (symbol.scope === 'layout') return '@m3-ui/ui/layout';
   if (symbol.scope === 'theme') return '@m3-ui/ui/theme';
   if (symbol.scope === 'provider') return '@m3-ui/ui/provider';
+  if (symbol.scope === 'locales') return '@m3-ui/ui/locales';
   return symbol.family ? `@m3-ui/ui/${symbol.family}` : '@m3-ui/ui';
 }

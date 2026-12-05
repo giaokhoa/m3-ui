@@ -3,6 +3,7 @@ import {
   defineCssAdapter,
   percent,
   tokenReader,
+  themeShape,
 } from '../adapter-helpers.mjs';
 
 const variants = ['filled', 'elevated', 'filledTonal', 'outlined', 'text'];
@@ -30,7 +31,7 @@ export function createButtonCss(context) {
     line('--_button-icon-padding-block', get('component.button.baseline.iconPadding.block')),
     line('--_button-icon-padding-inline-start', get('component.button.baseline.iconPadding.inlineStart')),
     line('--_button-icon-padding-inline-end', get('component.button.baseline.iconPadding.inlineEnd')),
-    line('--_button-container-radius', get(`shape.${get('component.button.baseline.containerShape')}`)),
+    line('--_button-container-radius', themeShape(get, get('component.button.baseline.containerShape'))),
     line('--_button-disabled-container-opacity', percent(get('component.button.baseline.disabledContainerOpacity'))),
     line('--_button-disabled-content-opacity', percent(get('component.button.baseline.disabledContentOpacity'))),
     line('--_button-outline-color', get('component.button.baseline.outlineColor')),

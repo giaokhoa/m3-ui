@@ -8,4 +8,4 @@ Each child implementation has its own branch and pull request. A child PR uses `
 
 PRs as a request surface: off. Existing user requests and the linked issues determine the implementation scope.
 
-Code review uses a fixed baseline commit and two independent axes: repository standards and the originating specification. For the December 2026 Material synchronization, the baseline is `279a9c6930de5b9cd52365d4a417a556ee207a0e`, parent #479, with one child per scope. This document records the repository's existing workflow; it does not introduce a separate tracker.
+Code review uses a fixed baseline commit and two independent axes: repository standards and the originating specification. Resolve the baseline from the originating issue or its merge-base with the target branch. This document records the repository's workflow; it does not introduce a separate tracker.

@@ -52,6 +52,30 @@ A snackbar can include one primary action and an optional dismiss affordance. `a
 
 That keeps product policy outside the visual surface and avoids surprising timeouts embedded in a presentational component.
 
+## Imperative snackbar queue
+
+Use `SnackbarHostProvider` for a subtree and put `SnackbarHost` in `Scaffold`'s `snackbarHost` slot. Descendant components call `useSnackbarHost().showSnackbar()` and await `action` or `dismissed` rather than managing a custom notification queue.
+
+```tsx
+import { SnackbarHostProvider, SnackbarHost, Scaffold, useSnackbarHost } from '@m3-ui/ui';
+
+function SaveButton() {
+  const host = useSnackbarHost();
+  return <button onClick={async () => {
+    const result = await host.showSnackbar('Saved', {
+      duration: 'long', actionLabel: 'Undo', withDismissAction: true,
+    });
+    if (result === 'action') undoSave();
+  }}>Save</button>;
+}
+
+<SnackbarHostProvider>
+  <Scaffold snackbarHost={<SnackbarHost />}><SaveButton /></Scaffold>
+</SnackbarHostProvider>
+```
+
+`short` is 4 seconds, `long` 10 seconds, and `indefinite` persists until dismissed or acted on. FIFO means only one snackbar is presented at a time. `SnackbarHostState` supports an explicit `state` for unusual composition boundaries; `request.cancel()` dismisses any individual queued or active request, `cancel()` dismisses the active entry, `clear()` resolves all outstanding promises, and provider unmount clears outstanding requests. The presentational `Snackbar` remains available independently.
+
 ## Accessibility
 
 The message is exposed as polite atomic status content so it can be announced without moving focus into the snackbar. Actions remain ordinary reachable controls.

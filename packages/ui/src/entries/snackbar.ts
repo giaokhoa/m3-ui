@@ -14,3 +14,16 @@ export type {
   SnackbarDismissActionProps,
   SnackbarProps,
 } from '../components/Snackbar/Snackbar';
+export {
+  SnackbarHost,
+  SnackbarHostProvider,
+  SnackbarHostState,
+  useSnackbarHost,
+} from '../components/Snackbar/SnackbarHost';
+export type {
+  SnackbarDuration,
+  SnackbarHostProps,
+  SnackbarOutcome,
+  SnackbarRequestOptions,
+  SnackbarTask,
+} from '../components/Snackbar/SnackbarHost';

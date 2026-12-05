@@ -16,15 +16,15 @@ const render = (tree) => `createRoot(document.getElementById('root')).render(${t
 const fixtures = {
   native: common + render(`h('button', {}, 'Ready')`),
   button: common + buttonImports + `import '@m3-ui/ui/styles/button.css';\n` +
-    render(`h(ThemeProvider, {loadFonts:false}, h(Button, {}, 'Ready'))`),
+    render(`h(ThemeProvider, {loadExternalFonts:false}, h(Button, {}, 'Ready'))`),
   dynamic: common + buttonImports + `import '@m3-ui/ui/styles/button.css';\n` +
-    render(`h(ThemeProvider, {loadFonts:false, sourceColor:'#6750a4'}, h(Button, {}, 'Ready'))`),
+    render(`h(ThemeProvider, {loadExternalFonts:false, sourceColor:'#6750a4'}, h(Button, {}, 'Ready'))`),
   full: common + buttonImports + `import '@m3-ui/ui/styles.css';\n` +
-    render(`h(ThemeProvider, {loadFonts:false}, h(Button, {}, 'Ready'))`),
+    render(`h(ThemeProvider, {loadExternalFonts:false}, h(Button, {}, 'Ready'))`),
   'time-scroll': common + `import { TimeScroll } from '@m3-ui/ui/time-picker';
 import { ThemeProvider } from '@m3-ui/ui/theme';
 import '@m3-ui/ui/styles/time-picker.css';\n` +
-    render(`h(ThemeProvider, {loadFonts:false}, h(TimeScroll, {defaultValue:{hour:9,minute:30}}))`),
+    render(`h(ThemeProvider, {loadExternalFonts:false}, h(TimeScroll, {defaultValue:{hour:9,minute:30}}))`),
 };
 const reports = {};
 for (const [name, source] of Object.entries(fixtures)) {
@@ -77,7 +77,7 @@ import '@m3-ui/ui/styles/three-pane-scaffold.css';
 const directive = calculatePaneScaffoldDirective(calculateWindowAdaptiveInfo({width:1024,height:900}));
 const value = {primary:PaneAdaptedValue.Expanded,secondary:PaneAdaptedValue.Expanded,tertiary:PaneAdaptedValue.Hidden};
 export function App() {
-  return h(ThemeProvider,{loadFonts:false},
+  return h(ThemeProvider,{loadExternalFonts:false},
     h(RuntimeProbe),
     h('input',{'aria-label':'Pre-hydration input',defaultValue:'Server value'}),
     h(Button,{},'Ready'),
@@ -91,6 +91,8 @@ let markup;
 try {
   const { App } = await server.ssrLoadModule('/app.js');
   markup = renderToString(createElement(App));
+  assert.doesNotMatch(markup, /fonts\.googleapis\.com|loadfonts=|loadFonts=/,
+    'packed-consumer SSR must not emit third-party fonts or unrecognized ThemeProvider props');
 } finally { await server.close(); }
 await writeFile(resolve(interactiveRoot,'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"></head><body><div id="root">${markup}</div><script type="module" src="./entry.js"></script></body></html>`);
 await build({configFile:false,root:interactiveRoot,logLevel:'error',build:{target:'es2022'}});
