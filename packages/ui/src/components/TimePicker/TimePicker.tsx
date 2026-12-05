@@ -20,6 +20,7 @@ import { useUI } from '../../provider/UIContext';
 import { ScrollField } from '../ScrollField';
 import { Ripple, useRipple } from '../../internal/ripple';
 import { getTimePickerStyle, timePickerRuntime } from './TimePicker.defaults';
+import { PeriodLabel } from './PeriodLabel';
 import {
   hour12,
   normalizeTime,
@@ -365,7 +366,7 @@ function PeriodRadio({
               isHovered: renderProps.isHovered,
             }}
           />
-          <span className="time-picker__period-label">{format.period(period)}</span>
+          <PeriodLabel>{format.period(period)}</PeriodLabel>
         </>
       )}
     </AriaRadio>
@@ -454,7 +455,6 @@ function TimePickerContent({
           className="time-picker__time-selection"
           aria-label={format.text.selectField}
           orientation="horizontal"
-          dir="ltr"
           value={active}
           isDisabled={disabled}
           onChange={(field) => {
