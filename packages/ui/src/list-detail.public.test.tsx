@@ -82,8 +82,8 @@ const mixedOwnership: UseListDetailOptions<string> = {
   defaultSelectedKey: 'second',
   onSelectionChange: () => {},
 };
-// @ts-expect-error Keys are stable scalar application identifiers.
 const objectKey: UseListDetailOptions<string> = {
+  // @ts-expect-error Keys are stable scalar application identifiers.
   defaultSelectedKey: { id: 'first' },
 };
 void [uncontrolled, controlled, missingCallback, mixedOwnership, objectKey];
