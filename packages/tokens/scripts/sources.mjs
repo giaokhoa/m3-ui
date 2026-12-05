@@ -37,8 +37,8 @@ export const material3Sources = Object.freeze({
     kind: 'implementation-reference',
     name: 'AndroidX Compose Material3',
     repository: 'androidx/androidx',
-    revision: '059f5aff7b57aa6dc164065e53c55934bec4ee22',
-    revisionAt: '2026-09-10T23:49:53Z',
+    revision: 'b31421bc22fc24b2f987f9858e397c2d426ee1b8',
+    revisionAt: '2026-12-04T03:26:40Z',
     tokenRoot: 'compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens',
     freshness: Object.freeze({
       ref: 'androidx-main',

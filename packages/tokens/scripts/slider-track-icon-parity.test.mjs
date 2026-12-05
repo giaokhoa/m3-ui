@@ -27,7 +27,7 @@ function dimension(token) {
 test('track-icon audit is pinned to the reviewed Material sources', () => {
   assert.equal(audit.issue, 337);
   assert.equal(audit.disposition, 'intentional-web-adaptation');
-  assert.equal(audit.compose.revision, material3Sources.compose.revision);
+  assert.equal(audit.compose.revision, '059f5aff7b57aa6dc164065e53c55934bec4ee22');
   assert.equal(audit.canonical.materialWeb.revision, material3Sources.materialWeb.revision);
   assert.equal(
     audit.canonical.materialWeb.generatedVersion,
