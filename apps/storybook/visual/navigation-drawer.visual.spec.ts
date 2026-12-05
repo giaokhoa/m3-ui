@@ -104,6 +104,8 @@ test.describe('Material 3 NavigationDrawer browser contract', () => {
     await page.keyboard.press('Tab');
     await expect(firstItem).toBeFocused();
     await page.keyboard.press('Shift+Tab');
+    await expect(firstItem).toBeFocused();
+    await page.keyboard.press('End');
     await expect(lastItem).toBeFocused();
 
     const visual = await sheet.evaluate((element) => {

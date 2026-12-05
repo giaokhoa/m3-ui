@@ -103,7 +103,8 @@
   min-block-size: var(--_wide-navigation-rail-item-expanded-height);
 }
 
-.wide-navigation-rail-item:disabled {
+.wide-navigation-rail-item:disabled,
+.wide-navigation-rail-item[data-disabled] {
   cursor: default;
 }
 

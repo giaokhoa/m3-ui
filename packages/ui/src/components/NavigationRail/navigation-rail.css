@@ -59,7 +59,8 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.navigation-rail-item:disabled {
+.navigation-rail-item:disabled,
+.navigation-rail-item[data-disabled] {
   cursor: default;
 }
 

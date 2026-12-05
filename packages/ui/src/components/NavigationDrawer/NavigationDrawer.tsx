@@ -12,12 +12,16 @@ import {
   type TransitionEvent as ReactTransitionEvent,
 } from 'react';
 import {
-  Button as AriaButton,
   Dialog as AriaDialog,
   Modal as AriaModal,
   ModalOverlay as AriaModalOverlay,
   type ButtonProps as AriaButtonProps,
 } from 'react-aria-components';
+import {
+  NavigationCollection,
+  NavigationItemHost,
+  type NavigationSelectionProps,
+} from '../NavigationBar/NavigationCollection';
 import { Ripple, useRipple } from '../../internal/ripple';
 import {
   getDismissibleDrawerSheetStyle,
@@ -42,9 +46,13 @@ import {
 } from './DrawerState';
 import './navigation-drawer.css';
 
-export interface NavigationDrawerItemProps
-  extends Omit<AriaButtonProps, 'children'> {
-  selected: boolean;
+export interface NavigationDrawerItemProps extends Omit<
+  AriaButtonProps,
+  'children' | 'id'
+> {
+  /** Collection key; pair with the same NavigationPanel id in tab mode. */
+  id?: string | number;
+  selected?: boolean;
   icon?: ReactNode;
   badge?: ReactNode;
   children: ReactNode;
@@ -295,8 +303,32 @@ function useDrawerGesture(
   };
 }
 
+export interface NavigationDrawerListProps extends NavigationSelectionProps {
+  children: ReactNode;
+  className?: string;
+  'aria-label'?: string;
+}
+
+/** Selects in-page panels with RAC tabs, or groups route links without tab roles. */
+export function NavigationDrawerList({
+  'aria-label': label = 'Navigation panels',
+  children,
+  ...props
+}: NavigationDrawerListProps) {
+  return (
+    <NavigationCollection
+      {...props}
+      label={label}
+      orientation="vertical"
+      render={(items) => items}
+    >
+      {children}
+    </NavigationCollection>
+  );
+}
+
 export function NavigationDrawerItem({
-  selected,
+  selected = false,
   icon,
   badge,
   children,
@@ -311,24 +343,21 @@ export function NavigationDrawerItem({
   const ripplePressProps = ripple.getPressProps({ onPressStart, onPressEnd });
 
   return (
-    <AriaButton
+    <NavigationItemHost
       {...props}
       {...ripplePressProps}
-      data-selected={selected || undefined}
-      render={(domProps, renderProps) => {
-        const tabProps = {
-          ...domProps,
-          role: 'tab' as const,
-          'aria-selected': selected,
-        };
-        return render ? render(tabProps, renderProps) : <button {...tabProps} />;
-      }}
+      selected={selected}
+      render={render}
       className={(renderProps) => {
-        const userClassName = typeof className === 'function' ? className(renderProps) : className;
-        return userClassName ? `navigation-drawer-item ${userClassName}` : 'navigation-drawer-item';
+        const userClassName =
+          typeof className === 'function' ? className(renderProps) : className;
+        return userClassName
+          ? `navigation-drawer-item ${userClassName}`
+          : 'navigation-drawer-item';
       }}
       style={(renderProps) => {
-        const userStyle = typeof style === 'function' ? style(renderProps) : style;
+        const userStyle =
+          typeof style === 'function' ? style(renderProps) : style;
         return {
           ...getNavigationDrawerItemStyle(selected, {
             isHovered: renderProps.isHovered,
@@ -349,12 +378,18 @@ export function NavigationDrawerItem({
               isHovered: renderProps.isHovered,
             }}
           />
-          {icon ? <span aria-hidden="true" className="navigation-drawer-item__icon">{icon}</span> : null}
+          {icon ? (
+            <span aria-hidden="true" className="navigation-drawer-item__icon">
+              {icon}
+            </span>
+          ) : null}
           <span className="navigation-drawer-item__label">{children}</span>
-          {badge ? <span className="navigation-drawer-item__badge">{badge}</span> : null}
+          {badge ? (
+            <span className="navigation-drawer-item__badge">{badge}</span>
+          ) : null}
         </>
       )}
-    </AriaButton>
+    </NavigationItemHost>
   );
 }
 
