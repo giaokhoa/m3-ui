@@ -8,6 +8,7 @@ import {
   ModalNavigationDrawer,
   NavigationDrawerButton,
   NavigationDrawerItem,
+  NavigationDrawerList,
   PermanentDrawerSheet,
   PermanentNavigationDrawer,
   ThemeProvider,
@@ -34,11 +35,11 @@ function DrawerItems({ selected, onSelect }: { selected: string; onSelect: (valu
   return (
     <>
       <div style={{ padding: '28px 28px 16px', color: 'var(--on-surface-variant)' }}><strong>Mail</strong></div>
-      <div role="tablist" aria-label="Main navigation">
+      <NavigationDrawerList aria-label="Main navigation">
         <NavigationDrawerItem data-testid="drawer-item-home" selected={selected === 'home'} icon={homeIcon} onPress={() => onSelect('home')}>Home</NavigationDrawerItem>
         <NavigationDrawerItem data-testid="drawer-item-explore" selected={selected === 'explore'} icon={exploreIcon} badge="12" onPress={() => onSelect('explore')}>Explore</NavigationDrawerItem>
         <NavigationDrawerItem data-testid="drawer-item-favorites" selected={selected === 'favorites'} icon={favoriteIcon} onPress={() => onSelect('favorites')}>Favorites</NavigationDrawerItem>
-      </div>
+      </NavigationDrawerList>
     </>
   );
 }
@@ -132,7 +133,7 @@ function ThemeDrawer({ mode, sourceColor, label }: { mode: 'light' | 'dark'; sou
   return (
     <ThemeProvider mode={mode} sourceColor={sourceColor}>
       <div style={{ height: 260, background: 'var(--surface)' }}>
-        <PermanentNavigationDrawer drawerContent={<PermanentDrawerSheet><div style={{ padding: 16 }}>{label}</div><div role="tablist" aria-label={`${label} navigation`}><NavigationDrawerItem selected icon={homeIcon}>Home</NavigationDrawerItem><NavigationDrawerItem selected={false} icon={exploreIcon}>Explore</NavigationDrawerItem></div></PermanentDrawerSheet>}><div /></PermanentNavigationDrawer>
+        <PermanentNavigationDrawer drawerContent={<PermanentDrawerSheet><div style={{ padding: 16 }}>{label}</div><NavigationDrawerList aria-label={`${label} navigation`}><NavigationDrawerItem selected icon={homeIcon}>Home</NavigationDrawerItem><NavigationDrawerItem selected={false} icon={exploreIcon}>Explore</NavigationDrawerItem></NavigationDrawerList></PermanentDrawerSheet>}><div /></PermanentNavigationDrawer>
       </div>
     </ThemeProvider>
   );

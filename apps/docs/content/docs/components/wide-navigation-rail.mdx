@@ -10,6 +10,8 @@ import {
   ModalWideNavigationRail,
   WideNavigationRail,
   WideNavigationRailItem,
+  WideNavigationRailLink,
+  NavigationPanel,
   WideNavigationRailValue,
   useWideNavigationRailState,
 } from '@m3-ui/ui';
@@ -30,20 +32,21 @@ const railState = useWideNavigationRailState(WideNavigationRailValue.Collapsed);
 
 <WideNavigationRail
   aria-label="Primary navigation"
+  itemSemantics="links"
   state={railState}
   header={<MenuButton onPress={() => railState.toggle()} />}
 >
-  <WideNavigationRailItem
-    selected={destination === 'home'}
+  <WideNavigationRailLink
+    href="/home"
+    selected={pathname === '/home'}
     icon={<HomeIcon />}
     label="Home"
-    onPress={() => setDestination('home')}
   />
-  <WideNavigationRailItem
-    selected={destination === 'explore'}
+  <WideNavigationRailLink
+    href="/explore"
+    selected={pathname === '/explore'}
     icon={<ExploreIcon />}
     label="Explore"
-    onPress={() => setDestination('explore')}
   />
 </WideNavigationRail>
 ```
@@ -52,9 +55,11 @@ The expanded rail can measure its own header/item content within the audited Mat
 
 ## Destination items
 
-`WideNavigationRailItem` receives explicit `selected` state, icon, optional label, and action props. Icon placement defaults from the rail's current expanded state but can be supplied explicitly through the public item API when the composition requires it.
+Use `itemSemantics="links"` with `WideNavigationRailLink` for route navigation. The link preserves native `href` behavior and marks the current route with `selected` / `aria-current="page"`. Icon placement follows the same expansion context as `WideNavigationRailItem`; `railExpanded` and `iconPosition` overrides remain available on both.
 
-Selection remains application/router state. The rail does not own URLs, browser history, destination content, or page focus after navigation.
+For in-page content, `WideNavigationRailItem` uses the default tab collection. Give items explicit ids, control `selectedKey` / `onSelectionChange` (or use `defaultSelectedKey`), and pass matching `NavigationPanel` elements through `panels` on `WideNavigationRail`. Panels render beside the navigation landmark under its tab context. The [navigation bar panel example](/docs/components/navigation-bar#in-page-panel-selection) uses the same selection API.
+
+Direct items with legacy `selected` / `onPress` remain compatible. Custom item wrappers should use the collection selection API; custom DOM `render` functions must forward the supplied props and ref. Route URLs, browser history, and page focus remain application/router responsibilities.
 
 ## Modal wide rail
 
@@ -63,6 +68,7 @@ Selection remains application/router state. The rail does not own URLs, browser 
 ```tsx
 <ModalWideNavigationRail
   aria-label="Primary navigation"
+  itemSemantics="links"
   state={railState}
   hideOnCollapse
   header={<MenuButton onPress={() => railState.toggle()} />}
@@ -71,11 +77,13 @@ Selection remains application/router state. The rail does not own URLs, browser 
 </ModalWideNavigationRail>
 ```
 
+The modal variant forwards `itemSemantics`, selection keys/callback, and `keyboardActivation` to its active rail. Uncontrolled selection stays with the modal-wide-rail host across expansion/collapse; controlled `selectedKey` takes precedence over legacy item selection. Use route links for modal application navigation. The in-layout `WideNavigationRail` owns the `panels` slot; `ModalWideNavigationRail` does not move destination panels into its overlay.
+
 The modal variant owns its documented overlay/dismiss behavior; do not reproduce that with a second scrim/focus layer around it. It still does not decide *when* the application should choose modal-wide-rail navigation versus another family.
 
 ## Accessibility and focus
 
-Both rail surfaces render a named navigation landmark and a vertical selected-destination collection. Destination items remain independently focusable React Aria-backed controls with selected state and meaningful labels.
+Both rail surfaces render a named navigation landmark. In tab mode, React Aria owns a vertical tablist with one tab stop, Up/Down and Home/End focus movement, disabled skipping, and Enter/Space activation. Manual activation is the default; `keyboardActivation="automatic"` selects through `onSelectionChange` as focus moves. In link mode, destinations retain normal link focus and current-page semantics. Give every item a meaningful label.
 
 For modal expansion, keep the toggle/header action named and keep expanded/collapsed state synchronized with what users can actually interact with. Do not expose visually hidden destination copies as simultaneous duplicate navigation targets.
 

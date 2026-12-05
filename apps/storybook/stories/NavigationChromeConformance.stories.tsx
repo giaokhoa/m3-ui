@@ -13,6 +13,7 @@ import {
   NavigationBar,
   NavigationBarItem,
   NavigationDrawerItem,
+  NavigationDrawerList,
   NavigationRail,
   NavigationRailItem,
   ShortNavigationBar,
@@ -153,8 +154,10 @@ function PortalChrome() {
         state={drawerState}
         drawerContent={
           <ModalDrawerSheet data-testid="theme-modal-drawer-sheet">
+            <NavigationDrawerList aria-label="Drawer destinations">
             <NavigationDrawerItem selected icon={homeIcon}>Home</NavigationDrawerItem>
             <NavigationDrawerItem selected={false} icon={searchIcon}>Search</NavigationDrawerItem>
+            </NavigationDrawerList>
           </ModalDrawerSheet>
         }
       >

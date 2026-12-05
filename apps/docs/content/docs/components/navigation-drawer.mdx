@@ -14,6 +14,9 @@ import {
   ModalDrawerSheet,
   ModalNavigationDrawer,
   NavigationDrawerItem,
+  NavigationDrawerLink,
+  NavigationDrawerList,
+  NavigationPanel,
   PermanentDrawerSheet,
   PermanentNavigationDrawer,
   useDrawerState,
@@ -34,13 +37,15 @@ Cross-surface selection between drawers, rails, and bars belongs to [Adaptive la
 <PermanentNavigationDrawer
   drawerContent={
     <PermanentDrawerSheet>
-      <NavigationDrawerItem
-        selected={destination === 'home'}
+      <nav aria-label="Primary navigation">
+      <NavigationDrawerLink
+        href="/home"
+        selected={pathname === '/home'}
         icon={<HomeIcon />}
-        onPress={() => setDestination('home')}
       >
         Home
-      </NavigationDrawerItem>
+      </NavigationDrawerLink>
+      </nav>
     </PermanentDrawerSheet>
   }
 >
@@ -86,13 +91,38 @@ The modal variant owns its browser modal lifecycle while open: overlay/portal be
 
 ## Destination items and selection
 
-`NavigationDrawerItem` is a React Aria-backed destination control with explicit `selected` state, optional icon/badge, and visible child label. Selection, URL state, browser history, and rendered destination content remain application/router responsibilities.
+Use `NavigationDrawerLink` for URL destinations. It retains native link behavior, accepts React Aria router/render composition, and exposes `aria-current="page"` when `selected`. Use `NavigationDrawerButton` for actions such as disclosure or back navigation. Both share the Material drawer row geometry, icon/badge slots, and state treatment.
 
-If a navigation destination must be a real link, preserve native link semantics at the router/application boundary rather than assuming a selected button is equivalent to a URL.
+For in-page content selection, put `NavigationDrawerItem` children in a named `NavigationDrawerList`. The list owns a React Aria vertical tab collection and accepts the same selection contract as the bar and rails:
+
+```tsx
+<NavigationDrawerList
+  aria-label="Library sections"
+  selectedKey={section}
+  onSelectionChange={setSection}
+  panels={
+    <>
+      <NavigationPanel id="home"><HomeContent /></NavigationPanel>
+      <NavigationPanel id="saved"><SavedContent /></NavigationPanel>
+    </>
+  }
+>
+  <NavigationDrawerItem id="home" icon={<HomeIcon />}>Home</NavigationDrawerItem>
+  <NavigationDrawerItem id="saved" icon={<SavedIcon />}>Saved</NavigationDrawerItem>
+</NavigationDrawerList>
+```
+
+Panels render beside the item list under its tab context; place this composition where the panels belong in the page. `defaultSelectedKey` supplies uncontrolled initial selection. A list with `itemSemantics="links"` can group drawer links without creating tab roles. The surrounding composition supplies the navigation landmark, label, and sheet placement.
+
+### Migrating existing drawer items
+
+Replace a hand-written `div role="tablist"` around drawer items with `NavigationDrawerList`. Direct items can keep existing `selected` / `onPress` state while the list adds roving focus and keyboard behavior. New compositions and custom item wrappers should use explicit ids with `selectedKey` / `onSelectionChange`; see the [shared migration guidance](/docs/components/navigation-bar#migrating-existing-items).
+
+An item outside a list is a React Aria button with `aria-pressed` selected state, so it remains operable without exposing an orphan tab. Use `NavigationDrawerLink` for a URL and `NavigationDrawerButton` for an action. Keep any custom item `render` host wired to the supplied DOM props and ref.
 
 ## Accessibility and keyboard/focus behavior
 
-Drawer destination groups should have a meaningful navigation/group label in the surrounding composition. Each destination needs a stable accessible name and selected state.
+Drawer destination groups need a meaningful navigation/group label. In tab mode, Up/Down, Home, and End move focus while skipping disabled items; Enter/Space activates the focused item. Manual activation is the default. `keyboardActivation="automatic"` selects through `onSelectionChange` as focus moves. Link groups keep normal link tab order. Each destination needs a stable accessible name.
 
 Permanent and dismissible drawers do not trap focus. Modal drawers must let the public modal implementation own focus containment/restoration. Opening a modal drawer should make its navigation reachable; closing it should restore a predictable focus context.
 

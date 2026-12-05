@@ -35,7 +35,8 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.navigation-bar-item:disabled {
+.navigation-bar-item:disabled,
+.navigation-bar-item[data-disabled] {
   cursor: default;
 }
 

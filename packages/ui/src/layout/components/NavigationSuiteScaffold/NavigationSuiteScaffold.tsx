@@ -10,6 +10,7 @@ import {
   NavigationBar,
   NavigationBarItem,
   NavigationDrawerItem,
+  NavigationDrawerList,
   NavigationRail,
   NavigationRailItem,
   PermanentDrawerSheet,
@@ -281,7 +282,9 @@ function NavigationSuite({
             {primaryAction}
           </div>
         ) : null}
-        <div className="navigation-suite-scaffold__drawer-items">{itemNodes}</div>
+        <NavigationDrawerList className="navigation-suite-scaffold__drawer-items">
+          {itemNodes}
+        </NavigationDrawerList>
       </PermanentDrawerSheet>
     );
   }

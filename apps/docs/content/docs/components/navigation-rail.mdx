@@ -8,21 +8,11 @@ Navigation rails provide persistent vertical access to a small set of primary de
 [Material 3 navigation rail](https://m3.material.io/components/navigation-rail/overview)
 
 ```tsx
-import { NavigationRail, NavigationRailItem } from '@m3-ui/ui';
+import { NavigationRail, NavigationRailLink } from '@m3-ui/ui';
 
-<NavigationRail aria-label="Primary navigation">
-  <NavigationRailItem
-    selected={destination === 'home'}
-    icon={<HomeIcon />}
-    label="Home"
-    onPress={() => setDestination('home')}
-  />
-  <NavigationRailItem
-    selected={destination === 'favorites'}
-    icon={<FavoriteIcon />}
-    label="Favorites"
-    onPress={() => setDestination('favorites')}
-  />
+<NavigationRail itemSemantics="links" aria-label="Primary navigation">
+  <NavigationRailLink href="/home" selected={pathname === '/home'} icon={<HomeIcon />} label="Home" />
+  <NavigationRailLink href="/favorites" selected={pathname === '/favorites'} icon={<FavoriteIcon />} label="Favorites" />
 </NavigationRail>
 ```
 
@@ -34,32 +24,35 @@ Cross-surface responsive/adaptive selection belongs to [Adaptive layout and navi
 
 ## Anatomy
 
-`NavigationRail` renders a navigation landmark, an optional `header` region, and a vertical destination collection. Each `NavigationRailItem` owns a selected indicator, icon, optional label, ripple/state treatment, and explicit `selected` state.
+`NavigationRail` renders a navigation landmark, an optional `header` region, and a vertical destination collection. Items and links share the selected indicator, icon, optional label, and ripple/state treatment.
 
 The header is composition content, commonly used for an action or brand/navigation affordance. It does not become part of the destination selection group automatically.
 
 ## Selection and application state
 
-`selected` is explicit application state. Activating an item invokes its React Aria button behavior; route state, URL changes, destination content, and browser history remain application-owned.
+Use `itemSemantics="links"` with `NavigationRailLink` for URL destinations. Links expose `aria-current="page"` when `selected` and retain native `href`, modifier-click, and browser history behavior. Use React Aria link `render` composition at the application/router boundary when needed; forward DOM props, children, and ref to the link host.
+
+For content within the current page, use the default `itemSemantics="tabs"` with `NavigationRailItem`, collection-level selection, and matching panels:
 
 ```tsx
 <NavigationRail
-  aria-label="Workspace"
+  aria-label="Workspace sections"
+  selectedKey={section}
+  onSelectionChange={setSection}
   header={<FloatingActionButton aria-label="Create"><AddIcon /></FloatingActionButton>}
+  panels={sections.map((item) => (
+    <NavigationPanel key={item.id} id={item.id}>{item.content}</NavigationPanel>
+  ))}
 >
-  {destinations.map((item) => (
-    <NavigationRailItem
-      key={item.id}
-      selected={item.id === destination}
-      icon={item.icon}
-      label={item.label}
-      onPress={() => setDestination(item.id)}
-    />
+  {sections.map((item) => (
+    <NavigationRailItem key={item.id} id={item.id} icon={item.icon} label={item.label} />
   ))}
 </NavigationRail>
 ```
 
-Use actual link/navigation composition at the application/router boundary when native URL/link behavior is required; the rail component does not infer that from a destination id.
+Import `NavigationRailItem` and `NavigationPanel` from `@m3-ui/ui` for the panel composition. Panels render beside the navigation landmark under the React Aria tab context. `defaultSelectedKey` supports uncontrolled initial selection.
+
+Existing direct items using `selected` / `onPress` remain compatible. New compositions and custom wrappers should use explicit ids with `selectedKey` / `onSelectionChange`. See the [navigation item migration guidance](/docs/components/navigation-bar#migrating-existing-items) for selection precedence and render/ref requirements.
 
 ## Labels and presentation
 
@@ -69,7 +62,7 @@ Container, indicator, icon/label geometry, colors, typography, state layers, and
 
 ## Accessibility and keyboard behavior
 
-The rail is a named `nav` landmark. Its destination collection exposes vertical tab-like selected state; individual items are React Aria-backed buttons with keyboard activation, disabled behavior, and focus-visible treatment.
+The rail is a named `nav` landmark. Tab mode uses a React Aria vertical tablist with one tab stop: Up/Down, Home, and End move focus while skipping disabled items. Enter/Space activates the focused item in the default manual mode. `keyboardActivation="automatic"` selects on focus through `onSelectionChange`. Link mode keeps ordinary link tab order and current-page semantics. Header actions remain outside the tab collection.
 
 Do not make the rail itself one click target. Header actions and destinations remain independent controls with their own names. Avoid custom key handling that conflicts with the item's public keyboard semantics.
 

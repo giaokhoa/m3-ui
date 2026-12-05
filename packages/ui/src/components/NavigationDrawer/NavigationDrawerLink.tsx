@@ -9,7 +9,7 @@ import './navigation-drawer.css';
 
 export interface NavigationDrawerLinkProps
   extends Omit<AriaLinkProps, 'children'> {
-  selected: boolean;
+  selected?: boolean;
   icon?: ReactNode;
   badge?: ReactNode;
   title?: string;
@@ -22,7 +22,7 @@ export interface NavigationDrawerLinkProps
  * semantics and aria-current instead of tab selection semantics.
  */
 export function NavigationDrawerLink({
-  selected,
+  selected = false,
   icon,
   badge,
   children,

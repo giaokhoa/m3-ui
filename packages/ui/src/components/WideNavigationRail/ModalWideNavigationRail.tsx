@@ -16,6 +16,10 @@ import {
 } from 'react-aria-components';
 import { Scrim } from '../Scrim';
 import {
+  prepareNavigationItems,
+  type NavigationSelectionProps,
+} from '../NavigationBar/NavigationCollection';
+import {
   WideNavigationRail,
   type WideNavigationRailArrangement,
 } from './WideNavigationRail';
@@ -47,7 +51,8 @@ type HostProps = Omit<
 
 export interface ModalWideNavigationRailProps
   extends HostProps,
-    ModalWideNavigationRailStyleOptions {
+    ModalWideNavigationRailStyleOptions,
+    Omit<NavigationSelectionProps, 'panels'> {
   state?: WideNavigationRailState;
   hideOnCollapse?: boolean;
   header?: ReactNode;
@@ -86,6 +91,11 @@ function clamp(value: number, minimum: number, maximum: number) {
 export function ModalWideNavigationRail({
   state,
   hideOnCollapse = false,
+  itemSemantics,
+  selectedKey,
+  defaultSelectedKey,
+  onSelectionChange,
+  keyboardActivation,
   header,
   expandedHeaderTopPadding = 0,
   arrangement = 'top',
@@ -103,6 +113,18 @@ export function ModalWideNavigationRail({
   'aria-label': ariaLabel = 'Primary navigation',
   ...props
 }: ModalWideNavigationRailProps) {
+  // The active collection moves between in-layout and modal hosts. Keep its
+  // uncontrolled selection here so expanding/collapsing does not reset it.
+  const [uncontrolledSelectedKey, setUncontrolledSelectedKey] =
+    useState(defaultSelectedKey);
+  const activeSelectedKey =
+    selectedKey ??
+    prepareNavigationItems(children).selectedKey ??
+    uncontrolledSelectedKey;
+  const handleSelectionChange = (key: string | number) => {
+    setUncontrolledSelectedKey(key);
+    onSelectionChange?.(key);
+  };
   const fallbackState = useWideNavigationRailState();
   const railState = state ?? fallbackState;
   useSyncExternalStore(
@@ -315,6 +337,11 @@ export function ModalWideNavigationRail({
       {!hideOnCollapse ? (
         <WideNavigationRail
           aria-label={ariaLabel}
+          itemSemantics={itemSemantics}
+          selectedKey={activeSelectedKey}
+          defaultSelectedKey={defaultSelectedKey}
+          onSelectionChange={handleSelectionChange}
+          keyboardActivation={keyboardActivation}
           className="modal-wide-navigation-rail__collapsed-rail"
           header={header}
           arrangement={arrangement}
@@ -371,6 +398,11 @@ export function ModalWideNavigationRail({
           >
             <WideNavigationRail
               aria-label={ariaLabel}
+              itemSemantics={itemSemantics}
+              selectedKey={activeSelectedKey}
+              defaultSelectedKey={defaultSelectedKey}
+              onSelectionChange={handleSelectionChange}
+              keyboardActivation={keyboardActivation}
               className="modal-wide-navigation-rail__rail elevation-host"
               containerColor={
                 modalContainerColor ??
