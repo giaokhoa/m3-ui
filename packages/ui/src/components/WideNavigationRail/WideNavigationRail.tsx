@@ -13,6 +13,10 @@ import {
 } from 'react';
 import {
   Link as AriaLink,
+  composeRenderProps,
+  type ButtonRenderProps,
+  type LinkRenderProps,
+  type RenderProps,
   type LinkProps as AriaLinkProps,
   type ButtonProps as AriaButtonProps,
 } from 'react-aria-components';
@@ -27,6 +31,7 @@ import {
   getWideNavigationRailStyle,
   wideNavigationRailRuntime,
   wideNavigationRailTokens,
+  type WideNavigationRailItemInteractionState,
   type WideNavigationRailItemStyleOptions,
   type WideNavigationRailStyleOptions,
 } from './WideNavigationRail.defaults';
@@ -197,6 +202,87 @@ export function WideNavigationRail({
   );
 }
 
+type WideNavigationRailItemVisualProps<State> = WideNavigationRailItemStyleOptions &
+  Pick<RenderProps<State>, 'className' | 'style'> &
+  Pick<
+    WideNavigationRailItemProps,
+    'icon' | 'label' | 'railExpanded' | 'iconPosition'
+  > & {
+    selected: boolean;
+  };
+
+function useWideNavigationRailItemVisuals<
+  State extends WideNavigationRailItemInteractionState,
+>({
+  selected,
+  icon,
+  label,
+  railExpanded,
+  iconPosition,
+  className,
+  style,
+  ...options
+}: WideNavigationRailItemVisualProps<State>) {
+  const contextExpanded = useContext(WideNavigationRailExpandedContext);
+  const expanded = railExpanded ?? contextExpanded;
+  const effectiveIconPosition =
+    iconPosition ?? (expanded ? ('start' as const) : ('top' as const));
+  const horizontal = effectiveIconPosition === 'start';
+  const hasLabel = label !== undefined;
+  const ripple = useRipple({ origin: 'center' });
+
+  return {
+    ripple,
+    'data-expanded': horizontal || undefined,
+    'data-has-label': hasLabel || undefined,
+    'data-icon-position': effectiveIconPosition,
+    className: composeRenderProps(className, (userClassName) =>
+      userClassName
+        ? `wide-navigation-rail-item ${userClassName}`
+        : 'wide-navigation-rail-item',
+    ),
+    style: composeRenderProps(style, (userStyle, renderProps) => ({
+      ...getWideNavigationRailItemStyle(
+        selected,
+        horizontal,
+        hasLabel,
+        {
+          isHovered: renderProps.isHovered,
+          isPressed: renderProps.isPressed,
+          isFocusVisible: renderProps.isFocusVisible,
+          isDisabled: renderProps.isDisabled,
+        },
+        options,
+      ),
+      ...userStyle,
+    })),
+    children: (renderProps: State) => (
+      <span className="wide-navigation-rail-item__layout">
+        <span className="wide-navigation-rail-item__indicator-ripple">
+          <span className="wide-navigation-rail-item__indicator" />
+          <Ripple
+            controller={ripple}
+            focusRingRadius="var(--_wide-navigation-rail-indicator-radius, 9999px)"
+            state={{
+              isFocusVisible: renderProps.isFocusVisible,
+              isHovered: renderProps.isHovered,
+            }}
+          />
+        </span>
+        <span
+          aria-hidden={hasLabel ? true : undefined}
+          className="wide-navigation-rail-item__icon"
+        >
+          {icon}
+        </span>
+        {hasLabel ? (
+          <span className="wide-navigation-rail-item__label">{label}</span>
+        ) : null}
+      </span>
+    ),
+  };
+}
+
 export function WideNavigationRailItem({
   selected = false,
   icon,
@@ -217,13 +303,21 @@ export function WideNavigationRailItem({
   isDisabled,
   ...props
 }: WideNavigationRailItemProps) {
-  const contextExpanded = useContext(WideNavigationRailExpandedContext);
-  const expanded = railExpanded ?? contextExpanded;
-  const effectiveIconPosition =
-    iconPosition ?? (expanded ? ('start' as const) : ('top' as const));
-  const horizontal = effectiveIconPosition === 'start';
-  const hasLabel = label !== undefined;
-  const ripple = useRipple({ origin: 'center' });
+  const { ripple, ...visualProps } = useWideNavigationRailItemVisuals<ButtonRenderProps>({
+    selected,
+    icon,
+    label,
+    railExpanded,
+    iconPosition,
+    selectedIconColor,
+    selectedTopLabelColor,
+    selectedStartLabelColor,
+    indicatorColor,
+    unselectedIconColor,
+    unselectedLabelColor,
+    className,
+    style,
+  });
   const ripplePressProps = ripple.getPressProps({ onPressStart, onPressEnd });
 
   return (
@@ -231,70 +325,10 @@ export function WideNavigationRailItem({
       {...props}
       {...ripplePressProps}
       isDisabled={isDisabled}
-      data-expanded={horizontal || undefined}
-      data-has-label={hasLabel || undefined}
-      data-icon-position={effectiveIconPosition}
       selected={selected}
       render={render}
-      className={(renderProps) => {
-        const userClassName =
-          typeof className === 'function' ? className(renderProps) : className;
-        return userClassName
-          ? `wide-navigation-rail-item ${userClassName}`
-          : 'wide-navigation-rail-item';
-      }}
-      style={(renderProps) => {
-        const userStyle =
-          typeof style === 'function' ? style(renderProps) : style;
-        return {
-          ...getWideNavigationRailItemStyle(
-            selected,
-            horizontal,
-            hasLabel,
-            {
-              isHovered: renderProps.isHovered,
-              isPressed: renderProps.isPressed,
-              isFocusVisible: renderProps.isFocusVisible,
-              isDisabled: renderProps.isDisabled,
-            },
-            {
-              selectedIconColor,
-              selectedTopLabelColor,
-              selectedStartLabelColor,
-              indicatorColor,
-              unselectedIconColor,
-              unselectedLabelColor,
-            },
-          ),
-          ...userStyle,
-        };
-      }}
-    >
-      {(renderProps) => (
-        <span className="wide-navigation-rail-item__layout">
-          <span className="wide-navigation-rail-item__indicator-ripple">
-            <span className="wide-navigation-rail-item__indicator" />
-            <Ripple
-              controller={ripple}
-              focusRingRadius="var(--_wide-navigation-rail-indicator-radius, 9999px)"
-              state={{
-                isFocusVisible: renderProps.isFocusVisible,
-                isHovered: renderProps.isHovered,
-              }}
-            />
-          </span>
-          <span
-            aria-hidden={hasLabel ? true : undefined}
-            className="wide-navigation-rail-item__icon"
-          >
-            {icon}
-          </span>
-          {hasLabel ? (
-            <span className="wide-navigation-rail-item__label">{label}</span>
-          ) : null}
-        </span>
-      )}
-    </NavigationItemHost>
+      {...visualProps}
+    />
   );
 }
 
@@ -328,13 +362,21 @@ export function WideNavigationRailLink({
   isDisabled,
   ...props
 }: WideNavigationRailLinkProps) {
-  const contextExpanded = useContext(WideNavigationRailExpandedContext);
-  const expanded = railExpanded ?? contextExpanded;
-  const effectiveIconPosition =
-    iconPosition ?? (expanded ? ('start' as const) : ('top' as const));
-  const horizontal = effectiveIconPosition === 'start';
-  const hasLabel = label !== undefined;
-  const ripple = useRipple({ origin: 'center' });
+  const { ripple, ...visualProps } = useWideNavigationRailItemVisuals<LinkRenderProps>({
+    selected,
+    icon,
+    label,
+    railExpanded,
+    iconPosition,
+    selectedIconColor,
+    selectedTopLabelColor,
+    selectedStartLabelColor,
+    indicatorColor,
+    unselectedIconColor,
+    unselectedLabelColor,
+    className,
+    style,
+  });
   const ripplePressProps = ripple.getPressProps({ onPressStart, onPressEnd });
 
   return (
@@ -342,70 +384,10 @@ export function WideNavigationRailLink({
       {...props}
       {...ripplePressProps}
       isDisabled={isDisabled}
-      data-expanded={horizontal || undefined}
-      data-has-label={hasLabel || undefined}
-      data-icon-position={effectiveIconPosition}
       aria-current={selected ? 'page' : undefined}
       data-selected={selected || undefined}
       render={render}
-      className={(renderProps) => {
-        const userClassName =
-          typeof className === 'function' ? className(renderProps) : className;
-        return userClassName
-          ? `wide-navigation-rail-item ${userClassName}`
-          : 'wide-navigation-rail-item';
-      }}
-      style={(renderProps) => {
-        const userStyle =
-          typeof style === 'function' ? style(renderProps) : style;
-        return {
-          ...getWideNavigationRailItemStyle(
-            selected,
-            horizontal,
-            hasLabel,
-            {
-              isHovered: renderProps.isHovered,
-              isPressed: renderProps.isPressed,
-              isFocusVisible: renderProps.isFocusVisible,
-              isDisabled: renderProps.isDisabled,
-            },
-            {
-              selectedIconColor,
-              selectedTopLabelColor,
-              selectedStartLabelColor,
-              indicatorColor,
-              unselectedIconColor,
-              unselectedLabelColor,
-            },
-          ),
-          ...userStyle,
-        };
-      }}
-    >
-      {(renderProps) => (
-        <span className="wide-navigation-rail-item__layout">
-          <span className="wide-navigation-rail-item__indicator-ripple">
-            <span className="wide-navigation-rail-item__indicator" />
-            <Ripple
-              controller={ripple}
-              focusRingRadius="var(--_wide-navigation-rail-indicator-radius, 9999px)"
-              state={{
-                isFocusVisible: renderProps.isFocusVisible,
-                isHovered: renderProps.isHovered,
-              }}
-            />
-          </span>
-          <span
-            aria-hidden={hasLabel ? true : undefined}
-            className="wide-navigation-rail-item__icon"
-          >
-            {icon}
-          </span>
-          {hasLabel ? (
-            <span className="wide-navigation-rail-item__label">{label}</span>
-          ) : null}
-        </span>
-      )}
-    </AriaLink>
+      {...visualProps}
+    />
   );
 }
