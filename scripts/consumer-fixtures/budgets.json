@@ -1,0 +1,27 @@
+{
+  "target": "es2022",
+  "gzipLevel": 9,
+  "includes": "React, React DOM, library runtime and explicit CSS; no source maps",
+  "fixtures": {
+    "native": {
+      "jsGzipMax": 75000,
+      "cssGzipMax": 0
+    },
+    "button": {
+      "jsGzipMax": 120000,
+      "cssGzipMax": 3600
+    },
+    "dynamic": {
+      "jsGzipMax": 120000,
+      "cssGzipMax": 3600
+    },
+    "full": {
+      "jsGzipMax": 120000,
+      "cssGzipMax": 45000
+    },
+    "time-scroll": {
+      "jsGzipMax": 130000,
+      "cssGzipMax": 6500
+    }
+  }
+}

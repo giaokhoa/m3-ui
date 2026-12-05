@@ -97,6 +97,7 @@ pnpm exec turbo run build --filter=@m3-ui/docs
 pnpm exec turbo run dev --filter=@m3-ui/storybook
 pnpm test:visual
 pnpm test:docs-browser
+pnpm test:hydration-browser
 ```
 
 `pnpm dev` runs workspace development tasks through Turborepo. The docs app listens on port `4173` and Storybook on `6006`. Build, test, typecheck, clean, docs generation, and browser checks use the same task graph; package scripts own task implementations while dependency ordering stays in Turbo.
@@ -108,6 +109,8 @@ Preview runners that pass Vite-style host flags can target the docs package thro
 The packages are not published yet. `@m3-ui/ui` and `@m3-ui/tokens` remain `private: true`; `0.0.0` is only a workspace placeholder, not a proposed first public version.
 
 Use `pnpm release:dry-run` for the complete release-readiness gate. It combines the package policy guard, Changesets release-plan validation and the actual packed external-consumer smoke; use `--output <path>` to retain its JSON artifact report. The existing `pnpm test:package-policy` and `pnpm test:package-consumer` commands remain independently available and stay in normal CI. The release contract, blocked maintainer decisions, lockstep versioning policy and no-publish boundary are documented in [`release/README.md`](release/README.md).
+
+Artifact support, consumer fixtures, bundle budgets and hydration gates are documented in [`release/consumer-contracts.md`](release/consumer-contracts.md).
 
 ## Documentation and visual review
 

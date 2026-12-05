@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { gzipSync } from 'node:zlib';
+import { build } from 'vite';
+
+const root = process.cwd();
+const budgets = JSON.parse(await readFile(resolve(root, 'consumer-budgets.json'), 'utf8'));
+const common = `import { createElement as h } from 'react';
+import { createRoot } from 'react-dom/client';\n`;
+const buttonImports = `import { Button } from '@m3-ui/ui/button';
+import { ThemeProvider } from '@m3-ui/ui/theme';\n`;
+const render = (tree) => `createRoot(document.getElementById('root')).render(${tree});\n`;
+const fixtures = {
+  native: common + render(`h('button', {}, 'Ready')`),
+  button: common + buttonImports + `import '@m3-ui/ui/styles/button.css';\n` +
+    render(`h(ThemeProvider, {loadFonts:false}, h(Button, {}, 'Ready'))`),
+  dynamic: common + buttonImports + `import '@m3-ui/ui/styles/button.css';\n` +
+    render(`h(ThemeProvider, {loadFonts:false, sourceColor:'#6750a4'}, h(Button, {}, 'Ready'))`),
+  full: common + buttonImports + `import '@m3-ui/ui/styles.css';\n` +
+    render(`h(ThemeProvider, {loadFonts:false}, h(Button, {}, 'Ready'))`),
+  'time-scroll': common + `import { TimeScroll } from '@m3-ui/ui/time-picker';
+import { ThemeProvider } from '@m3-ui/ui/theme';
+import '@m3-ui/ui/styles/time-picker.css';\n` +
+    render(`h(ThemeProvider, {loadFonts:false}, h(TimeScroll, {defaultValue:{hour:9,minute:30}}))`),
+};
+const reports = {};
+for (const [name, source] of Object.entries(fixtures)) {
+  const directory = resolve(root, 'fixtures', name);
+  await mkdir(directory, { recursive: true });
+  await writeFile(resolve(directory, 'entry.js'), source);
+  await writeFile(resolve(directory, 'index.html'), '<!doctype html><html lang="en"><head><meta charset="utf-8"></head><body><div id="root"></div><script type="module" src="./entry.js"></script></body></html>');
+  const result = await build({ configFile: false, root: directory, logLevel: 'error', build: { target: 'es2022', write: false } });
+  const output = result.output;
+  const scripts = output.filter((file) => file.type === 'chunk');
+  const styles = output.filter((file) => file.type === 'asset' && file.fileName.endsWith('.css'));
+  const js = scripts.map((file) => file.code);
+  const css = styles.map((file) => String(file.source));
+  const bytes = (items) => items.reduce((total, source) => total + Buffer.byteLength(source), 0);
+  const gzip = (items) => items.reduce((total, source) => total + gzipSync(source, { level: 9 }).length, 0);
+  const modules = [...new Set(scripts.flatMap((file) => Object.keys(file.modules)))];
+  reports[name] = { jsBytes: bytes(js), jsGzip: gzip(js), cssBytes: bytes(css), cssGzip: gzip(css) };
+  const limit = budgets.fixtures[name];
+  assert.ok(limit, `${name} needs a reviewed budget`);
+  assert.ok(reports[name].jsGzip <= limit.jsGzipMax, `${name} JS gzip ${reports[name].jsGzip} > ${limit.jsGzipMax}`);
+  assert.ok(reports[name].cssGzip <= limit.cssGzipMax, `${name} CSS gzip ${reports[name].cssGzip} > ${limit.cssGzipMax}`);
+  const renderedCss = css.join('\n');
+  if (name === 'button' || name === 'dynamic') {
+    assert.match(renderedCss, /\.button/);
+    assert.doesNotMatch(renderedCss, /\.date-picker|\.time-picker|\.three-pane-scaffold/);
+    assert.equal(modules.some((id) => /@m3-ui\/tokens\/.*\.css/.test(id)), false, 'JS must not retain unrelated token CSS');
+  }
+  if (name === 'time-scroll') assert.match(renderedCss, /\.scroll-field/);
+  if (name === 'full') assert.match(renderedCss, /\.navigation-suite-scaffold/);
+}
+assert.ok(reports.button.cssGzip < reports.full.cssGzip, 'modular CSS must stay smaller than the full stylesheet');
+await writeFile(resolve(root, 'consumer-bundle-report.json'), JSON.stringify(reports, null, 2) + '\n');
+console.log('Packed representative bundles and budgets passed:', JSON.stringify(reports));

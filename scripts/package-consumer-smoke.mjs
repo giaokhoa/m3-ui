@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { access, mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { access, copyFile, mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
+import { createRequire } from 'node:module';
+import { checkPackedBrowser } from './consumer-fixtures/browser.mjs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { packageNameFromSpecifier } from '../packages/ui/scripts/runtime-externals.mjs';
@@ -10,6 +12,7 @@ import { packageNameFromSpecifier } from '../packages/ui/scripts/runtime-externa
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const pnpm = process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm';
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+const browserChecks = process.argv.includes('--browser');
 
 function run(command, args, options = {}) {
   console.log(`> ${command} ${args.join(' ')}`);
@@ -197,6 +200,9 @@ try {
   const reactDomTypes = await readJson(join(repoRoot, 'packages/ui/node_modules/@types/react-dom/package.json'));
   const typescript = await readJson(join(repoRoot, 'node_modules/typescript/package.json'));
   const vite = await readJson(join(repoRoot, 'packages/ui/node_modules/vite/package.json'));
+  const next = await readJson(join(repoRoot, 'apps/docs/node_modules/next/package.json'));
+  const minimumReact = /^\^(\d+\.\d+\.\d+)$/.exec(uiPacked.manifest.peerDependencies.react)?.[1];
+  assert.ok(minimumReact, 'the React support floor must be explicit');
 
   await writeFile(
     join(consumerDir, 'package.json'),
@@ -215,6 +221,7 @@ try {
         '@types/react-dom': reactDomTypes.version,
         typescript: typescript.version,
         vite: vite.version,
+        next: next.version,
       },
     }, null, 2)}\n`,
   );
@@ -233,6 +240,11 @@ try {
   );
   run(npm, ['exec', '--', 'vite', 'build'], { cwd: consumerDir });
 
+  const selectiveEntries = Object.entries(uiPacked.manifest.exports)
+    .filter(([name, target]) => name !== '.' && target.import && target.types);
+  await writeFile(join(consumerDir, 'consumer-selective.tsx'), selectiveEntries.map(([name], index) =>
+    `import * as Entry${index} from '@m3-ui/ui/${name.slice(2)}';\nconsole.log(Entry${index});`).join('\n'));
+
   await writeFile(
     join(consumerDir, 'tsconfig.json'),
     `${JSON.stringify({
@@ -245,10 +257,56 @@ try {
         jsx: 'react-jsx',
         skipLibCheck: false,
       },
-      include: ['consumer.ts'],
+      include: ['consumer.ts', 'consumer-selective.tsx'],
     }, null, 2)}\n`,
   );
   run(npm, ['exec', '--', 'tsc', '-p', 'tsconfig.json'], { cwd: consumerDir });
+
+  // Exercise installed tarballs, never workspace aliases, across the supported
+  // runtime floor and the locked development version.
+  await copyFile(join(repoRoot, 'scripts/consumer-fixtures/runner.mjs'), join(consumerDir, 'consumer-runner.mjs'));
+  await copyFile(join(repoRoot, 'scripts/consumer-fixtures/budgets.json'), join(consumerDir, 'consumer-budgets.json'));
+  const nextDir = join(consumerDir, 'next-consumer');
+  await mkdir(join(nextDir, 'app'), { recursive: true });
+  await writeFile(join(nextDir, 'package.json'), JSON.stringify({ name: 'm3-ui-packed-rsc-consumer', private: true, type: 'module' }));
+  await writeFile(join(nextDir, 'next.config.mjs'), "export default { output: 'export', experimental: { cpus: 2 } };\n");
+  await writeFile(join(nextDir, 'app/layout.jsx'), 'export default function Layout({children}) { return <html lang="en"><body>{children}</body></html>; }\n');
+  await copyFile(join(repoRoot, 'scripts/consumer-fixtures/next-page.jsx'), join(nextDir, 'app/page.jsx'));
+  const consumerMatrix = [];
+  for (const variant of [
+    { name: 'current', react: react.version, reactDom: reactDom.version, types: reactTypes.version },
+    { name: 'minimum', react: minimumReact, reactDom: minimumReact, types: minimumReact },
+  ]) {
+    if (variant.name === 'minimum') {
+      run(npm, ['install', '--ignore-scripts', '--no-audit', '--no-fund', '--package-lock=false', '--save-exact',
+        `react@${variant.react}`, `react-dom@${variant.reactDom}`, `@types/react@${variant.types}`, `@types/react-dom@${variant.types}`], { cwd: consumerDir });
+    }
+    assert.equal((await readJson(join(consumerDir, 'node_modules/react/package.json'))).version, variant.react);
+    assert.equal((await readJson(join(consumerDir, 'node_modules/react-dom/package.json'))).version, variant.reactDom);
+    assert.equal((await readJson(join(consumerDir, 'node_modules/@types/react/package.json'))).version, variant.types);
+    run(npm, ['ls', 'react', 'react-dom'], { cwd: consumerDir });
+    run(process.execPath, ['--input-type=module', '-e',
+      "import {Activity,createElement} from 'react'; import {renderToString} from 'react-dom/server'; if (!Activity) throw new Error('Activity is required'); renderToString(createElement(Activity,{mode:'visible'},createElement('p',null,'retained pane')));"], { cwd: consumerDir });
+    run(npm, ['exec', '--', 'tsc', '-p', 'tsconfig.json'], { cwd: consumerDir });
+    run(process.execPath, ['consumer-runner.mjs'], { cwd: consumerDir });
+    await rm(join(nextDir, '.next'), { recursive: true, force: true });
+    await rm(join(nextDir, 'out'), { recursive: true, force: true });
+    run(process.execPath, [join(consumerDir, 'node_modules/next/dist/bin/next'), 'build', '--webpack'], {
+      cwd: nextDir, env: { ...process.env, NEXT_TELEMETRY_DISABLED: '1' },
+    });
+    const html = await readFile(join(nextDir, 'out/index.html'), 'utf8');
+    for (const text of ['Server core:', 'Adaptive core:', 'Direct root client boundary', 'Direct selective client boundary']) {
+      assert.ok(html.includes(text), `packed Next SSR must include ${text}`);
+    }
+    let browser = null;
+    if (browserChecks) {
+      const require = createRequire(join(repoRoot, 'apps/storybook/package.json'));
+      const playwrightModule = join(dirname(require.resolve('@playwright/test/package.json')), 'index.mjs');
+      browser = await checkPackedBrowser({ outputRoot: join(nextDir, 'out'), uiPackageRoot: join(consumerDir, 'node_modules/@m3-ui/ui'), playwrightModule });
+    }
+    consumerMatrix.push({ ...variant, browser, next: next.version, bundles: await readJson(join(consumerDir, 'consumer-bundle-report.json')), nextServerComponents: true });
+  }
+  console.log('Supported packed consumer matrix passed:', JSON.stringify(consumerMatrix));
 
   if (process.env.M3_UI_PACKAGE_REPORT) {
     const reportPath = resolve(process.env.M3_UI_PACKAGE_REPORT);
@@ -277,7 +335,8 @@ try {
             exports: uiPacked.manifest.exports ?? {},
           },
         ],
-        validation: { browserBundle: true, typescript: true },
+        validation: { browserBundle: true, typescript: true, nextServerComponents: true, minimumReact: true, browserRuntime: browserChecks },
+        consumerMatrix,
       }, null, 2)}\n`,
     );
   }
