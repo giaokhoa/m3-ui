@@ -51,4 +51,6 @@ Pass the same explicit request locale and messages on the server and client. `au
 
 Place UIProvider outside the ThemeProvider that owns an overlay host. The host mirrors locale, direction and motion variables. A nested UI scope that opens overlays should contain its own ThemeProvider. Externally supplied portal hosts remain responsible for applying the matching scope.
 
+Without an enclosing UIProvider, ThemeProvider preserves native document/wrapper language and direction instead of assigning a fallback locale. Explicit ThemeProvider HTML `lang` and `dir` attributes remain available for native presentation; use UIProvider locale when React Aria keyboard direction and portal content must share that scope.
+
 The platform behavior follows [React Aria I18nProvider](https://react-aria.adobe.com/I18nProvider), [React's external-store hydration contract](https://react.dev/reference/react/useSyncExternalStore), and [W3C guidance on disabling interaction animation](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html).

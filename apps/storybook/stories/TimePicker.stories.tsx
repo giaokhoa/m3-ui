@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { TimeInput, TimePicker, TimeScroll, type TimeInputDraftValue, type TimeOfDay } from '@m3-ui/ui';
+import { TimeInput, TimePicker, TimeScroll, UIProvider, type TimeInputDraftValue, type TimeOfDay } from '@m3-ui/ui';
 
 const meta = {
   title: 'Components/TimePicker',
@@ -57,9 +57,9 @@ export const ScrollTwentyFourHour: Story = {
 };
 export const ScrollRtl: Story = {
   render: () => (
-    <div dir="rtl">
+    <UIProvider locale="ar-EG">
       <TimeScroll data-testid="time-scroll" defaultValue={{ hour: 8, minute: 10 }} />
-    </div>
+    </UIProvider>
   ),
 };
 export const Disabled: Story = {
@@ -69,9 +69,9 @@ export const Disabled: Story = {
 };
 export const Rtl: Story = {
   render: () => (
-    <div dir="rtl">
+    <UIProvider locale="ar-EG">
       <TimePicker layout="vertical" defaultValue={{ hour: 8, minute: 10 }} />
-    </div>
+    </UIProvider>
   ),
 };
 

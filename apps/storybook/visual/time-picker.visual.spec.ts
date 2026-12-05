@@ -274,6 +274,22 @@ test.describe('Material 3 TimePicker browser contract', () => {
     const root = page.getByTestId('time-scroll');
     const fields = root.locator('.time-scroll__fields');
     const period = root.getByRole('radiogroup', { name: 'AM or PM' });
+    await expect(root).toHaveAttribute('dir', 'rtl');
+    await expect(root).toHaveCSS('direction', 'rtl');
+    const localized = await page.evaluate(() => {
+      const hour = new Intl.DateTimeFormat('ar-EG', { hour: 'numeric', hour12: true, timeZone: 'UTC' });
+      const periodAt = (value: number) => hour.formatToParts(new Date(Date.UTC(2000, 0, 1, value)))
+        .find((part) => part.type === 'dayPeriod')!.value;
+      return {
+        am: periodAt(1), pm: periodAt(13),
+        hour: hour.format(new Date(Date.UTC(2000, 0, 1, 8))),
+        minute: new Intl.NumberFormat('ar-EG', { style: 'unit', unit: 'minute', unitDisplay: 'long', minimumIntegerDigits: 2 }).format(10),
+      };
+    });
+    await expect(period.getByRole('radio', { name: localized.am, exact: true })).toBeChecked();
+    await expect(period.getByRole('radio', { name: localized.pm, exact: true })).toBeVisible();
+    await expect(root.getByRole('spinbutton', { name: 'Hour' })).toHaveAttribute('aria-valuetext', localized.hour);
+    await expect(root.getByRole('spinbutton', { name: 'Minute' })).toHaveAttribute('aria-valuetext', localized.minute);
     await expect(fields).toHaveCSS('direction', 'ltr');
     const fieldsBox = await fields.boundingBox();
     const periodBox = await period.boundingBox();

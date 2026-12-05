@@ -13,6 +13,9 @@ export interface UIContextValue {
 
 export const UIContext = createContext<UIContextValue>({ messages: defaultMessages, motion: 'auto' });
 
+/** Internal scope marker; fallback preferences do not claim ownership of native DOM direction. */
+export const UIProviderPresenceContext = createContext(false);
+
 export interface UIPreferences extends UIContextValue {
   readonly locale: string;
   readonly direction: UIDirection;
