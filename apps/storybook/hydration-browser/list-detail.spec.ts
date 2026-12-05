@@ -142,3 +142,55 @@ test('initial selection hydrates without replacing detail DOM, and unmount/remou
   await expect(page.getByTestId('selection-requests')).toHaveText('[]');
   runtime.assertClean();
 });
+
+test('uncontrolled actions compose in one event and emit one request per selection change', async ({
+  page,
+}) => {
+  const runtime = installBrowserRuntimeGuard(page);
+  await page.goto('/?scenario=list-detail');
+  await expect(page.getByTestId('hydration-status')).toHaveText('hydrated');
+  await page
+    .getByRole('button', { name: 'Open alpha then back', exact: true })
+    .click();
+  await expect(page.getByTestId('selected-key')).toHaveText('list');
+  await expect(page.getByTestId('selection-requests')).toHaveText(
+    '["alpha",null]',
+  );
+  await expect(
+    page.getByRole('region', { name: 'Message list' }),
+  ).toBeVisible();
+  await page
+    .getByRole('button', { name: 'Open alpha twice', exact: true })
+    .click();
+  await expect(page.getByTestId('selected-key')).toHaveText('alpha');
+  await expect(page.getByTestId('selection-requests')).toHaveText(
+    '["alpha",null,"alpha"]',
+  );
+  await expect(
+    page.getByRole('region', { name: 'Message detail' }),
+  ).toBeVisible();
+  runtime.assertClean();
+});
+
+test('back cancels an uncommitted uncontrolled selection after a concurrent render suspends', async ({
+  page,
+}) => {
+  const runtime = installBrowserRuntimeGuard(page);
+  await page.goto('/?scenario=list-detail');
+  await expect(page.getByTestId('hydration-status')).toHaveText('hydrated');
+  await page
+    .getByRole('button', { name: 'Open suspended alpha', exact: true })
+    .click();
+  await expect(page.getByTestId('selection-pending')).toHaveText('pending');
+  await expect(page.getByTestId('selected-key')).toHaveText('list');
+  await page.getByRole('button', { name: 'Back to list', exact: true }).click();
+  await expect(page.getByTestId('selection-pending')).toHaveText('ready');
+  await expect(page.getByTestId('selected-key')).toHaveText('list');
+  await expect(page.getByTestId('selection-requests')).toHaveText(
+    '["alpha",null]',
+  );
+  await expect(
+    page.getByRole('region', { name: 'Message list' }),
+  ).toBeVisible();
+  runtime.assertClean();
+});

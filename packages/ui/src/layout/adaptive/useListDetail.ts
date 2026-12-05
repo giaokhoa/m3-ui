@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import {
   calculatePaneScaffoldDirective,
   type PaneScaffoldDirective,
@@ -57,7 +57,18 @@ export interface ListDetailController<
  * Common list/detail selection and adaptive layout without a router dependency.
  * open replaces the detail selection; back clears it. For multi-destination
  * history, extra panes, or predictive back, use the advanced navigator interface.
+ * A scalar default infers string or number keys; an explicit generic argument
+ * preserves a narrower application key domain.
  */
+export function useListDetail(
+  options: UseListDetailOptions<string> & { defaultSelectedKey: string },
+): ListDetailController<string>;
+export function useListDetail(
+  options: UseListDetailOptions<number> & { defaultSelectedKey: number },
+): ListDetailController<number>;
+export function useListDetail<Key extends ListDetailKey = ListDetailKey>(
+  options?: UseListDetailOptions<Key>,
+): ListDetailController<Key>;
 export function useListDetail<Key extends ListDetailKey = ListDetailKey>(
   options: UseListDetailOptions<Key> = {},
 ): ListDetailController<Key> {
@@ -72,6 +83,10 @@ export function useListDetail<Key extends ListDetailKey = ListDetailKey>(
   const [uncontrolledKey, setUncontrolledKey] = useState<Key | null>(
     defaultSelectedKey,
   );
+  // Only actions write this ref. It records pending uncontrolled requests even
+  // when React batches them or keeps a concurrent render uncommitted. Syncing it
+  // from a render/effect could rewind newer requests to an older visible value.
+  const requestedKey = useRef(uncontrolledKey);
   const isControlled = controlledKey !== undefined;
   const selectedKey = isControlled ? controlledKey : uncontrolledKey;
   const measuredInfo = useWindowAdaptiveInfo({ serverSize, posture });
@@ -99,8 +114,12 @@ export function useListDetail<Key extends ListDetailKey = ListDetailKey>(
   );
   const requestSelection = useCallback(
     (key: Key | null) => {
-      if (Object.is(key, selectedKey)) return;
-      if (!isControlled) setUncontrolledKey(key);
+      const previousKey = isControlled ? selectedKey : requestedKey.current;
+      if (Object.is(key, previousKey)) return;
+      if (!isControlled) {
+        requestedKey.current = key;
+        setUncontrolledKey(key);
+      }
       onSelectionChange?.(key);
     },
     [isControlled, onSelectionChange, selectedKey],

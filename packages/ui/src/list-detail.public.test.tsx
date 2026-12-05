@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { useListDetail, type UseListDetailOptions } from './index';
@@ -87,3 +88,31 @@ const objectKey: UseListDetailOptions<string> = {
   defaultSelectedKey: { id: 'first' },
 };
 void [uncontrolled, controlled, missingCallback, mixedOwnership, objectKey];
+
+// These hook calls are a compile-time consumer fixture, never rendered.
+function ListDetailKeyTypeContract() {
+  const text = useListDetail({ defaultSelectedKey: 'first' });
+  text.open('second');
+  // @ts-expect-error A string default still establishes string keys.
+  text.open(1);
+  const numeric = useListDetail({ defaultSelectedKey: 0 });
+  numeric.open(1);
+  // @ts-expect-error A numeric default still establishes number keys.
+  numeric.open('second');
+  const explicit = useListDetail<'a' | 'b'>({ defaultSelectedKey: 'a' });
+  explicit.open('b');
+  // @ts-expect-error Explicit key domains remain narrow.
+  explicit.open('c');
+  const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const controlled = useListDetail({
+    selectedKey,
+    onSelectionChange: (key) => setSelectedKey(key),
+  });
+  controlled.open('second');
+  // @ts-expect-error Controlled string state establishes string keys.
+  controlled.open(1);
+  const empty = useListDetail({ defaultSelectedKey: null });
+  empty.open('first');
+  empty.open(0);
+}
+void ListDetailKeyTypeContract;

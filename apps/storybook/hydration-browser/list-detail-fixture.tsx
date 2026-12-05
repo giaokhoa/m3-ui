@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState, useTransition } from 'react';
 import { ListDetailPaneScaffold, useListDetail } from '@m3-ui/ui/layout';
 
 export function ListDetailFixture({ scenario }: { scenario: string }) {
@@ -36,22 +36,30 @@ export function ListDetailFixture({ scenario }: { scenario: string }) {
         {mounted ? 'Unmount list detail' : 'Mount list detail'}
       </button>
       {mounted ? (
-        <Controller
-          {...(controlled
-            ? { selectedKey: controlledKey, onSelectionChange: request }
-            : {
-                defaultSelectedKey:
-                  scenario === 'list-detail-initial' ? 'alpha' : null,
-                onSelectionChange: request,
-              })}
-        />
+        <Suspense fallback={<p>Loading selection</p>}>
+          <Controller
+            {...(controlled
+              ? { selectedKey: controlledKey, onSelectionChange: request }
+              : {
+                  defaultSelectedKey:
+                    scenario === 'list-detail-initial' ? 'alpha' : null,
+                  onSelectionChange: request,
+                })}
+          />
+        </Suspense>
       ) : null}
     </>
   );
 }
 
+const suspendedSelection = new Promise<never>(() => {});
+
 function Controller(options: Parameters<typeof useListDetail<string>>[0]) {
   const controller = useListDetail<string>(options);
+  const [suspendDetail, setSuspendDetail] = useState(false);
+  const [isPending, startTransition] = useTransition();
+  if (suspendDetail && controller.selectedKey === 'alpha')
+    throw suspendedSelection;
   return (
     <>
       <output data-testid="selected-key">
@@ -61,6 +69,35 @@ function Controller(options: Parameters<typeof useListDetail<string>>[0]) {
       <button onClick={() => controller.open('alpha')}>Open alpha</button>
       <button onClick={() => controller.open('beta')}>Open beta</button>
       <button onClick={controller.back}>Back to list</button>
+      <button
+        onClick={() => {
+          controller.open('alpha');
+          controller.back();
+        }}
+      >
+        Open alpha then back
+      </button>
+      <button
+        onClick={() => {
+          controller.open('alpha');
+          controller.open('alpha');
+        }}
+      >
+        Open alpha twice
+      </button>
+      <button
+        onClick={() =>
+          startTransition(() => {
+            controller.open('alpha');
+            setSuspendDetail(true);
+          })
+        }
+      >
+        Open suspended alpha
+      </button>
+      <output data-testid="selection-pending">
+        {isPending ? 'pending' : 'ready'}
+      </output>
       <ListDetailPaneScaffold
         {...controller.scaffoldProps}
         style={{ width: '100%', height: 400 }}
