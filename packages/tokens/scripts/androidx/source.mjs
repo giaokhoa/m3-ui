@@ -7,7 +7,7 @@ export const androidX = material3Sources.compose;
 // this list must not be mistaken for the Material 3 token-file inventory.
 export const tokenSources = [
   'ElevationTokens.kt',
-  'StateTokens.kt',
+  'StateLayerTokens.kt',
   'SwitchTokens.kt',
   'FilledButtonTokens.kt',
   'FilledCardTokens.kt',

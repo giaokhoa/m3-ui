@@ -75,7 +75,7 @@ test.describe('Material 3 Switch parity', () => {
     expect(geometry[3]).toMatchObject({ thumb: [24, 24], offset: 24, icon: [16, 16] });
   });
 
-  test('snaps to pressed geometry and uses FastSpatial when released', async ({ page }) => {
+  test('animates both pressed and released geometry with FastSpatial', async ({ page }) => {
     await openStory(page, 'components-switch--default');
     const root = page.locator('.switch');
     const track = root.locator('.switch__track');
@@ -87,6 +87,8 @@ test.describe('Material 3 Switch parity', () => {
     await page.mouse.down();
     await expect(root).toHaveAttribute('data-pressed', 'true');
 
+    await expect(thumb).toHaveCSS('transition-duration', '0.137s, 0.137s, 0.137s');
+    await expect(thumb).toHaveCSS('width', '28px');
     const pressed = await root.evaluate((element) => {
       const trackBox = element
         .querySelector<HTMLElement>('.switch__track')!
@@ -101,13 +103,33 @@ test.describe('Material 3 Switch parity', () => {
     });
     expect(pressed.size).toEqual([28, 28]);
     expect(pressed.offset).toBe(2);
-    expect(pressed.duration).toBe('0s');
+    expect(pressed.duration).toBe('0.137s, 0.137s, 0.137s');
 
     await page.mouse.up();
     await expect(root).not.toHaveAttribute('data-pressed', 'true');
     await expect(page.getByRole('switch', { name: 'Switch label' })).toBeChecked();
     await expect(thumb).toHaveCSS('transition-duration', '0.137s, 0.137s, 0.137s');
     await expect(track).toBeVisible();
+  });
+
+  test('moves the thumb during a drag before committing its final selection', async ({ page }) => {
+    await openStory(page, 'components-switch--default');
+    const control = page.getByRole('switch', { name: 'Switch label' });
+    const track = page.locator('.switch__track');
+    const box = (await track.boundingBox())!;
+    const center = () => track.evaluate((element) => {
+      const thumb = element.querySelector('.switch__thumb-shell')!.getBoundingClientRect();
+      return thumb.left + thumb.width / 2 - element.getBoundingClientRect().left;
+    });
+
+    await page.mouse.move(box.x + 16, box.y + 16);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 28, box.y + 16, { steps: 3 });
+    await expect.poll(center).toBeCloseTo(28, 0);
+    await expect(control).not.toBeChecked();
+    await page.mouse.up();
+    await expect(control).toBeChecked();
+    await expect.poll(center).toBeCloseTo(36, 0);
   });
 
   test('keeps the 40px ambient-content state layer on the moving thumb', async ({ page }) => {

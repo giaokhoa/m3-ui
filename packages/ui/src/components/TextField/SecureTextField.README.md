@@ -4,7 +4,7 @@
 
 ## Pinned sources
 
-AndroidX Compose Material3 revision: `059f5aff7b57aa6dc164065e53c55934bec4ee22`.
+AndroidX Compose Material3 revision: `b31421bc22fc24b2f987f9858e397c2d426ee1b8`.
 
 Reviewed source files:
 

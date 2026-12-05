@@ -4,11 +4,11 @@ import { assertCanonicalArtifacts, loadComposeCoverage } from './compose-coverag
 
 test('Compose snapshot locks the full pinned Material3 token denominator', async () => {
   const { inventory } = await loadComposeCoverage();
-  assert.deepEqual(inventory.counts, { all: 120, foundation: 17, component: 103 });
-  assert.equal(inventory.foundation.length, 17);
-  assert.equal(inventory.components.length, 103);
+  assert.deepEqual(inventory.counts, { all: 132, foundation: 18, component: 114 });
+  assert.equal(inventory.foundation.length, 18);
+  assert.equal(inventory.components.length, 114);
   const files = [...inventory.foundation, ...inventory.components];
-  assert.equal(new Set(files).size, 120);
+  assert.equal(new Set(files).size, 132);
   assert.deepEqual([...inventory.foundation].sort(), inventory.foundation);
   assert.deepEqual([...inventory.components].sort(), inventory.components);
 });
@@ -18,7 +18,7 @@ test('coverage manifests classify only pinned sources exactly once', async () =>
   assert.deepEqual(coverage.duplicates, []);
   assert.deepEqual(coverage.unknown, []);
   assert.equal(coverage.counts.reconciled + coverage.counts.excluded + coverage.counts.pending, coverage.counts.all);
-  assert.equal(coverage.counts.all, 120);
+  assert.equal(coverage.counts.all, 132);
 });
 
 test('reconciled source families point only at checked-in canonical artifacts', async () => {

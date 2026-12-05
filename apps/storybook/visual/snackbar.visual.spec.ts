@@ -61,7 +61,7 @@ test.describe('Material 3 Snackbar browser contract', () => {
       fontSize: '14px',
       lineHeight: '20px',
       fontWeight: '400',
-      letterSpacing: '0.2px',
+      letterSpacing: '0.25px',
     });
     await expect(message).toHaveAttribute('aria-live', 'polite');
     await expect(message).toHaveAttribute('aria-atomic', 'true');

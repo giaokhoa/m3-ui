@@ -38,7 +38,7 @@ export function parseAndroidXTokenFile(source, sourcePath = '<source>') {
   if (!objectName) throw new Error(`Missing internal token object in ${sourcePath}`);
   const declarations = [];
   const patterns = [
-    /\bconst val\s+(\w+)\s*=\s*([^\n]+)/g,
+    /\bconst val\s+(\w+)(?:\s*:\s*[\w.]+)?\s*=\s*([^\n]+)/g,
     /\binline val\s+(\w+)(?:\s*:\s*[^\n]+)?\s*\n\s*get\(\)\s*=\s*([^\n]+)/g,
   ];
   for (const regex of patterns) {

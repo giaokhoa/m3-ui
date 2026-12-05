@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-05",
+  "issue": 480,
+  "scope": "Token source inventory, generated source semantics and typography. Runtime changes are reviewed in companion issues under parent #479.",
+  "sources": {
+    "compose": {
+      "repository": "androidx/androidx",
+      "fromRevision": "059f5aff7b57aa6dc164065e53c55934bec4ee22",
+      "fromRevisionAt": "2026-09-10T23:49:53Z",
+      "toRevision": "b31421bc22fc24b2f987f9858e397c2d426ee1b8",
+      "toRevisionAt": "2026-12-04T03:26:40Z",
+      "scopeHeads": {
+        "core": "b31421bc22fc24b2f987f9858e397c2d426ee1b8",
+        "adaptive": "eb7553742cbea8cdcfa4d7049885531aef710dc1",
+        "adaptive-navigation-suite": "d7d895e14c2984af5e8bf5b7d855c44ada2eca92",
+        "ripple": "07ef04df9fdcdcc00381e6e3c2eccc5258b75781"
+      },
+      "candidateContainsAllScopeHeads": true,
+      "tokenRootChanged": true,
+      "tokenRootEvidence": "compose-token-refresh-2026-12-05.json accounts for all 132 current files,13 additions,7 renames and 1 removed duplicate. 123 files carry 41.1.19;9 retain prior generations. Every new component declaration is checked against existing canonical semantics.",
+      "canonicalDtcgChanged": true,
+      "generatedTokenCssChanged": true
+    },
+    "materialWeb": {
+      "repository": "material-components/material-web",
+      "reviewedRevision": "cac97678831d48d4eb4a606ca50f92673a1dc20c",
+      "reviewedRevisionAt": "2026-08-21T19:30:42Z",
+      "latestTokenScopeRevision": "763a97326fc2d0f425366cc3fa87bd0eccfaabdc",
+      "latestTokenScopeRevisionAt": "2026-04-06T22:01:50Z",
+      "relationToReviewedRevision": "behind",
+      "rePinRequired": false,
+      "tokenRootChanged": false
+    }
+  },
+  "deltas": [
+    {
+      "id": "compose-token-corpus-41-1-19",
+      "upstreamRevision": "76990c62ac531d3642e624e35eeadfe2298505b7",
+      "surface": "Complete Compose token source inventory and generated partitions",
+      "disposition": "audit-provenance-token-metadata-only",
+      "reason": "All 132 current sources have explicit ownership. New component files contain 166 declarations already represented by canonical web semantics. Measurement aliases remain an explicit internal-generator exclusion. The upstream refresh defers breaking visual changes; source renames/additions do not authorize blanket canonical replacement.",
+      "evidence": [
+        "packages/tokens/audit/compose-token-refresh-2026-12-05.json",
+        "packages/tokens/audit/compose-token-new-file-expectations-2026-12-05.json",
+        "packages/tokens/scripts/audit-compose-refresh.mjs"
+      ]
+    },
+    {
+      "id": "typography-baseline-generator-rounding",
+      "upstreamRevision": "ac364f3c7f575c0e10f089b254a8eedb5b7d705a",
+      "surface": "Display Large, Title Medium and Body Medium letter spacing",
+      "disposition": "production-fix-required",
+      "reason": "The official correction identifies generator rounding as the source of the old discrepancy and corrects to the Material specification. Author exactly three baseline DTCG values, regenerate outputs, retain emphasized weight drift.",
+      "evidence": [
+        "packages/tokens/audit/typography-resolution-2026-12-05.json",
+        "packages/tokens/tokens/core/typography.json",
+        "packages/tokens/scripts/style-dictionary.test.mjs",
+        "packages/ui/src/theme/typography/typeScale.test.ts"
+      ]
+    }
+  ],
+  "reviewDecision": {
+    "composeRePin": true,
+    "materialWebRePin": false,
+    "canonicalTokenRegeneration": true,
+    "productionChanges": [
+      "Display Large tracking -0.25px",
+      "Title Medium tracking0.15px",
+      "Body Medium tracking0.25px"
+    ],
+    "parentsRemainOpen": [
+      479
+    ]
+  }
+}

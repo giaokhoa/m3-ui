@@ -248,6 +248,14 @@ The command verifies the exact clean upstream revision and installed package ver
 
 If policy later promotes another Git-backed source to active monitoring, add an explicit path/module-aware `freshness` scope and deterministic tests first; do not infer active monitoring from the mere presence of a repository URL.
 
+## December 2026 Compose source review
+
+The current reviewed corpus contains 132 token files (18 foundation and 114 component files). The source-file coverage report classifies 131 as reconciled and explicitly excludes the internal `MeasurementTokens` alias scale; no files are pending. This denominator does not claim one-to-one Kotlin declaration or public API parity.
+
+`audit/compose-token-refresh-2026-12-05.json` records every exact source hash and semantic disposition. `pnpm audit:compose-refresh` verifies all 132 source hashes and independently compares all 166 declarations from the 12 added component files with existing canonical semantics. Run it with `pnpm inventory:compose` and `pnpm coverage:compose:complete` when reviewing this generation. Audit inputs never become Style Dictionary inputs.
+
+The separate official typography rounding correction changes three canonical baseline tracking values. `audit/typography-resolution-2026-12-05.json` records the new evidence and the remaining emphasized weight discrepancy; the earlier September review remains immutable. Current provenance uses the new pin, while dated source-drift and reconciliation records retain the revision they actually reviewed.
+
 ## Related implementation docs
 
 - Theme runtime: `packages/ui/src/theme/README.md`

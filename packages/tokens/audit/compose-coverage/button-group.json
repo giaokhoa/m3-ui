@@ -1,1 +1,1 @@
-{"family":"button-group","status":"reconciled","sources":["ButtonGroupSmallTokens.kt","ConnectedButtonGroupSmallTokens.kt"],"canonical":["tokens/component/button-group.json"]}
+{"family":"button-group","status":"reconciled","sources":["StandardButtonGroupSmallTokens.kt","ConnectedButtonGroupSmallTokens.kt"],"canonical":["tokens/component/button-group.json"]}
