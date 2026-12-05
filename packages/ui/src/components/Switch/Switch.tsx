@@ -5,11 +5,12 @@ import {
 } from 'react-aria-components';
 import '@m3-ui/tokens/switch.css';
 import { Ripple, useRipple } from '../../internal/ripple';
-import { useTheme } from '../../theme/ThemeProvider';
+import { useTheme } from '../../theme/ThemeContext';
 import {
   switchStateLayerRadius,
   switchTrackFocusRingRadius,
 } from './Switch.defaults';
+import { SwitchDragArea } from './SwitchDragArea';
 import './switch.css';
 
 export interface SwitchProps extends AriaSwitchProps {
@@ -62,7 +63,11 @@ export function Switch({
 
         return (
           <>
-            <span className="switch__control-slot" aria-hidden="true">
+            <SwitchDragArea
+              state={renderProps.state}
+              isDisabled={renderProps.isDisabled}
+              isReadOnly={renderProps.isReadOnly}
+            >
               <span className="switch__track">
                 <Ripple
                   controller={trackRipple}
@@ -90,7 +95,7 @@ export function Switch({
                   </span>
                 </span>
               </span>
-            </span>
+            </SwitchDragArea>
             {label != null ? <span className="switch__label">{label}</span> : null}
           </>
         );

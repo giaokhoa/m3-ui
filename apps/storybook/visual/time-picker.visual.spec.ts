@@ -14,6 +14,88 @@ async function cssNumber(locator: Locator, property: string) {
 }
 
 test.describe('Material 3 TimePicker browser contract', () => {
+
+  test('TimeScroll distinguishes contained 120/52 geometry from uncontained 136/60 geometry', async ({ page }) => {
+    for (const [story, height, pitch] of [
+      ['scroll', 120, 52],
+      ['scroll-uncontained', 136, 60],
+    ] as const) {
+      await openStory(page, `components-timepicker--${story}`);
+      const hour = page.getByRole('spinbutton', { name: 'Hour', exact: true });
+      await expect(hour).toHaveCSS('height', `${height}px`);
+      const distance = await hour.evaluate((element) => {
+        const a = element.querySelector('[data-offset="0"]')!.getBoundingClientRect();
+        const b = element.querySelector('[data-offset="1"]')!.getBoundingClientRect();
+        return b.y + b.height / 2 - a.y - a.height / 2;
+      });
+      expect(distance).toBe(pitch);
+      const next = await hour.locator('[data-offset="1"]').boundingBox();
+      const frame = await hour.boundingBox();
+      expect(next!.y).toBeLessThan(frame!.y + frame!.height);
+      expect(next!.y + next!.height).toBeGreaterThan(frame!.y + frame!.height);
+    }
+  });
+
+  test('uncontained wheel, drag and keyboard share controlled time with the caller toggle', async ({ page }) => {
+    await openStory(page, 'components-timepicker--scroll-uncontained');
+    const minute = page.getByRole('spinbutton', { name: 'Minute', exact: true });
+    await minute.hover();
+    await page.mouse.wheel(0, 60);
+    await expect(page.getByTestId('uncontained-time')).toHaveText('10:31');
+    const hour = page.getByRole('spinbutton', { name: 'Hour', exact: true });
+    const box = await hour.boundingBox();
+    await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2 - 60, { steps: 4 });
+    await page.mouse.up();
+    await expect(page.getByTestId('uncontained-time')).toHaveText('11:31');
+    await minute.focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(page.getByTestId('uncontained-time')).toHaveText('11:32');
+    await page.getByRole('button', { name: 'Use text input' }).click();
+    await expect(page.getByRole('textbox', { name: 'Minute' })).toHaveValue('32');
+    await expect(page.getByRole('textbox', { name: 'Hour' })).toHaveValue('11');
+  });
+
+  test('uncontained 24-hour mode keeps the toggle in keyboard order without a period group', async ({ page }) => {
+    await openStory(page, 'components-timepicker--scroll-uncontained-twenty-four-hour');
+    await expect(page.getByRole('radiogroup')).toHaveCount(0);
+    await page.getByRole('spinbutton', { name: 'Hour', exact: true }).focus();
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('spinbutton', { name: 'Minute', exact: true })).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('button', { name: 'Use text input' })).toBeFocused();
+  });
+
+  test('uncontained RTL keeps numeric fields LTR and its side control logically trailing', async ({ page }) => {
+    await openStory(page, 'components-timepicker--scroll-uncontained-rtl');
+    const root = page.locator('.time-scroll');
+    const fields = root.locator('.time-scroll__fields');
+    const side = root.locator('.time-scroll__side-controls');
+    await expect(root).toHaveAttribute('dir', 'rtl');
+    await expect(fields).toHaveCSS('direction', 'ltr');
+    const [fieldsBox, sideBox] = await Promise.all([fields.boundingBox(), side.boundingBox()]);
+    expect(sideBox!.x + sideBox!.width).toBeLessThan(fieldsBox!.x);
+    const hour = page.getByRole('spinbutton', { name: 'Hour', exact: true });
+    const localized = await page.evaluate(() => new Intl.NumberFormat('ar-EG', { minimumIntegerDigits: 2 }).format(10));
+    await expect(hour.locator('[data-offset="0"]')).toHaveText(localized);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect(hour.locator('[data-offset="0"]')).toHaveCSS('transition-duration', '0s');
+  });
+
+  test('disabled uncontained picker prevents activation of a supplied toggle', async ({ page }) => {
+    await openStory(page, 'components-timepicker--scroll-uncontained-disabled');
+    const root = page.locator('.time-scroll');
+    const side = root.locator('.time-scroll__side-controls');
+    await expect(side.locator('.time-scroll__toggle')).toHaveAttribute('inert');
+    await expect(side.getByRole('radio', { name: 'AM', exact: true })).toBeDisabled();
+    await expect(side.getByRole('radio', { name: 'AM', exact: true })).toBeChecked();
+    await expect(root.getByRole('spinbutton', { name: 'Hour', exact: true })).toHaveAttribute('aria-disabled', 'true');
+    const box = await side.boundingBox();
+    await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height - 20);
+    await expect(page.getByRole('textbox')).toHaveCount(0);
+  });
+
   test('renders canonical selector, handle, center, track and dial geometry', async ({ page }) => {
     await openStory(page, 'components-timepicker--default');
     const dial = page.getByRole('slider', { name: 'Hour dial' });
@@ -99,7 +181,7 @@ test.describe('Material 3 TimePicker browser contract', () => {
     await openStory(page, 'components-timepicker--midnight');
     await page.keyboard.press('Tab');
     const hourButton = page.locator('.time-picker__time-selector').first();
-    await expect(hourButton).toBeFocused();
+    await expect(page.getByRole('radio', { name: 'Hour: 12', exact: true })).toBeFocused();
     expect(await cssNumber(hourButton, 'outline-width')).toBeGreaterThanOrEqual(3);
     const dial = page.getByRole('slider', { name: 'Hour dial' });
     await dial.focus();
@@ -118,7 +200,7 @@ test.describe('Material 3 TimePicker browser contract', () => {
 
   test('disabled picker removes controls from interaction and exposes dial disabled semantics', async ({ page }) => {
     await openStory(page, 'components-timepicker--disabled');
-    await expect(page.locator('.time-picker__time-selector').first()).toBeDisabled();
+    await expect(page.getByRole('radio', { name: 'Hour: 07', exact: true })).toBeDisabled();
     await expect(page.getByRole('radio', { name: 'AM' })).toBeDisabled();
     const dial = page.getByRole('slider', { name: 'Hour dial' });
     await expect(dial).toHaveAttribute('aria-disabled', 'true');
@@ -274,6 +356,22 @@ test.describe('Material 3 TimePicker browser contract', () => {
     const root = page.getByTestId('time-scroll');
     const fields = root.locator('.time-scroll__fields');
     const period = root.getByRole('radiogroup', { name: 'AM or PM' });
+    await expect(root).toHaveAttribute('dir', 'rtl');
+    await expect(root).toHaveCSS('direction', 'rtl');
+    const localized = await page.evaluate(() => {
+      const hour = new Intl.DateTimeFormat('ar-EG', { hour: 'numeric', hour12: true, timeZone: 'UTC' });
+      const periodAt = (value: number) => hour.formatToParts(new Date(Date.UTC(2000, 0, 1, value)))
+        .find((part) => part.type === 'dayPeriod')!.value;
+      return {
+        am: periodAt(1), pm: periodAt(13),
+        hour: hour.format(new Date(Date.UTC(2000, 0, 1, 8))),
+        minute: new Intl.NumberFormat('ar-EG', { style: 'unit', unit: 'minute', unitDisplay: 'long', minimumIntegerDigits: 2 }).format(10),
+      };
+    });
+    await expect(period.getByRole('radio', { name: localized.am, exact: true })).toBeChecked();
+    await expect(period.getByRole('radio', { name: localized.pm, exact: true })).toBeVisible();
+    await expect(root.getByRole('spinbutton', { name: 'Hour' })).toHaveAttribute('aria-valuetext', localized.hour);
+    await expect(root.getByRole('spinbutton', { name: 'Minute' })).toHaveAttribute('aria-valuetext', localized.minute);
     await expect(fields).toHaveCSS('direction', 'ltr');
     const fieldsBox = await fields.boundingBox();
     const periodBox = await period.boundingBox();

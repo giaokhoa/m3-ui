@@ -1,3 +1,4 @@
+import { useUI } from '../../provider/UIContext';
 import clsx from 'clsx';
 import {
   cloneElement,
@@ -56,11 +57,14 @@ function sameLayout(a: AppBarRowLayout, b: AppBarRowLayout) {
 export function AppBarRow({
   items,
   maxItemCount,
-  overflowLabel = 'More actions',
+  overflowLabel: overflowLabelProp,
   overflowTrigger,
   className,
   ...props
 }: AppBarRowProps) {
+  const { messages } = useUI();
+  const overflowLabel = overflowLabelProp ?? messages.common.moreActions;
+
   const rootRef = useRef<HTMLDivElement>(null);
   const itemWidthsRef = useRef(new Map<string, number>());
   const overflowWidthRef = useRef<number | null>(null);

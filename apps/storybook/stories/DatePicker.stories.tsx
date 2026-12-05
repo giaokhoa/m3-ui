@@ -159,3 +159,40 @@ export const InDialog: Story = {
     </DialogTrigger>
   ),
 };
+
+function ControlledStateContractExample({ isRange = false }: { isRange?: boolean }) {
+  const [value, setValue] = useState<DatePickerDate | null>('2026-08-26');
+  const [range, setRange] = useState<DatePickerRangeValue | null>({ start: '2026-08-20', end: '2026-08-25' });
+  const [month, setMonth] = useState('2026-08-01');
+  const [changes, setChanges] = useState<Array<DatePickerDate | DatePickerRangeValue | null>>([]);
+  const [monthChanges, setMonthChanges] = useState<string[]>([]);
+  const [acceptMonthChanges, setAcceptMonthChanges] = useState(true);
+  const recordChange = (next: DatePickerDate | DatePickerRangeValue | null) => {
+    // Deliberately decline selection changes: the controlled value stays authoritative.
+    setChanges((previous) => [...previous, next]);
+  };
+  const changeMonth = (next: string) => {
+    if (acceptMonthChanges) setMonth(next);
+    setMonthChanges((previous) => [...previous, next]);
+  };
+  return (
+    <div>
+      <label><input type="checkbox" checked={acceptMonthChanges} onChange={(event) => setAcceptMonthChanges(event.target.checked)} />Accept month navigation</label>
+      <button type="button" onClick={() => {
+        setValue('2026-09-06');
+        setRange({ start: '2026-09-06', end: '2026-09-08' });
+        setMonth('2026-09-01');
+      }}>Load September</button>
+      {isRange ? (
+        <DateRangePicker value={range} onChange={recordChange} displayedMonth={month} onDisplayedMonthChange={changeMonth} />
+      ) : (
+        <DatePicker value={value} onChange={recordChange} displayedMonth={month} onDisplayedMonthChange={changeMonth} />
+      )}
+      <output data-testid="selection-changes">{JSON.stringify(changes)}</output>
+      <output data-testid="month-changes">{JSON.stringify(monthChanges)}</output>
+    </div>
+  );
+}
+
+export const ControlledStateContract: Story = { render: () => <ControlledStateContractExample /> };
+export const ControlledRangeStateContract: Story = { render: () => <ControlledStateContractExample isRange /> };

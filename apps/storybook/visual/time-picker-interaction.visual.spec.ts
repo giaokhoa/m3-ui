@@ -11,6 +11,66 @@ function close(actual: number, expected: number) {
 }
 
 test.describe('Material 3 TimePicker shared interaction contract', () => {
+
+  test('controlled active field follows external updates without duplicate selection events', async ({ page }) => {
+    await openStory(page, 'components-timepicker--controlled-selection');
+    const group = page.getByRole('radiogroup', { name: 'Hour or minute', exact: true });
+    const hour = group.getByRole('radio', { name: 'Hour: 00', exact: true });
+    const minute = group.getByRole('radio', { name: 'Minute: 00', exact: true });
+    await expect(minute).toBeChecked();
+    await minute.focus();
+    await page.keyboard.press('ArrowLeft');
+    await expect(hour).toBeChecked();
+    await expect(page.getByTestId('selection-changes')).toHaveText('hour');
+    await page.keyboard.press('ArrowRight');
+    await expect(minute).toBeChecked();
+    await page.getByRole('button', { name: 'Select hour externally' }).click();
+    await expect(hour).toBeChecked();
+    await expect(page.getByTestId('selection-changes')).toHaveText('hour,minute');
+    await expect(group.getByRole('radio')).toHaveCount(2);
+  });
+
+  test('radio labels inherit provider messages, numbers and effective direction', async ({ page }) => {
+    await openStory(page, 'components-timepicker--localized-selection');
+    const group = page.getByRole('radiogroup', { name: 'حدد الحقل', exact: true });
+    const values = await page.evaluate(() => {
+      const format = new Intl.NumberFormat('ar-EG', { minimumIntegerDigits: 2 });
+      return [format.format(8), format.format(10)];
+    });
+    const hour = group.getByRole('radio', { name: `ساعة: ${values[0]}`, exact: true });
+    const minute = group.getByRole('radio', { name: `دقيقة: ${values[1]}`, exact: true });
+    await expect(hour).toBeChecked();
+    await expect(group).toHaveCSS('direction', 'rtl');
+    const labels = group.locator('.time-picker__time-selector');
+    const [hourBox, minuteBox] = await Promise.all([labels.first().boundingBox(), labels.nth(1).boundingBox()]);
+    expect(hourBox!.x).toBeGreaterThan(minuteBox!.x + minuteBox!.width);
+    await hour.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(minute).toBeChecked();
+    await expect(page.getByRole('slider', { name: 'Minute dial' })).toBeVisible();
+  });
+
+  test('hour and minute form one labeled radio group with a single tab stop', async ({ page }) => {
+    await openStory(page, 'components-timepicker--midnight');
+    const group = page.getByRole('radiogroup', { name: 'Hour or minute', exact: true });
+    await expect(group).toBeVisible();
+    const hour = group.getByRole('radio', { name: 'Hour: 12', exact: true });
+    const minute = group.getByRole('radio', { name: 'Minute: 00', exact: true });
+    await expect(hour).toBeChecked();
+    await expect(minute).not.toBeChecked();
+    await page.keyboard.press('Tab');
+    await expect(hour).toBeFocused();
+    await page.keyboard.press('ArrowRight');
+    await expect(minute).toBeChecked();
+    await expect(minute).toBeFocused();
+    await expect(page.getByRole('slider', { name: 'Minute dial' })).toBeVisible();
+    await page.keyboard.press('ArrowLeft');
+    await expect(hour).toBeChecked();
+    await expect(page.getByRole('slider', { name: 'Hour dial' })).toBeVisible();
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('radio', { name: 'AM', exact: true })).toBeFocused();
+  });
+
   test('hour/minute and period controls reuse RAC + shared Ripple hover/press state', async ({ page }) => {
     await openStory(page, 'components-timepicker--midnight');
     const hour = page.locator('.time-picker__time-selector').first();

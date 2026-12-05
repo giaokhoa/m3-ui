@@ -1,5 +1,15 @@
 # Material 3 layout foundation
 
+## Application selection and public API tiers
+
+Use `useListDetail()` from `@m3-ui/ui/layout` with `ListDetailPaneScaffold` for the common list/detail flow. It returns `selectedKey`, `open(key)`, `back()`, `canGoBack`, and `scaffoldProps`. Spread the latter on the scaffold so it owns transition timing and subscriptions. `back()` clears selection to `null`; it does not walk detail history or change the URL.
+
+`defaultSelectedKey` initializes uncontrolled selection. Controlled callers provide `selectedKey` and `onSelectionChange`; rejected requests never move the visible pane optimistically. Mounting, external values, and adaptive-window changes produce no selection callbacks. The optional `adaptiveInfo` accepts an application-owned window source; `serverSize` is a shared server/first-client viewport hint.
+
+Stable application components/hooks are named exports from `/layout`. Explicit navigable scaffolds, renderer control, and resize/predictive-back hooks live at `/layout/advanced`. Pure state controllers/calculators remain server-callable at `/layout/core`. `useContainerAdaptiveInfo` is explicitly experimental at `/experimental`. Existing parity calculators and navigator capabilities are retained at those intentional entrypoints.
+
+The complete per-name migration map is rendered in `apps/docs/content/docs/develop/public-api.mdx` from the verified public catalog; do not maintain a second handwritten symbol list here. See `packages/ui/scripts/README.md` for adding an export.
+
 This directory owns Material 3 layout contracts and layout components for the web. It is not a generic CSS utility framework and it does not translate the Compose layout runtime.
 
 ## Source ownership
@@ -107,8 +117,25 @@ Predictive-back progress is an explicit state input. The browser renderer applie
 
 Layout components should prefer CSS Grid/Flexbox and logical properties over JavaScript measurement whenever the browser can express the Material contract natively. JavaScript measurement is used only where AndroidX itself applies a measurement algorithm that CSS cannot reproduce exactly from static declarations.
 
+## State ownership and committed frames
+
+`ThreePaneScaffold`, `ListDetailPaneScaffold` and `SupportingPaneScaffold` require exactly one of `value` or `scaffoldState`. A controlled `value` delegates animation ownership to the renderer; `scaffoldState` delegates seeking, animation and predictive-back operations to the caller. Their prop types now reject both owners and missing owners before runtime. The existing runtime guard remains for JavaScript callers. Consumer types extending these props should use an intersection (`type AppProps = ThreePaneScaffoldProps & { ... }`), because exclusive state ownership is represented by a union.
+
+`ThreePaneScaffoldState` keeps its original getters, `subscribe` and numeric `getSnapshot()` revision for existing custom progress stores. It optionally exposes a `transition` capability with two operations:
+
+- `getSnapshot()` returns a stable `ThreePaneScaffoldStateSnapshot` with current/target values, progress, predictive-back status, the animation clock, running timeline and initial-animation reset revision. The source publishes a new immutable object before notifying the owning state's subscribers. Snapshot and timeline containers are frozen by `MutableThreePaneScaffoldState`; caller-provided adapted values retain their ownership and must be treated as immutable inputs.
+- `attach(owner, resolveDuration)` attaches one renderer's geometry-dependent duration resolver after commit and returns its cleanup. The resolver receives explicit source/destination values and an immutable operation snapshot. That operation snapshot can precede the next published notification, so duration sampling sees the current frame clock without exposing intermediate mutations to React rendering. Competing owners still fail explicitly.
+
+`MutableThreePaneScaffoldState` implements this structural capability. A facade or a different controller can implement the same `ThreePaneScaffoldTransitionSource` without inheriting from the class. The renderer subscribes to the published snapshot through `useSyncExternalStore` and never probes a concrete controller class. Stores without the optional capability continue to use their original progress-only behavior; precise retained clocks require the capability. Existing controller methods and timing getters remain available for compatibility.
+
+Transition history belongs to the last committed DOM frame. Rendering derives a candidate frame from that history using the existing pure parity calculators; a layout effect publishes the candidate and drag-handle offsets only after React commits. An interrupted or suspended render cannot overwrite the baseline used by a later resize or retarget. Predictive-back callbacks also read values from committed effects. This changes lifecycle ownership without changing pane allocation, spring sampling, seek/retarget math or retained-pane semantics.
+
 ## Deliberate next slices
 
 The major adaptive pane-layout, preferred-size, pane-margin, motion, predictive-back, `AnimatedPane` visual, pane-state-retention, pane-expansion persistence/semantics/settling/handle-target, pane-boundary semantics and levitated resize semantics contracts are now represented. Further work should be driven by concrete parity gaps found by upstream audits, browser contracts or application integration rather than by mechanically translating more Compose runtime primitives.
 
 Generic `Box`/`Row`/`Column` wrappers remain deferred until they demonstrate semantic/API value beyond native CSS Flexbox/Grid.
+
+## Application locale and motion
+
+The lightweight [UIProvider](../provider/README.md) supplies pane titles, resize action/state formatters and motion policy. Explicit scaffold label/formatter props win over provider messages. `auto` respects reduced motion; `full` retains the pinned interpolation. Measurement and motion-selection functions remain pure Material contracts. Runtime reduction is applied by the renderer, including the default transition driver's completion behavior.

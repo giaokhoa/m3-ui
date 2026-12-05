@@ -36,11 +36,10 @@
   border: var(--_text-field-current-outline-width) solid
     var(--_text-field-current-outline-color);
   background: transparent;
-  transition:
-    border-color var(--_text-field-fast-effects-duration)
+  transition: var(--m3-motion-transition, border-color var(--_text-field-fast-effects-duration)
       var(--_text-field-fast-effects-easing),
     border-width var(--_text-field-fast-spatial-duration)
-      var(--_text-field-fast-spatial-easing);
+      var(--_text-field-fast-spatial-easing));
 }
 
 .text-field__outlined-body {
@@ -142,8 +141,8 @@
   color: var(--_text-field-placeholder-color);
   opacity: 1;
   -webkit-text-fill-color: var(--_text-field-placeholder-color);
-  transition: opacity var(--_text-field-fast-effects-duration)
-    var(--_text-field-fast-effects-easing);
+  transition: var(--m3-motion-transition, opacity var(--_text-field-fast-effects-duration)
+    var(--_text-field-fast-effects-easing));
 }
 
 .text-field--with-label .text-field__control::placeholder {
@@ -167,15 +166,14 @@
   letter-spacing: var(--_text-field-body-large-letter-spacing);
   text-overflow: ellipsis;
   white-space: nowrap;
-  transition:
-    color var(--_text-field-fast-effects-duration)
+  transition: var(--m3-motion-transition, color var(--_text-field-fast-effects-duration)
       var(--_text-field-fast-effects-easing),
     font-size var(--_text-field-fast-spatial-duration)
       var(--_text-field-fast-spatial-easing),
     line-height var(--_text-field-fast-spatial-duration)
       var(--_text-field-fast-spatial-easing),
     letter-spacing var(--_text-field-fast-spatial-duration)
-      var(--_text-field-fast-spatial-easing);
+      var(--_text-field-fast-spatial-easing));
 }
 
 .text-field--filled .text-field__label {
@@ -185,8 +183,7 @@
   );
   inset-inline-start: var(--_text-field-content-padding-start);
   inset-inline-end: var(--_text-field-content-padding-end);
-  transition:
-    inset-block-start var(--_text-field-fast-spatial-duration)
+  transition: var(--m3-motion-transition, inset-block-start var(--_text-field-fast-spatial-duration)
       var(--_text-field-fast-spatial-easing),
     color var(--_text-field-fast-effects-duration)
       var(--_text-field-fast-effects-easing),
@@ -195,7 +192,7 @@
     line-height var(--_text-field-fast-spatial-duration)
       var(--_text-field-fast-spatial-easing),
     letter-spacing var(--_text-field-fast-spatial-duration)
-      var(--_text-field-fast-spatial-easing);
+      var(--_text-field-fast-spatial-easing));
 }
 
 .text-field--filled.text-field--with-label:has(
@@ -243,13 +240,12 @@
   content: '';
   opacity: 1;
   pointer-events: none;
-  transition:
-    opacity var(--_text-field-fast-effects-duration)
+  transition: var(--m3-motion-transition, opacity var(--_text-field-fast-effects-duration)
       var(--_text-field-fast-effects-easing),
     border-color var(--_text-field-fast-effects-duration)
       var(--_text-field-fast-effects-easing),
     border-width var(--_text-field-fast-spatial-duration)
-      var(--_text-field-fast-spatial-easing);
+      var(--_text-field-fast-spatial-easing));
 }
 
 .text-field--outlined .text-field__label {
@@ -264,8 +260,7 @@
         2
     )
   );
-  transition:
-    transform var(--_text-field-fast-spatial-duration)
+  transition: var(--m3-motion-transition, transform var(--_text-field-fast-spatial-duration)
       var(--_text-field-fast-spatial-easing),
     color var(--_text-field-fast-effects-duration)
       var(--_text-field-fast-effects-easing),
@@ -274,7 +269,7 @@
     line-height var(--_text-field-fast-spatial-duration)
       var(--_text-field-fast-spatial-easing),
     letter-spacing var(--_text-field-fast-spatial-duration)
-      var(--_text-field-fast-spatial-easing);
+      var(--_text-field-fast-spatial-easing));
 }
 
 .text-field--outlined.text-field--with-label:has(
@@ -317,8 +312,8 @@
 .text-field--with-label .text-field__prefix,
 .text-field--with-label .text-field__suffix {
   opacity: 0;
-  transition: opacity var(--_text-field-fast-effects-duration)
-    var(--_text-field-fast-effects-easing);
+  transition: var(--m3-motion-transition, opacity var(--_text-field-fast-effects-duration)
+    var(--_text-field-fast-effects-easing));
 }
 
 .text-field--with-label:has(.text-field__control[data-focused])
@@ -368,11 +363,10 @@
   block-size: var(--_text-field-indicator-width);
   background: var(--_text-field-indicator-color);
   pointer-events: none;
-  transition:
-    block-size var(--_text-field-fast-spatial-duration)
+  transition: var(--m3-motion-transition, block-size var(--_text-field-fast-spatial-duration)
       var(--_text-field-fast-spatial-easing),
     background-color var(--_text-field-fast-effects-duration)
-      var(--_text-field-fast-effects-easing);
+      var(--_text-field-fast-effects-easing));
 }
 
 .text-field--filled:where(:has(.text-field__control[data-focused]))
@@ -532,14 +526,6 @@
       calc(var(--_text-field-disabled-opacity) * 100%),
     transparent
   );
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .text-field *,
-  .text-field *::before,
-  .text-field *::after {
-    transition-duration: 0ms !important;
-  }
 }
 
 @media (forced-colors: active) {

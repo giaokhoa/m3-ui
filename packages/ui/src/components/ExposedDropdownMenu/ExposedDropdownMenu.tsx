@@ -1,3 +1,4 @@
+import { useUI } from '../../provider/UIContext';
 import '@m3-ui/tokens/menu.css';
 import clsx from 'clsx';
 import {
@@ -249,11 +250,14 @@ export function ExposedDropdownMenu<T = unknown>({
   className,
   style,
   secondaryTrigger,
-  secondaryTriggerLabel = 'Toggle options',
+  secondaryTriggerLabel: secondaryTriggerLabelProp,
   renderItem,
   renderAnchor,
   'aria-label': ariaLabel,
 }: ExposedDropdownMenuProps<T>) {
+  const { messages } = useUI();
+  const secondaryTriggerLabel = secondaryTriggerLabelProp ?? messages.common.toggleOptions;
+
   const inputRef = useRef<HTMLInputElement>(null);
   const syncingOpenRef = useRef(false);
   const selectedItem = useMemo(
@@ -344,7 +348,7 @@ export function ExposedDropdownMenu<T = unknown>({
           <Elevation level={menuContainerElevation} />
           <div className="menu-surface__clip">
             <AriaListBox<ExposedDropdownMenuItem<T>>
-              aria-label={accessibleLabel ?? 'Options'}
+              aria-label={accessibleLabel ?? messages.common.options}
               className="menu exposed-dropdown-menu__listbox"
             >
               {(item) => (

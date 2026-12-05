@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { RangeSlider, Slider, ThemeProvider, type SliderSize } from '@m3-ui/ui';
+import { RangeSlider, Slider, ThemeProvider, UIProvider, type SliderSize } from '@m3-ui/ui';
 
 const meta = {
   title: 'Components/Slider',
@@ -136,6 +136,110 @@ export const ThemeMatrix: Story = {
         <h3>Dynamic dark · #B3261E</h3>
         <ThemeSet />
       </ThemeProvider>
+    </div>
+  ),
+};
+
+export const TrackIcon: Story = {
+  name: 'Track icon',
+  render: () => (
+    <Frame>
+      <Slider
+        label="Media volume"
+        defaultValue={60}
+        size="medium"
+        trackIcon={
+          <svg data-testid="slider-track-icon" tabIndex={0} role="img" aria-label="Music note" viewBox="0 0 24 24">
+            <path d="M12 3v12.55A4 4 0 1 0 14 19V7h5V3z" />
+          </svg>
+        }
+      />
+      <button type="button">After slider</button>
+    </Frame>
+  ),
+};
+
+function TrackIconGlyph({ id }: { id: string }) {
+  return (
+    <svg data-testid={id} role="img" aria-label="Music note" viewBox="0 0 24 24">
+      <path d="M12 3v12.55A4 4 0 1 0 14 19V7h5V3z" />
+    </svg>
+  );
+}
+
+export const TrackIconMatrix: Story = {
+  render: () => (
+    <Frame>
+      {sizes.map((size) => (
+        <Slider
+          key={size}
+          aria-label={`${size} icon slider`}
+          defaultValue={60}
+          size={size}
+          trackIcon={<TrackIconGlyph id={`icon-${size}`} />}
+        />
+      ))}
+      <Slider
+        aria-label="Vertical icon unsupported"
+        defaultValue={60}
+        orientation="vertical"
+        size="medium"
+        trackIcon={<TrackIconGlyph id="icon-vertical" />}
+      />
+      <Slider
+        aria-label="Disabled icon slider"
+        defaultValue={60}
+        size="medium"
+        isDisabled
+        trackIcon={<TrackIconGlyph id="icon-disabled" />}
+      />
+    </Frame>
+  ),
+};
+
+export const TrackIconRtl: Story = {
+  render: () => (
+    <UIProvider locale="ar-EG">
+      <Frame>
+        <Slider
+          aria-label="RTL icon slider"
+          defaultValue={60}
+          size="large"
+          trackIcon={<TrackIconGlyph id="icon-rtl" />}
+        />
+      </Frame>
+    </UIProvider>
+  ),
+};
+
+export const TrackIconThemes: Story = {
+  render: () => (
+    <Frame>
+      <ThemeProvider mode="dark" sourceColor="#006a60">
+        <Slider
+          aria-label="Dark themed icon slider"
+          defaultValue={60}
+          size="xLarge"
+          trackIcon={<TrackIconGlyph id="icon-themed" />}
+        />
+      </ThemeProvider>
+    </Frame>
+  ),
+};
+
+export const TrackIconExamples: Story = {
+  render: () => (
+    <div className="storybook-center">
+      <div data-testid="track-icon-examples" style={{ display: 'grid', gap: 24, padding: 24, width: 460 }}>
+        <Slider label="Medium · active" size="medium" value={60} trackIcon={<TrackIconGlyph id="example-medium" />} />
+        <Slider label="Medium · short active track" size="medium" value={3} trackIcon={<TrackIconGlyph id="example-short" />} />
+        <Slider label="Large · active" size="large" value={60} trackIcon={<TrackIconGlyph id="example-large" />} />
+        <Slider label="Extra large · short active track" size="xLarge" value={3} trackIcon={<TrackIconGlyph id="example-xlarge" />} />
+        <Slider label="Disabled · active" size="medium" value={60} isDisabled trackIcon={<TrackIconGlyph id="example-disabled" />} />
+        <UIProvider locale="ar-EG">
+          <Slider label="RTL · short active track" size="medium" value={3} trackIcon={<TrackIconGlyph id="example-rtl" />} />
+        </UIProvider>
+      </div>
     </div>
   ),
 };

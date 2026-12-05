@@ -57,6 +57,27 @@ async function componentCodeFiles() {
   );
 }
 
+// Package scopes, CSS custom properties and data attributes are not class tokens.
+const brandedClassTokenPattern = /(?<!@|--|data-)\bm3-[a-z0-9][a-z0-9_-]*\b/g;
+
+test('class-token matching keeps CSS properties and data attributes distinct from classes', () => {
+  const validSource = `
+    import { Button } from '@m3-ui/ui';
+    const transition = 'var(--m3-motion-transition, opacity 200ms)';
+    const portal = 'xpath=ancestor::*[@data-m3-theme-portal]';
+    const attributes = { 'data-m3-motion': 'full' };
+  `;
+  assert.deepEqual(
+    [...validSource.matchAll(brandedClassTokenPattern)].map((match) => match[0]),
+    [],
+  );
+  const invalidSource = `className="m3-foo"; querySelector('.m3-bar');`;
+  assert.deepEqual(
+    [...invalidSource.matchAll(brandedClassTokenPattern)].map((match) => match[0]),
+    ['m3-foo', 'm3-bar'],
+  );
+});
+
 test('brand-prefixed CSS classes are forbidden', async () => {
   const cssFiles = (await walk(path.join(uiRoot, 'src'))).filter((file) =>
     file.endsWith('.css'),
@@ -82,13 +103,13 @@ test('brand-prefixed CSS classes are forbidden', async () => {
   }
 
   // Runtime, stories and browser contracts must not emit or depend on m3-* class
-  // tokens. Exclude the @m3-ui/* package scope from this class-token guard.
+  // tokens. Preserve package scopes, --m3-* custom properties and data-m3-* attributes.
   for (const file of codeFiles) {
     const source = await readFile(file, 'utf8');
     collectMatches(
       file,
       source,
-      /(?<!@)\bm3-[a-z0-9][a-z0-9_-]*\b/g,
+      brandedClassTokenPattern,
       violations,
     );
   }

@@ -1,4 +1,10 @@
 {
   "title": "Develop",
-  "pages": ["index", "forms", "layout", "accessibility"]
+  "pages": [
+    "index",
+    "forms",
+    "layout",
+    "public-api",
+    "accessibility"
+  ]
 }

@@ -1,0 +1,18 @@
+{
+  "extends": [
+    "//"
+  ],
+  "tasks": {
+    "test": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/apps/storybook/.storybook/**",
+        "$TURBO_ROOT$/apps/storybook/stories/**",
+        "$TURBO_ROOT$/apps/storybook/visual/**"
+      ],
+      "dependsOn": [
+        "build"
+      ]
+    }
+  }
+}

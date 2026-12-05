@@ -1,7 +1,7 @@
 {
   "sources": {
     "figma": { "name": "Material 3 Design Kit", "version": "1.25", "releasedAt": "2026-05-19" },
-    "compose": { "repository": "androidx/androidx", "revision": "059f5aff7b57aa6dc164065e53c55934bec4ee22", "revisionAt": "2026-09-10T23:49:53Z" },
+    "compose": { "repository": "androidx/androidx", "revision": "b31421bc22fc24b2f987f9858e397c2d426ee1b8", "revisionAt": "2026-12-04T03:26:40Z" },
     "materialWeb": { "repository": "material-components/material-web", "revision": "cac97678831d48d4eb4a606ca50f92673a1dc20c", "revisionAt": "2026-08-21T19:30:42Z", "latestGeneratedVersion": "34.0.21", "publicAdapterVersion": "v0.192" }
   },
   "shape": {
@@ -30,14 +30,15 @@
       "baselineStyleCount": 15,
       "emphasizedStyleCount": 15,
       "weights": [400, 500, 600, 700],
-      "baselineTracking": { "displayLarge": -0.2, "displayMedium": 0, "displaySmall": 0, "headlineLarge": 0, "headlineMedium": 0, "headlineSmall": 0, "titleLarge": 0, "titleMedium": 0.2, "titleSmall": 0.1, "bodyLarge": 0.5, "bodyMedium": 0.2, "bodySmall": 0.4, "labelLarge": 0.1, "labelMedium": 0.5, "labelSmall": 0.5 }
+      "baselineTracking": { "displayLarge": -0.25, "displayMedium": 0, "displaySmall": 0, "headlineLarge": 0, "headlineMedium": 0, "headlineSmall": 0, "titleLarge": 0, "titleMedium": 0.15, "titleSmall": 0.1, "bodyLarge": 0.5, "bodyMedium": 0.25, "bodySmall": 0.4, "labelLarge": 0.1, "labelMedium": 0.5, "labelSmall": 0.5 }
     },
     "compose": {
       "baselineStyleCount": 15,
       "emphasizedStyleCount": 15,
-      "baselineTracking": { "displayLarge": -0.2, "displayMedium": 0, "displaySmall": 0, "headlineLarge": 0, "headlineMedium": 0, "headlineSmall": 0, "titleLarge": 0, "titleMedium": 0.2, "titleSmall": 0.1, "bodyLarge": 0.5, "bodyMedium": 0.2, "bodySmall": 0.4, "labelLarge": 0.1, "labelMedium": 0.5, "labelSmall": 0.5 },
+      "baselineTracking": { "displayLarge": -0.25, "displayMedium": 0, "displaySmall": 0, "headlineLarge": 0, "headlineMedium": 0, "headlineSmall": 0, "titleLarge": 0, "titleMedium": 0.15, "titleSmall": 0.1, "bodyLarge": 0.5, "bodyMedium": 0.25, "bodySmall": 0.4, "labelLarge": 0.1, "labelMedium": 0.5, "labelSmall": 0.5 },
       "emphasizedBlockMarkedTodo": true,
-      "knownEmphasizedDrift": { "bodyLargeTracking": 0.15, "displayLargeTracking": 0, "labelWeight": 700, "titleMediumSmallWeight": 700 }
+      "knownEmphasizedDrift": { "labelWeight": 700, "titleMediumSmallWeight": 700 },
+      "resolvedEmphasizedTracking": { "bodyLargeTracking": 0.5, "displayLargeTracking": -0.25 }
     },
     "figma": {
       "typescaleVariableCount": 90,
@@ -58,10 +59,10 @@
       "publicAdapter": { "fullEmphasizedStyleVocabularyObserved": false }
     },
     "drift": [
-      { "id": "typography-baseline-tracking-source-lag", "classification": "cross-source-value-drift", "preferredReference": "normative-spec-review", "reason": "Figma V1.25, Material Web latest generated 34.0.21, Material Components Android generated 34.0.0, and Flutter's Material-token-database-generated _M3Typography agree on all 15 baseline tracking roles. Current Compose TypeScaleTokens v0_103 and canonical differ only at Display Large (-0.2 vs -0.25), Title Medium (0.2 vs 0.15), and Body Medium (0.2 vs 0.25). material.io remains normative, so this four-reference consensus is recorded for review rather than silently changing canonical tokens." },
-      { "id": "typography-compose-emphasized-todo", "classification": "source-drift", "preferredReference": "figma+materialWebLatest", "reason": "Compose explicitly marks its emphasized TypeScale block TODO. Figma V1.25 and Material Web latest generated 34.0.21 agree on Body Large tracking 0.5, Display Large tracking -0.25, and SemiBold 600 for emphasized labels and medium/small titles." },
+      { "id": "typography-compose-emphasized-todo", "classification": "source-drift", "preferredReference": "figma+materialWebLatest", "reason": "Compose 41.1.19 still marks its emphasized TypeScale block TODO and uses 700 for emphasized labels and medium/small titles; the reviewed Figma and Material Web values remain 600. Tracking now agrees after the official generator-rounding correction." },
       { "id": "typography-web-public-adapter", "classification": "public-adapter-lag", "preferredReference": "materialWebLatest", "reason": "The latest generated Material Web corpus contains a full emphasized typescale while the older public adapter does not expose it." }
-    ]
+    ],
+    "resolvedDrift": [{"id": "typography-baseline-tracking-source-lag", "resolution": "typography-resolution-2026-12-05.json", "upstreamRevision": "ac364f3c7f575c0e10f089b254a8eedb5b7d705a"}]
   },
   "colorRoles": {
     "canonical": { "count": 49, "includesShadow": true },

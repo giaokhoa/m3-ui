@@ -13,7 +13,7 @@ import './navigation-rail.css';
 export interface NavigationRailLinkProps
   extends Omit<AriaLinkProps, 'children'>,
     NavigationRailItemStyleOptions {
-  selected: boolean;
+  selected?: boolean;
   icon: ReactNode;
   label?: ReactNode;
   alwaysShowLabel?: boolean;
@@ -25,7 +25,7 @@ export interface NavigationRailLinkProps
  * semantics and aria-current instead of tab selection semantics.
  */
 export function NavigationRailLink({
-  selected,
+  selected = false,
   icon,
   label,
   alwaysShowLabel = true,

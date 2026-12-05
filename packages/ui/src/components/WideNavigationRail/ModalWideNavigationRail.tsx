@@ -1,3 +1,5 @@
+import { usePrefersReducedMotion } from '../../internal/motion/usePrefersReducedMotion';
+import { useUI } from '../../provider/UIContext';
 import clsx from 'clsx';
 import {
   useEffect,
@@ -15,6 +17,10 @@ import {
   ModalOverlay as AriaModalOverlay,
 } from 'react-aria-components';
 import { Scrim } from '../Scrim';
+import {
+  prepareNavigationItems,
+  type NavigationSelectionProps,
+} from '../NavigationBar/NavigationCollection';
 import {
   WideNavigationRail,
   type WideNavigationRailArrangement,
@@ -47,7 +53,8 @@ type HostProps = Omit<
 
 export interface ModalWideNavigationRailProps
   extends HostProps,
-    ModalWideNavigationRailStyleOptions {
+    ModalWideNavigationRailStyleOptions,
+    Omit<NavigationSelectionProps, 'panels'> {
   state?: WideNavigationRailState;
   hideOnCollapse?: boolean;
   header?: ReactNode;
@@ -86,6 +93,11 @@ function clamp(value: number, minimum: number, maximum: number) {
 export function ModalWideNavigationRail({
   state,
   hideOnCollapse = false,
+  itemSemantics,
+  selectedKey,
+  defaultSelectedKey,
+  onSelectionChange,
+  keyboardActivation,
   header,
   expandedHeaderTopPadding = 0,
   arrangement = 'top',
@@ -100,9 +112,26 @@ export function ModalWideNavigationRail({
   className,
   style,
   children,
-  'aria-label': ariaLabel = 'Primary navigation',
+  'aria-label': ariaLabelProp,
   ...props
 }: ModalWideNavigationRailProps) {
+  const reducedMotion = usePrefersReducedMotion();
+
+  const { messages } = useUI();
+  const ariaLabel = ariaLabelProp ?? messages.navigation.primary;
+
+  // The active collection moves between in-layout and modal hosts. Keep its
+  // uncontrolled selection here so expanding/collapsing does not reset it.
+  const [uncontrolledSelectedKey, setUncontrolledSelectedKey] =
+    useState(defaultSelectedKey);
+  const activeSelectedKey =
+    selectedKey ??
+    prepareNavigationItems(children).selectedKey ??
+    uncontrolledSelectedKey;
+  const handleSelectionChange = (key: string | number) => {
+    setUncontrolledSelectedKey(key);
+    onSelectionChange?.(key);
+  };
   const fallbackState = useWideNavigationRailState();
   const railState = state ?? fallbackState;
   useSyncExternalStore(
@@ -175,7 +204,6 @@ export function ModalWideNavigationRail({
     setDragOffset(null);
     if (!overlayMounted) return;
 
-    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const motionDuration = hideOnCollapse
       ? modalWideNavigationRailRuntime.motion.slide.duration
       : modalWideNavigationRailRuntime.motion.expandWidth.duration;
@@ -192,7 +220,7 @@ export function ModalWideNavigationRail({
       }
     }, delay);
     return clearCloseTimer;
-  }, [expanded, hideOnCollapse, overlayMounted, railState]);
+  }, [expanded, hideOnCollapse, overlayMounted, railState, reducedMotion]);
 
   useEffect(() => {
     modalRailState.snapTo(
@@ -315,6 +343,11 @@ export function ModalWideNavigationRail({
       {!hideOnCollapse ? (
         <WideNavigationRail
           aria-label={ariaLabel}
+          itemSemantics={itemSemantics}
+          selectedKey={activeSelectedKey}
+          defaultSelectedKey={defaultSelectedKey}
+          onSelectionChange={handleSelectionChange}
+          keyboardActivation={keyboardActivation}
           className="modal-wide-navigation-rail__collapsed-rail"
           header={header}
           arrangement={arrangement}
@@ -371,6 +404,11 @@ export function ModalWideNavigationRail({
           >
             <WideNavigationRail
               aria-label={ariaLabel}
+              itemSemantics={itemSemantics}
+              selectedKey={activeSelectedKey}
+              defaultSelectedKey={defaultSelectedKey}
+              onSelectionChange={handleSelectionChange}
+              keyboardActivation={keyboardActivation}
               className="modal-wide-navigation-rail__rail elevation-host"
               containerColor={
                 modalContainerColor ??

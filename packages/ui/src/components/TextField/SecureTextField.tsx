@@ -1,3 +1,4 @@
+import { useUI } from '../../provider/UIContext';
 import { useRef, useState } from 'react';
 import type { CSSProperties, MouseEvent, ReactNode } from 'react';
 import { TextFieldImpl, type TextFieldProps } from './TextField';
@@ -60,12 +61,16 @@ function SecureTextFieldImpl({
   isRevealed,
   defaultRevealed = false,
   onRevealChange,
-  revealLabel = 'Show password',
-  hideLabel = 'Hide password',
+  revealLabel: revealLabelProp,
+  hideLabel: hideLabelProp,
   trailingIcon,
   isDisabled,
   ...props
 }: SecureTextFieldProps & { variant: Variant }) {
+  const { messages } = useUI();
+  const revealLabel = revealLabelProp ?? messages.common.showPassword;
+  const hideLabel = hideLabelProp ?? messages.common.hidePassword;
+
   const inputRef = useRef<HTMLInputElement>(null);
   const [uncontrolledRevealed, setUncontrolledRevealed] = useState(defaultRevealed);
   const revealed = isRevealed ?? uncontrolledRevealed;

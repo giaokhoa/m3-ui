@@ -1,17 +1,21 @@
 .time-picker,.time-input{box-sizing:border-box;color:var(--on-surface);font-family:var(--m3-font-family,Roboto,sans-serif)}
 .time-picker{display:grid;gap:var(--_tp-standard-display-dial-gap);align-items:center;justify-items:center;inline-size:max-content}
 .time-picker[data-layout="horizontal"]{grid-template-columns:auto auto}.time-picker[data-layout="vertical"]{grid-template-columns:1fr;padding-block-end:var(--_tp-standard-vertical-clock-face-bottom-space)}
-.time-picker__selectors{display:grid;grid-template-columns:auto auto auto;align-items:center;gap:12px}
-.button.time-picker__time-selector{box-sizing:border-box;min-inline-size:0;min-block-size:0;padding:0;border:0;border-radius:var(--_tp-standard-field-shape);inline-size:var(--_tp-time-selector-width);block-size:var(--_tp-time-selector-height);background:var(--_tp-time-selector);color:var(--_tp-time-selector-text);font-family:var(--_tp-time-selector-font-family);font-size:var(--_tp-time-selector-font-size);line-height:var(--_tp-time-selector-line-height);font-weight:var(--_tp-time-selector-font-weight);letter-spacing:var(--_tp-time-selector-letter-spacing);--ripple-color:currentColor}
+.time-picker__selectors{display:grid;grid-template-columns:auto auto auto auto;align-items:center;gap:12px}
+.time-picker__time-selection{display:grid;grid-column:1 / span 3;grid-template-columns:auto auto auto;align-items:center;gap:inherit;direction:inherit}
+.time-picker__time-selector{position:relative;display:grid;place-items:center;overflow:hidden;cursor:pointer;outline:none;box-sizing:border-box;min-inline-size:0;min-block-size:0;padding:0;border:0;border-radius:var(--_tp-standard-field-shape);inline-size:var(--_tp-time-selector-width);block-size:var(--_tp-time-selector-height);background:var(--_tp-time-selector);color:var(--_tp-time-selector-text);font-family:var(--_tp-time-selector-font-family);font-size:var(--_tp-time-selector-font-size);line-height:var(--_tp-time-selector-line-height);font-weight:var(--_tp-time-selector-font-weight);letter-spacing:var(--_tp-time-selector-letter-spacing);--ripple-color:currentColor}
 .time-picker[data-24-hour][data-layout="vertical"] .time-picker__time-selector{inline-size:var(--_tp-time-selector-24-width)}
 .time-picker__time-selector[data-selected]{background:var(--_tp-time-selector-selected);color:var(--_tp-time-selector-selected-text)}
-.time-picker__time-selector:focus-visible,.time-picker__period-button:focus-visible,.time-picker__period-button[data-focus-visible],.time-picker__dial:focus-visible,.time-input input:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}
+.time-picker__time-selector:focus-visible,.time-picker__time-selector[data-focus-visible],.time-picker__period-button:focus-visible,.time-picker__period-button[data-focus-visible],.time-picker__dial:focus-visible,.time-input input:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}
 .time-picker__separator,.time-input__separator{color:var(--_tp-separator);font-family:var(--_tp-time-selector-font-family);font-size:var(--_tp-time-selector-font-size);line-height:var(--_tp-time-selector-line-height);font-weight:var(--_tp-time-selector-font-weight);letter-spacing:var(--_tp-time-selector-letter-spacing)}
 .time-picker__period{box-sizing:border-box;display:grid;grid-template-rows:1fr 1fr;border:1px solid var(--_tp-period-outline);border-radius:var(--_tp-standard-period-shape);overflow:hidden;inline-size:var(--_tp-period-v-width);block-size:var(--_tp-period-v-height)}
 .time-picker[data-layout="horizontal"] .time-picker__period{grid-column:1/-1;grid-template-columns:1fr 1fr;grid-template-rows:1fr;inline-size:var(--_tp-period-h-width);block-size:var(--_tp-period-h-height)}
-.time-picker__period-button{position:relative;box-sizing:border-box;display:grid;place-items:center;min-inline-size:0;min-block-size:0;padding:0;border:0;border-radius:0;overflow:hidden;background:transparent;color:var(--_tp-period-text);font-family:var(--_tp-period-font-family);font-size:var(--_tp-period-font-size);line-height:var(--_tp-period-line-height);font-weight:var(--_tp-period-font-weight);letter-spacing:var(--_tp-period-letter-spacing);cursor:pointer;--ripple-color:currentColor}
-.time-picker__period-button[data-disabled]{cursor:default}
-.time-picker__period-label{position:relative;z-index:1;pointer-events:none}
+.time-picker__period-button{position:relative;box-sizing:border-box;display:grid;place-items:center;min-inline-size:0;min-block-size:0;padding:0 var(--_tp-period-label-padding);border:0;border-radius:0;overflow:hidden;background:transparent;color:var(--_tp-period-text);font-family:var(--_tp-period-font-family);font-size:var(--_tp-period-font-size);line-height:var(--_tp-period-line-height-ratio);font-weight:var(--_tp-period-font-weight);letter-spacing:var(--_tp-period-letter-spacing);cursor:pointer;--ripple-color:currentColor}
+.time-picker__period-button[data-disabled],.time-picker__time-selector[data-disabled]{cursor:default}
+.time-picker__period-label,.time-picker__time-label{position:relative;z-index:1;pointer-events:none}
+.time-picker__period-label{display:block;min-inline-size:0;min-block-size:0;inline-size:100%;block-size:100%}
+.time-picker__period-label-content{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.time-picker__period-label-text{display:block;flex:none;white-space:nowrap;font-size:calc(1em * var(--_tp-period-fit,1))}
 .time-picker[data-layout="vertical"] .time-picker__period-button+.time-picker__period-button,.time-input .time-picker__period-button+.time-picker__period-button{border-block-start:1px solid var(--_tp-period-outline)}
 .time-picker[data-layout="horizontal"] .time-picker__period-button+.time-picker__period-button{border-inline-start:1px solid var(--_tp-period-outline)}
 .time-picker__period-button[data-selected]{background:var(--_tp-period-selected);color:var(--_tp-period-selected-text)}
@@ -37,10 +41,10 @@
 .time-input[data-variant="vibrant"] input:focus{color:var(--primary);outline-color:var(--primary)}
 .time-input[data-variant="vibrant"] .time-picker__period{border-radius:var(--_tp-vibrant-period-shape);background:var(--surface-container-lowest)}
 .time-input[data-variant="vibrant"] .time-picker__period-button[data-selected]{background:var(--primary-container);color:var(--on-primary-container)}
-[dir="rtl"] .time-picker__selectors,[dir="rtl"] .time-input{direction:rtl}
-@media (prefers-reduced-motion:no-preference){.time-picker__track{transition:transform var(--_tp-spatial-duration) var(--_tp-spatial-easing),inline-size var(--_tp-spatial-duration) var(--_tp-spatial-easing)}.time-picker__dial-label,.time-picker__time-selector,.time-picker__period-button{transition:background-color var(--_tp-effects-duration) var(--_tp-effects-easing),color var(--_tp-effects-duration) var(--_tp-effects-easing)}}
-@media (prefers-reduced-motion:reduce){.time-picker__track,.time-picker__dial-label,.time-picker__time-selector,.time-picker__period-button{transition:none}}
-/* Current expressive time fields use the same geometry across dial, input, and scroll modes. */
+.time-picker__selectors:dir(rtl),.time-input:dir(rtl){direction:rtl}
+.time-picker__track{transition: var(--m3-motion-transition, transform var(--_tp-spatial-duration) var(--_tp-spatial-easing),inline-size var(--_tp-spatial-duration) var(--_tp-spatial-easing))}.time-picker__dial-label,.time-picker__time-selector,.time-picker__period-button{transition: var(--m3-motion-transition, background-color var(--_tp-effects-duration) var(--_tp-effects-easing),color var(--_tp-effects-duration) var(--_tp-effects-easing))}
+
+/* Contained expressive fields share a 120px frame across dial, input and scroll modes. */
 .time-picker[data-variant="vibrant"] .time-picker__selectors{gap:0;grid-template-columns:auto auto auto auto}
 .time-picker[data-variant="vibrant"] .time-picker__time-selector{inline-size:var(--_tp-vibrant-time-field-width);block-size:var(--_tp-vibrant-time-field-height)}
 .time-picker[data-variant="vibrant"][data-layout="vertical"][data-24-hour] .time-picker__time-selector{inline-size:var(--_tp-vibrant-time-field-portrait-24-width)}
@@ -56,11 +60,20 @@
 .time-scroll{box-sizing:border-box;display:flex;align-items:flex-start;inline-size:max-content;padding:var(--_tp-vibrant-vertical-padding);border-radius:var(--_tp-vibrant-container-shape);background:var(--surface-container);color:var(--on-surface);font-family:var(--m3-font-family,Roboto,sans-serif)}
 .time-scroll__fields{display:flex;align-items:flex-start;direction:ltr}
 .time-scroll__field.scroll-field{inline-size:var(--_tp-vibrant-time-field-width);min-inline-size:var(--_tp-vibrant-time-field-width);block-size:var(--_tp-vibrant-time-field-height);border-radius:var(--_tp-vibrant-field-shape)}
-.time-scroll__field .scroll-field__item{font-family:var(--_tp-time-selector-font-family);font-size:var(--_tp-time-selector-font-size);line-height:var(--_tp-time-selector-line-height);font-weight:var(--_tp-time-selector-font-weight);letter-spacing:var(--_tp-time-selector-letter-spacing)}
-.time-scroll__field .scroll-field__item[data-selected]{font-size:var(--_tp-time-selector-font-size);font-weight:var(--_tp-time-selector-font-weight)}
 .time-scroll__separator{display:grid;place-items:center;inline-size:var(--_tp-vibrant-separator-width);block-size:var(--_tp-vibrant-time-field-height);color:var(--_tp-separator);font-family:var(--_tp-time-selector-font-family);font-size:var(--_tp-time-selector-font-size);line-height:var(--_tp-time-selector-line-height);font-weight:var(--_tp-time-selector-font-weight);letter-spacing:var(--_tp-time-selector-letter-spacing)}
 .time-scroll>.time-picker__period{inline-size:var(--_tp-vibrant-period-width);block-size:var(--_tp-vibrant-period-height);margin-inline-start:var(--_tp-vibrant-period-padding);border-radius:var(--_tp-vibrant-period-shape);background:var(--surface-container-lowest)}
 .time-scroll>.time-picker__period .time-picker__period-button[data-selected]{background:var(--primary-container);color:var(--on-primary-container)}
-.time-scroll .time-picker__period-button+.time-picker__period-button{border-block-start:1px solid var(--_tp-period-outline)}
-[dir="rtl"] .time-scroll{direction:rtl}
-[dir="rtl"] .time-scroll__fields{direction:ltr}
+.time-scroll>.time-picker__period .time-picker__period-button+.time-picker__period-button{border-block-start:1px solid var(--_tp-period-outline)}
+.time-scroll:dir(rtl){direction:rtl}
+
+/* Uncontained fields reserve a side column for the caller's mode control. */
+.time-scroll[data-uncontained]{padding:0;border-radius:0;background:transparent}
+.time-scroll[data-uncontained] .time-scroll__field{block-size:var(--_tp-uncontained-time-field-height);--scroll-field-row:var(--_tp-uncontained-scroll-item-pitch)}
+.time-scroll[data-uncontained] .time-scroll__separator{block-size:var(--_tp-uncontained-time-field-height)}
+.time-scroll__side-controls{position:relative;display:grid;grid-template-rows:1fr var(--_tp-uncontained-control-target-size);justify-items:center;min-inline-size:var(--_tp-uncontained-control-target-size);block-size:var(--_tp-uncontained-side-control-height);margin-inline-start:var(--_tp-vibrant-period-padding)}
+.time-scroll__side-controls .time-picker__period{inline-size:var(--_tp-uncontained-control-target-size);block-size:calc(2 * var(--_tp-uncontained-control-target-size));transform:translateY(calc((var(--_tp-uncontained-period-visual-size) - var(--_tp-uncontained-control-target-size)) / 2));border:0;border-radius:0;overflow:visible}
+.time-scroll__side-controls .time-picker__period-button{border:0;border-radius:var(--_tp-vibrant-period-shape);background:transparent}
+.time-scroll__side-controls .time-picker__period-label{display:grid;place-items:center;inline-size:var(--_tp-uncontained-period-visual-size);block-size:var(--_tp-uncontained-period-visual-size);border-radius:var(--_tp-vibrant-period-shape);background:var(--_tp-uncontained-period-container-color)}
+.time-scroll__side-controls .time-picker__period-label-content{inset-inline:var(--_tp-period-label-padding)}
+.time-scroll__side-controls .time-picker__period-button[data-selected] .time-picker__period-label{background:var(--_tp-uncontained-period-selected-container-color);color:var(--_tp-uncontained-period-selected-label-color)}
+.time-scroll__toggle{grid-row:2;display:grid;place-items:center;min-block-size:var(--_tp-uncontained-control-target-size);align-self:end}

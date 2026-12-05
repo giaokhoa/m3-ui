@@ -11,6 +11,8 @@ Navigation bars provide persistent access to a small set of top-level destinatio
 import {
   NavigationBar,
   NavigationBarItem,
+  NavigationBarLink,
+  NavigationPanel,
   ShortNavigationBar,
   ShortNavigationBarItem,
 } from '@m3-ui/ui';
@@ -22,34 +24,67 @@ Use a navigation bar when a small set of primary destinations should remain visi
 
 Do not add component-level breakpoints that automatically swap the bar for a rail/drawer. Cross-surface selection belongs to `NavigationSuiteScaffold` and the [Adaptive layout guide](/docs/develop/layout).
 
-## Baseline navigation bar
+## Route navigation
 
-`NavigationBar` is a semantic `nav` containing a tab-like destination collection. `NavigationBarItem` receives explicit `selected` state plus icon/label content.
+Use `itemSemantics="links"` with `NavigationBarLink` for destinations with URLs. Each link keeps native browser navigation and exposes `aria-current="page"` when `selected` is true. Route selection, browser history, and page focus remain application/router responsibilities.
 
 ```tsx
-<NavigationBar aria-label="Primary navigation">
-  <NavigationBarItem
-    selected={destination === 'home'}
+<NavigationBar itemSemantics="links" aria-label="Primary navigation">
+  <NavigationBarLink
+    href="/home"
+    selected={pathname === '/home'}
     icon={<HomeIcon />}
     label="Home"
-    onPress={() => setDestination('home')}
   />
-  <NavigationBarItem
-    selected={destination === 'search'}
+  <NavigationBarLink
+    href="/search"
+    selected={pathname === '/search'}
     icon={<SearchIcon />}
     label="Search"
-    onPress={() => setDestination('search')}
   />
 </NavigationBar>
 ```
 
-Selection is application state. The component does not own routes, URLs, browser history, or page content.
+The link accepts React Aria link props, including `render` for router composition. Forward the supplied DOM props, children, ref, and handlers to the link host. Preserve its `href` so modifier-click, copy-link, and open-in-new-tab remain available.
+
+## In-page panel selection
+
+Use `NavigationBarItem` with the default `itemSemantics="tabs"` when destinations select content within the current page. The collection uses [React Aria Tabs](https://react-aria.adobe.com/Tabs), `TabList`, and `Tab`; it owns roving focus, selection semantics, and orientation-aware keyboard behavior.
+
+Give each item a string or number `id` and use the same id on a `NavigationPanel`. In tab mode this id is a collection key; React Aria creates the DOM ids for the tab/panel relationship. The `panels` slot renders the panels beside the navigation landmark under the shared tab context. `selectedKey` / `onSelectionChange` control selection; `defaultSelectedKey` provides uncontrolled initial selection.
+
+```tsx
+<NavigationBar
+  aria-label="Library sections"
+  selectedKey={section}
+  onSelectionChange={setSection}
+  panels={
+    <>
+      <NavigationPanel id="home"><HomeContent /></NavigationPanel>
+      <NavigationPanel id="search"><SearchContent /></NavigationPanel>
+    </>
+  }
+>
+  <NavigationBarItem id="home" icon={<HomeIcon />} label="Home" />
+  <NavigationBarItem id="search" icon={<SearchIcon />} label="Search" />
+</NavigationBar>
+```
+
+The default `keyboardActivation="manual"` moves focus with Left/Right, Home, and End; Enter/Space activates the focused item. Disabled items are skipped. Choose `keyboardActivation="automatic"` when focusing a tab should immediately select its panel. In automatic mode, respond to `onSelectionChange`; arrow-key selection does not synthesize an item `onPress`.
+
+### Migrating existing items
+
+Existing direct `NavigationBarItem` children with `selected` and `onPress` continue to work. The collection derives the selected key from those children (including arrays and fragments), and manual activation preserves their press callbacks. Keep stable React keys when reordering them. For new code, dynamic wrappers, or custom item components, use explicit item ids and collection-level selection instead. Do not combine competing item-level and collection-level selection; `selectedKey` takes precedence.
+
+Replace route-changing item callbacks with `NavigationBarLink` and set `itemSemantics="links"`. Replace hand-written `role="tablist"` / `role="tab"` overrides with the collection API and matching panels. Outside a tab collection, a navigation item remains a button with `aria-pressed` selected state; it does not expose an orphan tab role.
+
+Item `render`, press/focus callbacks, `className`, and `style` render functions remain supported. A pending tab item is disabled until ready; standalone items keep React Aria button pending behavior. A custom host must spread the supplied props and forward the ref so React Aria can manage focus and activation. Use a link counterpart for a URL destination instead of turning a tab item into an anchor.
 
 ## Short navigation bar
 
 `ShortNavigationBar` exposes the audited expressive short-bar family. Its local presentation can use `arrangement="equal-weight"` or `"centered"`; items support top/start icon placement according to the public API.
 
-Unlike the baseline item, `ShortNavigationBarItem` can directly render link behavior when `href` is supplied, or button-style selection when `onPress` is used.
+`ShortNavigationBarItem` can directly render link behavior when `href` is supplied, or button-style selection when `onPress` is used.
 
 ```tsx
 <ShortNavigationBar aria-label="Primary navigation" arrangement="equal-weight">
@@ -80,7 +115,9 @@ The Material surface owns container, selected indicator, icon/label geometry, st
 
 Both bars render a named navigation landmark. Give the bar a useful `aria-label` when more than one navigation landmark exists.
 
-Baseline navigation items expose selected tab-style destination state on real React Aria buttons. Short navigation items preserve real link semantics when `href` is provided and button semantics otherwise. Every icon-only destination still needs a meaningful accessible name; visible labels are preferred for primary navigation clarity.
+Baseline tab collections have one tab stop and associate their selected item with its panel. Link collections keep each enabled route in the normal tab order. Short navigation items preserve link semantics when `href` is provided and button semantics otherwise. Every icon-only destination needs a meaningful accessible name; visible labels are preferred for primary navigation clarity.
+
+React Aria follows the application locale for Left/Right direction. Configure its `I18nProvider` with the application locale when overriding the browser locale, and keep the DOM `dir` consistent with that locale for RTL layout.
 
 Do not implement a second custom arrow-key or focus model that conflicts with the public item semantics. Route focus management after navigation remains an application/router concern.
 

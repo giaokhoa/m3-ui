@@ -34,8 +34,9 @@ test('generated source prunes unused named imports per example', () => {
   assert.ok(shapes);
   assert.match(
     shapes.source,
-    /import \{ Button, buttonShapesForSize \} from '@m3-ui\/ui';/,
+    /import \{ Button \} from '@m3-ui\/ui';/,
   );
+  assert.match(shapes.source, /import \{ buttonShapesForSize \} from '@m3-ui\/ui\/advanced';/);
   assert.doesNotMatch(shapes.source, /ElevatedButton|FilledTonalButton|TextButton/);
 });
 
@@ -69,4 +70,13 @@ test('MDX fixture uses the runtime registry and copy UI exposes accessible statu
   assert.match(runtime, /role="status"/);
   assert.match(runtime, /aria-live="polite"/);
   assert.match(runtime, /aria-expanded=\{sourceOpen\}/);
+});
+
+
+test('list/detail example uses the common controller and has copyable public imports', () => {
+  const model = buildLiveExampleModel({ sourcePath: registryPath, repoRoot: resolve(appDir, '../..') });
+  const example = model.examples['list-detail'];
+  assert.match(example.source, /import \{ ListDetailPaneScaffold, useListDetail \} from '@m3-ui\/ui\/layout';/);
+  assert.match(example.source, /useListDetail<string>\(\)/);
+  assert.doesNotMatch(example.source, /useSyncExternalStore|requestAnimationFrame|\/src\//);
 });

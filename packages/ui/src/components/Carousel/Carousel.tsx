@@ -1,3 +1,5 @@
+import { usePrefersReducedMotion } from '../../internal/motion/usePrefersReducedMotion';
+import { useUI } from '../../provider/UIContext';
 import {
   Children,
   type CSSProperties,
@@ -53,14 +55,6 @@ export interface UseCarouselStateOptions {
   currentItem?: number;
   defaultCurrentItem?: number;
   onCurrentItemChange?: (item: number) => void;
-}
-
-function prefersReducedMotion() {
-  return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
-
-function resolvedScrollBehavior(behavior: ScrollBehavior): ScrollBehavior {
-  return behavior === 'smooth' && prefersReducedMotion() ? 'auto' : behavior;
 }
 
 export function useCarouselState({
@@ -149,7 +143,7 @@ function logicalScrollLeft(element: HTMLElement, rtl: boolean) {
 }
 
 function setLogicalScrollLeft(element: HTMLElement, left: number, behavior: ScrollBehavior, rtl: boolean) {
-  element.scrollTo({ left: rtl ? -left : left, behavior: resolvedScrollBehavior(behavior) });
+  element.scrollTo({ left: rtl ? -left : left, behavior });
 }
 
 function joinClassName(...values: Array<string | undefined | false>) {
@@ -178,6 +172,9 @@ function Carousel({
   onKeyDown,
   ...props
 }: InternalCarouselProps) {
+  const reducedMotion = usePrefersReducedMotion();
+  const { direction } = useUI();
+
   const childArray = typeof children === 'function' ? null : Children.toArray(children);
   const itemCount = explicitItemCount ?? childArray?.length ?? providedState?.itemCount ?? 0;
   const internalState = useCarouselState({ itemCount, currentItem, defaultCurrentItem, onCurrentItemChange });
@@ -204,7 +201,7 @@ function Carousel({
     minSmallItemWidth,
     maxSmallItemWidth,
   }), [availableSpace, itemCount, itemSpacing, itemWidth, maxItemWidth, maxSmallItemWidth, minSmallItemWidth, padding.end, padding.start, preferredItemWidth, variant]);
-  const rtl = dir === 'rtl';
+  const rtl = (dir ?? direction) === 'rtl';
   const stride = geometry.itemMainAxisSize + itemSpacing;
   const maxScrollOffset = Math.max(
     0,
@@ -240,8 +237,8 @@ function Carousel({
     const target = Math.min(Math.max(0, index), Math.max(0, itemCount - 1));
     programmaticTarget.current = target;
     scrollDerivedItem.current = null;
-    setLogicalScrollLeft(element, targetOffsetForItem(target), behavior, rtl);
-  }, [itemCount, rtl, stride, targetOffsetForItem]);
+    setLogicalScrollLeft(element, targetOffsetForItem(target), reducedMotion ? 'auto' : behavior, rtl);
+  }, [itemCount, rtl, stride, targetOffsetForItem, reducedMotion]);
 
   useEffect(() => {
     state.attach({ scrollToItem });
@@ -377,7 +374,7 @@ function Carousel({
       data-current-item={state.currentItem}
       data-user-scroll-enabled={userScrollEnabled || undefined}
       data-variant={variant}
-      dir={dir}
+      dir={dir ?? direction}
       role="region"
       style={{
         '--_carousel-item-spacing': `${itemSpacing}px`,

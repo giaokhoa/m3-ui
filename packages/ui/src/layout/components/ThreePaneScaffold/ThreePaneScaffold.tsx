@@ -1,3 +1,5 @@
+import { useUI } from '../../../provider/UIContext';
+import { usePrefersReducedMotion } from '../../../internal/motion/usePrefersReducedMotion';
 import clsx from 'clsx';
 import {
   Activity,
@@ -30,6 +32,7 @@ import {
   MutableThreePaneScaffoldState,
   threePaneScaffoldValuesEqual,
   type ThreePaneScaffoldState,
+  type ThreePaneScaffoldStateSnapshot,
 } from '../../adaptive/threePaneScaffoldState';
 import { hasReactNodeContent } from '../../reactNode';
 import {
@@ -70,19 +73,18 @@ import {
   getPredictiveBackLayerStyle,
   usePredictiveBackScale,
 } from './ThreePaneScaffold.predictiveBack';
-import { createThreePaneScaffoldSeekingRemeasureSource } from './ThreePaneScaffold.seekingRemeasure';
+import {
+  deriveThreePaneScaffoldRenderFrame,
+  emptyCommittedThreePaneScaffoldFrame,
+} from './ThreePaneScaffold.renderFrame';
 import {
   type PaneTransitionFrame,
-  type ThreePaneScaffoldTransitionFrame,
   type ThreePaneScaffoldTransitionLayoutOptions,
 } from './ThreePaneScaffold.transition';
 import {
   calculateThreePaneScaffoldVisibilityInterruptionDurationMs,
   createThreePaneScaffoldVisibilityInterruption,
-  sampleThreePaneScaffoldVisibilityInterruption,
-  updateThreePaneScaffoldVisibilityInterruptionLayout,
   type ThreePaneScaffoldTransitionSnapshot,
-  type ThreePaneScaffoldVisibilityInterruption,
 } from './ThreePaneScaffold.visibilityInterruption';
 import { useDefaultPaneExpansionState } from './useDefaultPaneExpansionState';
 import './three-pane-scaffold.css';
@@ -91,13 +93,9 @@ export type LevitatedPaneDragHandle =
   | ReactNode
   | ((state: DragToResizeState) => ReactNode);
 
-export interface ThreePaneScaffoldProps
+interface ThreePaneScaffoldCommonProps
   extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   directive: PaneScaffoldDirective;
-  /** Adapted-value overload. Updates animate through internal state like AndroidX. */
-  value?: ThreePaneScaffoldValue;
-  /** Seekable/animated adapted value. Provide exactly one of value or scaffoldState. */
-  scaffoldState?: ThreePaneScaffoldState;
   paneOrder: ThreePaneScaffoldHorizontalOrder;
   primaryPane: ReactNode;
   secondaryPane: ReactNode;
@@ -135,6 +133,20 @@ export interface ThreePaneScaffoldProps
   /** Localized formatters for levitated resize-handle state and next action text. */
   levitatedPaneDragHandleAriaStrings?: Partial<DragToResizeHandleAriaStrings>;
 }
+
+/** Exactly one owner: a controlled target value or a caller-owned controller. */
+export type ThreePaneScaffoldProps = ThreePaneScaffoldCommonProps & (
+  | {
+      /** Updates animate through renderer-owned internal state. */
+      value: ThreePaneScaffoldValue;
+      scaffoldState?: never;
+    }
+  | {
+      value?: never;
+      /** Explicit seeking/animation lifecycle owned by the caller. */
+      scaffoldState: ThreePaneScaffoldState;
+    }
+);
 
 interface ScaffoldGeometry {
   width: number;
@@ -199,11 +211,6 @@ const ResizeInteractiveSelector = [
   '[role="tab"]',
   '[role="treeitem"]',
 ].join(', ');
-const defaultPaneAriaLabels: Record<ThreePaneScaffoldRole, string> = {
-  primary: 'Primary pane',
-  secondary: 'Secondary pane',
-  tertiary: 'Tertiary pane',
-};
 
 function sameGeometry(a: ScaffoldGeometry, b: ScaffoldGeometry) {
   return (
@@ -272,7 +279,7 @@ export function ThreePaneScaffold({
   paneExpansionState,
   paneExpansionDragHandle,
   paneExpansionDragHandleMinTouchTargetSize = 48,
-  paneExpansionHandleAriaLabel = 'Pane expansion drag handle',
+  paneExpansionHandleAriaLabel: paneExpansionHandleAriaLabelProp,
   paneExpansionHandleAriaStrings,
   paneAriaLabels,
   levitatedPaneDragHandles,
@@ -282,6 +289,14 @@ export function ThreePaneScaffold({
   style,
   ...props
 }: ThreePaneScaffoldProps) {
+  const { direction: uiDirection, messages } = useUI();
+  const reducedMotion = usePrefersReducedMotion();
+  const paneExpansionHandleAriaLabel = paneExpansionHandleAriaLabelProp ?? messages.layout.expansionHandle;
+  const defaultPaneAriaLabels = {
+    primary: messages.layout.primaryPane,
+    secondary: messages.layout.secondaryPane,
+    tertiary: messages.layout.tertiaryPane,
+  };
   if ((value === undefined) === (scaffoldState === undefined)) {
     throw new Error('ThreePaneScaffold requires exactly one of value or scaffoldState');
   }
@@ -301,28 +316,18 @@ export function ThreePaneScaffold({
     originalOffsetX: PaneExpansionUnspecified,
     targetOffsetX: PaneExpansionUnspecified,
   });
-  const previousTargetValueRef = useRef<ThreePaneScaffoldValue | null>(null);
-  const previousTransitionSnapshotRef = useRef<ThreePaneScaffoldTransitionSnapshot | undefined>(
-    undefined,
-  );
-  const previousAnimationPlayTimeMsRef = useRef(0);
-  const previousInitialValueAnimationsClearRevisionRef = useRef<number | null>(null);
-  const renderedTransitionFrameRef = useRef<ThreePaneScaffoldTransitionFrame | undefined>(
-    undefined,
-  );
-  const visibilityInterruptionRef = useRef<ThreePaneScaffoldVisibilityInterruption | undefined>(
-    undefined,
-  );
-  const retargetTargetValueRef = useRef<ThreePaneScaffoldValue | null>(null);
+  const committedFrameRef = useRef(emptyCommittedThreePaneScaffoldFrame);
   const [geometry, setGeometry] = useState<ScaffoldGeometry>(emptyGeometry);
 
-  useSyncExternalStore(
+  const transitionSource = activeScaffoldState.transition;
+  const storeSnapshot = useSyncExternalStore<number | ThreePaneScaffoldStateSnapshot>(
     activeScaffoldState.subscribe,
-    activeScaffoldState.getSnapshot,
-    activeScaffoldState.getSnapshot,
+    transitionSource?.getSnapshot ?? activeScaffoldState.getSnapshot,
+    transitionSource?.getSnapshot ?? activeScaffoldState.getSnapshot,
   );
-
-  const targetValue = activeScaffoldState.targetState;
+  const publishedState = typeof storeSnapshot === 'number' ? undefined : storeSnapshot;
+  const stateFrame = publishedState ?? activeScaffoldState;
+  const targetValue = stateFrame.targetState;
   const hasPaneExpansionDragHandleSpec =
     typeof paneExpansionDragHandle === 'function' ||
     hasReactNodeContent(paneExpansionDragHandle);
@@ -336,7 +341,7 @@ export function ThreePaneScaffold({
       ? paneExpansionDragHandle(expansionState)
       : paneExpansionDragHandle;
   const hasPaneExpansionDragHandle = hasReactNodeContent(dragHandle);
-  const currentValue = activeScaffoldState.currentState;
+  const currentValue = stateFrame.currentState;
   const transitionActive = !threePaneScaffoldValuesEqual(currentValue, targetValue);
 
   const primaryPaneAvailable = hasReactNodeContent(primaryPane);
@@ -365,6 +370,8 @@ export function ThreePaneScaffold({
     () => getLevitatedResizeStatesSnapshot(resizeStates),
   );
 
+  // A locale scope can change direction without changing the root's size.
+  // Measure computed direction after commit so local DOM/CSS overrides still win.
   useLayoutEffect(() => {
     const root = rootRef.current;
     if (root === null || typeof window === 'undefined') return;
@@ -398,130 +405,11 @@ export function ThreePaneScaffold({
       window.removeEventListener('resize', measure);
       window.removeEventListener('scroll', measure, true);
     };
-  }, [className, props.dir, style?.direction]);
+  }, [className, props.dir, style?.direction, uiDirection]);
 
   useLayoutEffect(() => {
     expansionState.onMeasured(geometry.width, geometry.direction);
   }, [expansionState, geometry.direction, geometry.width]);
-
-  useLayoutEffect(() => {
-    if (!(activeScaffoldState instanceof MutableThreePaneScaffoldState) || geometry.width <= 0) {
-      return;
-    }
-    return activeScaffoldState.setTransitionDurationResolver(
-      transitionOwnerRef.current,
-      (from, to) => {
-        const localExcludedBounds: LayoutBounds[] = directive.excludedBounds.map((bound) => ({
-          left: bound.left - geometry.viewportLeft,
-          top: bound.top - geometry.viewportTop,
-          right: bound.right - geometry.viewportLeft,
-          bottom: bound.bottom - geometry.viewportTop,
-        }));
-        const destinationLayout: ThreePaneScaffoldTransitionLayoutOptions = {
-          width: geometry.width,
-          height: geometry.height,
-          directive,
-          currentValue: from,
-          targetValue: to,
-          paneOrder,
-          direction: geometry.direction,
-          excludedBounds: localExcludedBounds,
-          preferredWidths,
-          preferredHeights,
-          paneMargins,
-          paneExpansionState: expansionState,
-          paneAvailability: {
-            primary: primaryPaneAvailable,
-            secondary: secondaryPaneAvailable,
-            tertiary: tertiaryPaneAvailable,
-          },
-        };
-        const renderedClearRevision = previousInitialValueAnimationsClearRevisionRef.current;
-        if (
-          renderedClearRevision !== null &&
-          activeScaffoldState.initialValueAnimationsClearRevision !== renderedClearRevision
-        ) {
-          return calculateThreePaneScaffoldTransitionDurationWithSpecs(
-            destinationLayout,
-            paneTransitions,
-          );
-        }
-        const activeInterruption = visibilityInterruptionRef.current;
-        if (
-          activeInterruption !== undefined &&
-          retargetTargetValueRef.current !== null &&
-          threePaneScaffoldValuesEqual(retargetTargetValueRef.current, to) &&
-          threePaneScaffoldValuesEqual(activeScaffoldState.currentState, from) &&
-          threePaneScaffoldValuesEqual(activeScaffoldState.targetState, to)
-        ) {
-          return calculateThreePaneScaffoldVisibilityInterruptionDurationMs(
-            activeInterruption,
-            activeScaffoldState.animationPlayTimeMs,
-          );
-        }
-        const previousSnapshot = previousTransitionSnapshotRef.current;
-        const renderedFrame = renderedTransitionFrameRef.current;
-        if (
-          previousSnapshot !== undefined &&
-          renderedFrame !== undefined &&
-          threePaneScaffoldValuesEqual(previousSnapshot.layout.targetValue, from) &&
-          !threePaneScaffoldValuesEqual(from, to)
-        ) {
-          return createThreePaneScaffoldVisibilityInterruption({
-            renderedFrame,
-            previousSnapshot,
-            destinationLayout,
-            previousInterruption:
-              visibilityInterruptionRef.current === undefined
-                ? undefined
-                : {
-                    interruption: visibilityInterruptionRef.current,
-                    elapsedMs: previousAnimationPlayTimeMsRef.current,
-                  },
-          }).durationMs;
-        }
-        return calculateThreePaneScaffoldTransitionDurationWithSpecs(
-          destinationLayout,
-          paneTransitions,
-        );
-      },
-    );
-  }, [
-    activeScaffoldState,
-    geometry.width,
-    geometry.height,
-    geometry.viewportLeft,
-    geometry.viewportTop,
-    geometry.direction,
-    directive,
-    paneOrder,
-    preferredWidths,
-    preferredHeights,
-    paneMargins,
-    paneTransitions,
-    expansionState,
-    expansionRevision,
-    resizeRevision,
-    primaryPaneAvailable,
-    secondaryPaneAvailable,
-    tertiaryPaneAvailable,
-  ]);
-
-  useLayoutEffect(() => {
-    if (value === undefined || internalScaffoldStateRef.current === null) return;
-    void internalScaffoldStateRef.current.animateTo(value);
-  }, [geometry.width, value]);
-
-  useLayoutEffect(() => {
-    if (
-      !directive.shouldAutoFocusCurrentDestination ||
-      targetValue.currentDestination === undefined
-    ) {
-      return;
-    }
-    const pane = paneRefs.current[targetValue.currentDestination];
-    if (pane !== undefined) requestPaneDestinationFocus(pane);
-  }, [directive.shouldAutoFocusCurrentDestination, targetValue.currentDestination]);
 
   const excludedBounds: LayoutBounds[] = directive.excludedBounds.map((bound) => ({
     left: bound.left - geometry.viewportLeft,
@@ -568,130 +456,36 @@ export function ThreePaneScaffold({
     );
 
   const rawTransitionFrame = transitionActive
-    ? calculateTransitionFrameAt(activeScaffoldState.progressFraction)
+    ? calculateTransitionFrameAt(reducedMotion ? 1 : stateFrame.progressFraction)
     : undefined;
   const currentTransitionSnapshot: ThreePaneScaffoldTransitionSnapshot | undefined =
     transitionActive
       ? {
           layout: transitionLayout,
-          progressFraction: activeScaffoldState.progressFraction,
-          runningTimeline:
-            activeScaffoldState instanceof MutableThreePaneScaffoldState
-              ? activeScaffoldState.defaultAnimationTimeline
-              : undefined,
+          progressFraction: stateFrame.progressFraction,
+          runningTimeline: publishedState?.runningTimeline,
         }
       : undefined;
-  const animationPlayTimeMs =
-    activeScaffoldState instanceof MutableThreePaneScaffoldState
-      ? activeScaffoldState.animationPlayTimeMs
-      : transitionActive
-        ? calculateThreePaneScaffoldTransitionDurationWithSpecs(
-            transitionLayout,
-            paneTransitions,
-          ) * activeScaffoldState.progressFraction
-        : 0;
+  const animationPlayTimeMs = publishedState?.animationPlayTimeMs ?? (
+    transitionActive
+      ? calculateThreePaneScaffoldTransitionDurationWithSpecs(
+          transitionLayout,
+          paneTransitions,
+        ) * stateFrame.progressFraction
+      : 0
+  );
   const initialValueAnimationsClearRevision =
-    activeScaffoldState instanceof MutableThreePaneScaffoldState
-      ? activeScaffoldState.initialValueAnimationsClearRevision
-      : null;
+    publishedState?.initialValueAnimationsClearRevision ?? null;
 
-  if (initialValueAnimationsClearRevision === null) {
-    previousInitialValueAnimationsClearRevisionRef.current = null;
-  } else {
-    const previousClearRevision = previousInitialValueAnimationsClearRevisionRef.current;
-    if (
-      previousClearRevision !== null &&
-      previousClearRevision !== initialValueAnimationsClearRevision
-    ) {
-      previousTargetValueRef.current = null;
-      previousTransitionSnapshotRef.current = undefined;
-      previousAnimationPlayTimeMsRef.current = 0;
-      renderedTransitionFrameRef.current = undefined;
-      visibilityInterruptionRef.current = undefined;
-      retargetTargetValueRef.current = null;
-    }
-    previousInitialValueAnimationsClearRevisionRef.current =
-      initialValueAnimationsClearRevision;
-  }
-
-  let transitionFrame = rawTransitionFrame;
-
-  if (transitionActive && rawTransitionFrame !== undefined) {
-    const previousTargetValue = previousTargetValueRef.current;
-    const previousSnapshot = previousTransitionSnapshotRef.current;
-    if (
-      previousTargetValue !== null &&
-      !threePaneScaffoldValuesEqual(previousTargetValue, targetValue) &&
-      previousSnapshot !== undefined &&
-      renderedTransitionFrameRef.current !== undefined
-    ) {
-      visibilityInterruptionRef.current = createThreePaneScaffoldVisibilityInterruption({
-        renderedFrame: renderedTransitionFrameRef.current,
-        previousSnapshot,
-        destinationLayout: transitionLayout,
-        previousInterruption:
-          visibilityInterruptionRef.current === undefined
-            ? undefined
-            : {
-                interruption: visibilityInterruptionRef.current,
-                elapsedMs: previousAnimationPlayTimeMsRef.current,
-              },
-      });
-      retargetTargetValueRef.current = targetValue;
-    }
-
-    if (
-      visibilityInterruptionRef.current === undefined &&
-      previousTargetValue !== null &&
-      threePaneScaffoldValuesEqual(previousTargetValue, targetValue) &&
-      previousSnapshot !== undefined &&
-      renderedTransitionFrameRef.current !== undefined
-    ) {
-      const remeasureSource = createThreePaneScaffoldSeekingRemeasureSource(previousSnapshot);
-      const remeasured = updateThreePaneScaffoldVisibilityInterruptionLayout({
-        interruption: remeasureSource,
-        renderedFrame: renderedTransitionFrameRef.current,
-        destinationLayout: transitionLayout,
-        elapsedMs: animationPlayTimeMs,
-        progressFraction: activeScaffoldState.progressFraction,
-      });
-      if (remeasured !== remeasureSource) {
-        visibilityInterruptionRef.current = remeasured;
-        retargetTargetValueRef.current = targetValue;
-      }
-    }
-
-    const activeInterruption = visibilityInterruptionRef.current;
-    const renderedFrame = renderedTransitionFrameRef.current;
-    if (
-      activeInterruption !== undefined &&
-      renderedFrame !== undefined &&
-      retargetTargetValueRef.current !== null &&
-      threePaneScaffoldValuesEqual(retargetTargetValueRef.current, targetValue)
-    ) {
-      const updatedInterruption = updateThreePaneScaffoldVisibilityInterruptionLayout({
-        interruption: activeInterruption,
-        renderedFrame,
-        destinationLayout: transitionLayout,
-        elapsedMs: animationPlayTimeMs,
-        progressFraction: activeScaffoldState.progressFraction,
-      });
-      visibilityInterruptionRef.current = updatedInterruption;
-      transitionFrame = sampleThreePaneScaffoldVisibilityInterruption(
-        updatedInterruption,
-        animationPlayTimeMs,
-        activeScaffoldState.progressFraction,
-      );
-    }
-  } else {
-    visibilityInterruptionRef.current = undefined;
-    retargetTargetValueRef.current = null;
-  }
-
-  previousTargetValueRef.current = targetValue;
-  previousTransitionSnapshotRef.current = currentTransitionSnapshot;
-  previousAnimationPlayTimeMsRef.current = animationPlayTimeMs;
-  renderedTransitionFrameRef.current = transitionFrame;
+  const candidateFrame = deriveThreePaneScaffoldRenderFrame(
+    committedFrameRef.current,
+    targetValue,
+    currentTransitionSnapshot,
+    rawTransitionFrame,
+    animationPlayTimeMs,
+    initialValueAnimationsClearRevision,
+  );
+  const transitionFrame = reducedMotion ? rawTransitionFrame : candidateFrame.renderedFrame;
 
   const expansionLayout = expansionState.getLayoutState(geometry.width, geometry.direction);
   const transitionScrimBlocks =
@@ -744,14 +538,14 @@ export function ThreePaneScaffold({
   const targetDragHandleOffset =
     targetDragHandlePlacement?.centerX ?? measuredDragHandleOffset;
 
-  dragHandleFadeOffsetsRef.current = updatePaneExpansionDragHandleFadeOffsets(
+  const dragHandleFadeOffsets = updatePaneExpansionDragHandleFadeOffsets(
     dragHandleFadeOffsetsRef.current,
     targetDragHandleOffset,
   );
   const {
     originalOffsetX: dragHandleOriginalOffset,
     targetOffsetX: trackedDragHandleTargetOffset,
-  } = dragHandleFadeOffsetsRef.current;
+  } = dragHandleFadeOffsets;
   const showDragHandle =
     hasPaneExpansionDragHandle &&
     trackedDragHandleTargetOffset !== PaneExpansionUnspecified;
@@ -762,7 +556,7 @@ export function ThreePaneScaffold({
       ? calculatePaneExpansionDragHandleFadeFrame({
           currentOffsetX: dragHandleOriginalOffset,
           targetOffsetX: trackedDragHandleTargetOffset,
-          progressFraction: activeScaffoldState.progressFraction,
+          progressFraction: stateFrame.progressFraction,
         })
       : undefined;
   const dragHandleOffset =
@@ -781,6 +575,133 @@ export function ThreePaneScaffold({
           minTouchTargetSize: paneExpansionDragHandleMinTouchTargetSize,
         })
       : undefined;
+
+  useLayoutEffect(() => {
+    committedFrameRef.current = candidateFrame;
+    dragHandleFadeOffsetsRef.current = dragHandleFadeOffsets;
+  });
+
+  useLayoutEffect(() => {
+    if (transitionSource === undefined || geometry.width <= 0) {
+      return;
+    }
+    return transitionSource.attach(
+      transitionOwnerRef.current,
+      (from, to, operation) => {
+        if (reducedMotion) return 0;
+        const committedFrame = committedFrameRef.current;
+        const localExcludedBounds: LayoutBounds[] = directive.excludedBounds.map((bound) => ({
+          left: bound.left - geometry.viewportLeft,
+          top: bound.top - geometry.viewportTop,
+          right: bound.right - geometry.viewportLeft,
+          bottom: bound.bottom - geometry.viewportTop,
+        }));
+        const destinationLayout: ThreePaneScaffoldTransitionLayoutOptions = {
+          width: geometry.width,
+          height: geometry.height,
+          directive,
+          currentValue: from,
+          targetValue: to,
+          paneOrder,
+          direction: geometry.direction,
+          excludedBounds: localExcludedBounds,
+          preferredWidths,
+          preferredHeights,
+          paneMargins,
+          paneExpansionState: expansionState,
+          paneAvailability: {
+            primary: primaryPaneAvailable,
+            secondary: secondaryPaneAvailable,
+            tertiary: tertiaryPaneAvailable,
+          },
+        };
+        const renderedClearRevision = committedFrame.initialValueAnimationsClearRevision;
+        if (
+          renderedClearRevision !== null &&
+          operation.initialValueAnimationsClearRevision !== renderedClearRevision
+        ) {
+          return calculateThreePaneScaffoldTransitionDurationWithSpecs(
+            destinationLayout,
+            paneTransitions,
+          );
+        }
+        const activeInterruption = committedFrame.visibilityInterruption;
+        if (
+          activeInterruption !== undefined &&
+          committedFrame.retargetTargetValue !== null &&
+          threePaneScaffoldValuesEqual(committedFrame.retargetTargetValue, to) &&
+          threePaneScaffoldValuesEqual(operation.currentState, from) &&
+          threePaneScaffoldValuesEqual(operation.targetState, to)
+        ) {
+          return calculateThreePaneScaffoldVisibilityInterruptionDurationMs(
+            activeInterruption,
+            operation.animationPlayTimeMs,
+          );
+        }
+        const previousSnapshot = committedFrame.transitionSnapshot;
+        const renderedFrame = committedFrame.renderedFrame;
+        if (
+          previousSnapshot !== undefined &&
+          renderedFrame !== undefined &&
+          threePaneScaffoldValuesEqual(previousSnapshot.layout.targetValue, from) &&
+          !threePaneScaffoldValuesEqual(from, to)
+        ) {
+          return createThreePaneScaffoldVisibilityInterruption({
+            renderedFrame,
+            previousSnapshot,
+            destinationLayout,
+            previousInterruption:
+              committedFrame.visibilityInterruption === undefined
+                ? undefined
+                : {
+                    interruption: committedFrame.visibilityInterruption,
+                    elapsedMs: committedFrame.animationPlayTimeMs,
+                  },
+          }).durationMs;
+        }
+        return calculateThreePaneScaffoldTransitionDurationWithSpecs(
+          destinationLayout,
+          paneTransitions,
+        );
+      },
+    );
+  }, [
+    reducedMotion,
+    transitionSource,
+    geometry.width,
+    geometry.height,
+    geometry.viewportLeft,
+    geometry.viewportTop,
+    geometry.direction,
+    directive,
+    paneOrder,
+    preferredWidths,
+    preferredHeights,
+    paneMargins,
+    paneTransitions,
+    expansionState,
+    expansionRevision,
+    resizeRevision,
+    primaryPaneAvailable,
+    secondaryPaneAvailable,
+    tertiaryPaneAvailable,
+  ]);
+
+  useLayoutEffect(() => {
+    if (value === undefined || internalScaffoldStateRef.current === null) return;
+    void internalScaffoldStateRef.current.animateTo(value);
+  }, [geometry.width, value]);
+
+  useLayoutEffect(() => {
+    if (
+      !directive.shouldAutoFocusCurrentDestination ||
+      targetValue.currentDestination === undefined
+    ) {
+      return;
+    }
+    const pane = paneRefs.current[targetValue.currentDestination];
+    if (pane !== undefined) requestPaneDestinationFocus(pane);
+  }, [directive.shouldAutoFocusCurrentDestination, targetValue.currentDestination]);
 
   useLayoutEffect(() => {
     if (expansionState.isDraggingOrSettling) return;
@@ -966,13 +887,13 @@ export function ThreePaneScaffold({
 
   const dragHandleAriaState = getPaneExpansionHandleAriaState(
     expansionState,
-    paneExpansionHandleAriaStrings,
+    { ...messages.paneExpansion, ...paneExpansionHandleAriaStrings },
   );
   const dragHandleAriaDescription =
     [dragHandleAriaState.valueText, dragHandleAriaState.description]
       .filter((value): value is string => value !== undefined)
       .join('. ') || undefined;
-  const predictiveBackScale = usePredictiveBackScale(activeScaffoldState);
+  const predictiveBackScale = usePredictiveBackScale(stateFrame, activeScaffoldState, reducedMotion);
 
   return (
     <div
@@ -1049,7 +970,7 @@ export function ThreePaneScaffold({
               ? undefined
               : getDragToResizeHandleAriaState(
                   paneResizeState,
-                  levitatedPaneDragHandleAriaStrings,
+                  { ...messages.paneResize, ...levitatedPaneDragHandleAriaStrings },
                 );
           const paneResizeActionLabel =
             levitatedPaneDragHandleAriaLabel ?? paneResizeAriaState?.actionDescription;

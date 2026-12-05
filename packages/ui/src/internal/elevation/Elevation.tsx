@@ -11,6 +11,7 @@ import {
 } from './interaction';
 import type { ElevationLevel } from './tokens';
 import './elevation.css';
+import { usePrefersReducedMotion } from '../motion/usePrefersReducedMotion';
 
 type ElevationStyle = CSSProperties & Record<`--${string}`, string | number>;
 
@@ -50,6 +51,7 @@ export function Elevation({
   style,
   ...props
 }: ElevationProps) {
+  const reducedMotion = usePrefersReducedMotion();
   const isInteractive = levels !== undefined;
   const interaction = isInteractive
     ? resolveElevationInteraction(state)
@@ -72,7 +74,7 @@ export function Elevation({
     ...(shadowColor === undefined
       ? {}
       : { '--_elevation-shadow-color': shadowColor }),
-    ...(transition === undefined ? {} : { transition }),
+    ...(transition === undefined ? {} : { transition: reducedMotion ? 'none' : transition }),
     ...style,
   };
 

@@ -1,6 +1,5 @@
 import '@m3-ui/tokens/theme.css';
 import {
-  createContext,
   useContext,
   useMemo,
   useState,
@@ -8,20 +7,28 @@ import {
   type HTMLAttributes,
   type PropsWithChildren,
 } from 'react';
-import { UNSAFE_PortalProvider } from 'react-aria';
+import { UNSAFE_PortalProvider, useIsSSR } from 'react-aria';
 import { createPortal } from 'react-dom';
 import { getBaselineColorScheme } from './baseline';
 import { schemeToCssVariables } from './cssVariables';
 import { createDynamicColorScheme } from './dynamic';
-import type { ColorScheme, ThemeMode } from './types';
+import { ThemeContext, type RippleFocusIndication } from './ThemeContext';
+import type { ThemeMode } from './types';
+import { UIProviderPresenceContext, useUI } from '../provider/UIContext';
+import { getMotionStyle } from '../provider/motion';
+import { usePrefersReducedMotion } from '../internal/motion/usePrefersReducedMotion';
+
+export {
+  useTheme,
+  type RippleFocusIndication,
+  type ThemeContextValue,
+} from './ThemeContext';
 
 const defaultFontStylesheet =
   'https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap';
 
 export type ThemeStyle = CSSProperties &
   Record<`--${string}`, string | number | undefined>;
-
-export type RippleFocusIndication = 'opacity' | 'inset-ring';
 
 export interface ThemeProviderProps
   extends PropsWithChildren<
@@ -46,16 +53,6 @@ export interface ThemeProviderProps
   style?: ThemeStyle;
 }
 
-export interface ThemeContextValue {
-  mode: ThemeMode;
-  sourceColor?: string;
-  contrastLevel: number;
-  rippleFocus: RippleFocusIndication;
-  scheme: ColorScheme;
-}
-
-const ThemeContext = createContext<ThemeContextValue | null>(null);
-
 export function ThemeProvider({
   mode = 'light',
   sourceColor,
@@ -66,6 +63,13 @@ export function ThemeProvider({
   style,
   ...props
 }: ThemeProviderProps) {
+  const { locale, direction } = useUI();
+  const hasUIProvider = useContext(UIProviderPresenceContext);
+  const scopeLocale = hasUIProvider ? locale : undefined;
+  const scopeDirection = hasUIProvider ? direction : undefined;
+  const reducedMotion = usePrefersReducedMotion();
+  // Match the server tree during hydration; React Aria unlocks portals after it.
+  const isSSR = useIsSSR();
   const scheme = useMemo(
     () =>
       sourceColor
@@ -76,10 +80,11 @@ export function ThemeProvider({
 
   const themeStyle = useMemo<ThemeStyle>(
     () => ({
+      ...getMotionStyle(reducedMotion),
       ...(sourceColor ? schemeToCssVariables(scheme) : {}),
       ...style,
     }),
-    [sourceColor, scheme, style],
+    [sourceColor, scheme, style, reducedMotion],
   );
 
   const value = useMemo(
@@ -101,14 +106,25 @@ export function ThemeProvider({
           precedence="m3-font"
           rel="stylesheet"
         />
-        <div {...props} data-m3-theme="" data-theme={mode} style={themeStyle}>
+        <div
+          lang={scopeLocale}
+          dir={scopeDirection}
+          {...props}
+          data-m3-theme=""
+          data-theme={mode}
+          data-m3-motion={reducedMotion ? 'reduced' : 'full'}
+          style={themeStyle}
+        >
           {children}
         </div>
-        {externalPortalContainer !== undefined || typeof document === 'undefined'
+        {externalPortalContainer !== undefined || isSSR
           ? null
           : createPortal(
               <div
                 ref={setInternalPortalContainer}
+                lang={props.lang ?? scopeLocale}
+                dir={props.dir ?? scopeDirection}
+                data-m3-motion={reducedMotion ? 'reduced' : 'full'}
                 data-m3-theme=""
                 data-m3-theme-portal=""
                 data-theme={mode}
@@ -119,12 +135,4 @@ export function ThemeProvider({
       </UNSAFE_PortalProvider>
     </ThemeContext.Provider>
   );
-}
-
-export function useTheme(): ThemeContextValue {
-  const context = useContext(ThemeContext);
-  if (!context) {
-    throw new Error('useTheme must be used within a ThemeProvider');
-  }
-  return context;
 }

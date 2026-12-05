@@ -9,15 +9,18 @@ import {
   type KeyboardEvent,
   type PointerEvent as ReactPointerEvent,
   type RefObject,
+  type ReactNode,
 } from 'react';
 import {
+  I18nProvider,
   Radio as AriaRadio,
   RadioGroup as AriaRadioGroup,
 } from 'react-aria-components';
-import { TextButton } from '../Button';
+import { useUI } from '../../provider/UIContext';
 import { ScrollField } from '../ScrollField';
 import { Ripple, useRipple } from '../../internal/ripple';
 import { getTimePickerStyle, timePickerRuntime } from './TimePicker.defaults';
+import { PeriodLabel } from './PeriodLabel';
 import {
   hour12,
   normalizeTime,
@@ -33,6 +36,8 @@ import {
 import './time-picker.css';
 
 interface SharedProps extends Omit<HTMLAttributes<HTMLDivElement>, 'defaultValue' | 'onChange'> {
+  /** Inherits UIProvider/React Aria locale; raw input drafts remain ASCII digits. */
+  locale?: string;
   value?: TimeOfDay;
   defaultValue?: TimeOfDay;
   onChange?: (value: TimeOfDay) => void;
@@ -55,7 +60,10 @@ export interface TimeInputProps extends SharedProps {
   onDraftValueChange?: (value: TimeInputDraftValue) => void;
 }
 
-export interface TimeScrollProps extends Omit<SharedProps, 'variant'> {}
+export interface TimeScrollProps extends Omit<SharedProps, 'variant'> {
+  /** Optional mode control. Supplying it uses the uncontained 136px fields and 60px item pitch. */
+  toggle?: ReactNode;
+}
 
 type TimeStateProps = Pick<SharedProps, 'value' | 'defaultValue' | 'onChange'>;
 type DialTrackStyle = CSSProperties & {
@@ -115,6 +123,33 @@ function useResolvedLayout(
   return resolved;
 }
 
+function useTimeFormat() {
+  const { locale, direction, messages } = useUI();
+  return useMemo(() => {
+    const number = new Intl.NumberFormat(locale, {
+      minimumIntegerDigits: 2,
+      useGrouping: false,
+    });
+    const hour = new Intl.DateTimeFormat(locale, {
+      hour: 'numeric',
+      hour12: true,
+      timeZone: 'UTC',
+    });
+    return {
+      direction,
+      text: messages.timePicker,
+      number: (value: number) => number.format(value),
+      period: (value: TimePickerPeriod) => hour
+        .formatToParts(new Date(Date.UTC(2000, 0, 1, value === 'am' ? 1 : 13)))
+        .find((part) => part.type === 'dayPeriod')?.value ?? value.toUpperCase(),
+      unit: (value: number, unit: 'hour' | 'minute') => new Intl.NumberFormat(locale, {
+        style: 'unit', unit, unitDisplay: 'long', minimumIntegerDigits: 2,
+      }).format(value),
+      hour: (value: number) => hour.format(new Date(Date.UTC(2000, 0, 1, value))),
+    };
+  }, [locale, direction, messages.timePicker]);
+}
+
 function selectorValue(value: TimeOfDay, selection: TimePickerSelection, is24: boolean) {
   return selection === 'minute' ? value.minute : is24 ? value.hour : hour12(value.hour);
 }
@@ -150,6 +185,7 @@ function Dial({
   disabled?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const format = useTimeFormat();
   const labels =
     selection === 'minute'
       ? Array.from({ length: 12 }, (_, i) => i * 5)
@@ -221,7 +257,7 @@ function Dial({
       className="time-picker__dial"
       role="slider"
       tabIndex={disabled ? -1 : 0}
-      aria-label={selection === 'hour' ? 'Hour dial' : 'Minute dial'}
+      aria-label={selection === 'hour' ? format.text.hourDial : format.text.minuteDial}
       aria-valuemin={selection === 'hour' ? (is24Hour ? 0 : 1) : 0}
       aria-valuemax={selection === 'hour' ? (is24Hour ? 23 : 12) : 59}
       aria-valuenow={current}
@@ -265,11 +301,41 @@ function Dial({
             data-selected={label === current || undefined}
             style={labelStyle}
           >
-            {String(label).padStart(2, '0')}
+            {format.number(label)}
           </span>
         );
       })}
     </div>
+  );
+}
+
+function TimeSelectorRadio({
+  field,
+  label,
+  children,
+}: {
+  field: TimePickerSelection;
+  label: string;
+  children: string;
+}) {
+  const ripple = useRipple({ origin: 'center' });
+  return (
+    <AriaRadio
+      {...ripple.getPressProps()}
+      value={field}
+      aria-label={`${label}: ${children}`}
+      className="time-picker__time-selector"
+    >
+      {(state) => (
+        <>
+          <Ripple
+            controller={ripple}
+            state={{ isFocusVisible: state.isFocusVisible, isHovered: state.isHovered }}
+          />
+          <span className="time-picker__time-label">{children}</span>
+        </>
+      )}
+    </AriaRadio>
   );
 }
 
@@ -280,6 +346,7 @@ function PeriodRadio({
   period: TimePickerPeriod;
   disabled?: boolean;
 }) {
+  const format = useTimeFormat();
   const ripple = useRipple({ origin: 'center' });
   const ripplePressProps = ripple.getPressProps();
 
@@ -299,7 +366,7 @@ function PeriodRadio({
               isHovered: renderProps.isHovered,
             }}
           />
-          <span className="time-picker__period-label">{period.toUpperCase()}</span>
+          <PeriodLabel>{format.period(period)}</PeriodLabel>
         </>
       )}
     </AriaRadio>
@@ -317,6 +384,7 @@ function PeriodSelector({
   disabled?: boolean;
   orientation?: 'horizontal' | 'vertical';
 }) {
+  const format = useTimeFormat();
   const selected = periodForHour(value.hour);
   const setPeriod = (period: string) => {
     if (period !== 'am' && period !== 'pm') return;
@@ -326,7 +394,7 @@ function PeriodSelector({
   return (
     <AriaRadioGroup
       className="time-picker__period"
-      aria-label="AM or PM"
+      aria-label={format.text.period}
       value={selected}
       isDisabled={disabled}
       orientation={orientation}
@@ -339,7 +407,12 @@ function PeriodSelector({
   );
 }
 
-export function TimePicker({
+export function TimePicker({ locale, ...props }: TimePickerProps) {
+  const inheritedLocale = useUI().locale;
+  return <I18nProvider locale={locale ?? inheritedLocale}><TimePickerContent {...props} /></I18nProvider>;
+}
+
+function TimePickerContent({
   layout = 'auto',
   variant = 'standard',
   is24Hour = false,
@@ -353,7 +426,8 @@ export function TimePicker({
   className,
   style,
   ...domProps
-}: TimePickerProps) {
+}: Omit<TimePickerProps, 'locale'>) {
+  const format = useTimeFormat();
   const rootRef = useRef<HTMLDivElement>(null);
   const resolvedLayout = useResolvedLayout(layout, rootRef);
   const [value, setValue] = useTime({ value: controlled, defaultValue, onChange });
@@ -366,6 +440,7 @@ export function TimePicker({
 
   return (
     <div
+      dir={format.direction}
       {...domProps}
       ref={rootRef}
       className={cx('time-picker', className)}
@@ -376,25 +451,24 @@ export function TimePicker({
       style={{ ...getTimePickerStyle(), ...style }}
     >
       <div className="time-picker__selectors">
-        <TextButton
+        <AriaRadioGroup
+          className="time-picker__time-selection"
+          aria-label={format.text.selectField}
+          orientation="horizontal"
+          value={active}
           isDisabled={disabled}
-          aria-pressed={active === 'hour'}
-          className="time-picker__time-selector"
-          data-selected={active === 'hour' || undefined}
-          onPress={() => setSelection('hour')}
+          onChange={(field) => {
+            if (field === 'hour' || field === 'minute') setSelection(field);
+          }}
         >
-          {String(is24Hour ? value.hour : hour12(value.hour)).padStart(2, '0')}
-        </TextButton>
-        <span className="time-picker__separator">:</span>
-        <TextButton
-          isDisabled={disabled}
-          aria-pressed={active === 'minute'}
-          className="time-picker__time-selector"
-          data-selected={active === 'minute' || undefined}
-          onPress={() => setSelection('minute')}
-        >
-          {String(value.minute).padStart(2, '0')}
-        </TextButton>
+          <TimeSelectorRadio field="hour" label={format.text.hour}>
+            {format.number(is24Hour ? value.hour : hour12(value.hour))}
+          </TimeSelectorRadio>
+          <span className="time-picker__separator" aria-hidden="true">:</span>
+          <TimeSelectorRadio field="minute" label={format.text.minute}>
+            {format.number(value.minute)}
+          </TimeSelectorRadio>
+        </AriaRadioGroup>
         {!is24Hour ? (
           <PeriodSelector
             value={value}
@@ -427,7 +501,13 @@ function scrollHourIndex(value: TimeOfDay, is24Hour: boolean) {
   return is24Hour ? value.hour : hour12(value.hour) - 1;
 }
 
-export function TimeScroll({
+export function TimeScroll({ locale, ...props }: TimeScrollProps) {
+  const inheritedLocale = useUI().locale;
+  return <I18nProvider locale={locale ?? inheritedLocale}><TimeScrollContent {...props} /></I18nProvider>;
+}
+
+function TimeScrollContent({
+  toggle,
   is24Hour = false,
   disabled,
   value: controlled,
@@ -436,16 +516,19 @@ export function TimeScroll({
   className,
   style,
   ...domProps
-}: TimeScrollProps) {
+}: Omit<TimeScrollProps, 'locale'>) {
+  const format = useTimeFormat();
   const [value, setValue] = useTime({ value: controlled, defaultValue, onChange });
-  const period = periodForHour(value.hour);
+  const hasToggle = toggle != null && toggle !== false;
   const hourIndex = scrollHourIndex(value, is24Hour);
   const displayHour = is24Hour ? value.hour : hour12(value.hour);
 
   return (
     <div
+      dir={format.direction}
       {...domProps}
       className={cx('time-scroll', className)}
+      data-uncontained={hasToggle || undefined}
       data-24-hour={is24Hour || undefined}
       data-variant="vibrant"
       style={{ ...getTimePickerStyle(), ...style }}
@@ -453,20 +536,20 @@ export function TimeScroll({
       <div className="time-scroll__fields">
         <ScrollField
           className="time-scroll__field time-scroll__field--hour"
-          aria-label="Hour"
+          aria-label={format.text.hour}
           aria-valuetext={
             is24Hour
-              ? `${String(displayHour).padStart(2, '0')} hours`
-              : `${displayHour} ${period.toUpperCase()}`
+              ? format.unit(displayHour, 'hour')
+              : format.hour(value.hour)
           }
           itemCount={is24Hour ? 24 : 12}
           selectedIndex={hourIndex}
           isDisabled={disabled}
           getItemText={(index) =>
-            String(is24Hour ? index : index + 1).padStart(2, '0')
+            format.number(is24Hour ? index : index + 1)
           }
           renderItem={(index) =>
-            String(is24Hour ? index : index + 1).padStart(2, '0')
+            format.number(is24Hour ? index : index + 1)
           }
           onSelectionChange={(index) => {
             const nextHour = is24Hour
@@ -478,17 +561,22 @@ export function TimeScroll({
         <span className="time-scroll__separator" aria-hidden="true">:</span>
         <ScrollField
           className="time-scroll__field time-scroll__field--minute"
-          aria-label="Minute"
-          aria-valuetext={`${String(value.minute).padStart(2, '0')} minutes`}
+          aria-label={format.text.minute}
+          aria-valuetext={format.unit(value.minute, 'minute')}
           itemCount={60}
           selectedIndex={value.minute}
           isDisabled={disabled}
-          getItemText={(index) => String(index).padStart(2, '0')}
-          renderItem={(index) => String(index).padStart(2, '0')}
+          getItemText={(index) => format.number(index)}
+          renderItem={(index) => format.number(index)}
           onSelectionChange={(minute) => setValue({ ...value, minute })}
         />
       </div>
-      {!is24Hour ? (
+      {hasToggle ? (
+        <div className="time-scroll__side-controls">
+          {!is24Hour ? <PeriodSelector value={value} setValue={setValue} disabled={disabled} /> : null}
+          <div className="time-scroll__toggle" inert={disabled || undefined} aria-disabled={disabled || undefined}>{toggle}</div>
+        </div>
+      ) : !is24Hour ? (
         <PeriodSelector value={value} setValue={setValue} disabled={disabled} />
       ) : null}
     </div>
@@ -525,7 +613,12 @@ function commitInput(
   return true;
 }
 
-export function TimeInput({
+export function TimeInput({ locale, ...props }: TimeInputProps) {
+  const inheritedLocale = useUI().locale;
+  return <I18nProvider locale={locale ?? inheritedLocale}><TimeInputContent {...props} /></I18nProvider>;
+}
+
+function TimeInputContent({
   variant = 'standard',
   is24Hour = false,
   disabled,
@@ -538,7 +631,8 @@ export function TimeInput({
   className,
   style,
   ...domProps
-}: TimeInputProps) {
+}: Omit<TimeInputProps, 'locale'>) {
+  const format = useTimeFormat();
   const [value, setValue] = useTime({ value: controlled, defaultValue, onChange });
   const formattedDraft = timeDraftValue(value, is24Hour);
   const [innerDraft, setInnerDraft] = useState<TimeInputDraftValue>(() =>
@@ -560,15 +654,15 @@ export function TimeInput({
     if (controlledDraft !== undefined) return;
     setInnerDraft((current) => ({
       hour:
-        document.activeElement === hourRef.current
+        document.activeElement === hourRef.current || !inputValid(current.hour, 'hour', is24Hour)
           ? current.hour
           : formattedDraft.hour,
       minute:
-        document.activeElement === minuteRef.current
+        document.activeElement === minuteRef.current || !inputValid(current.minute, 'minute', is24Hour)
           ? current.minute
           : formattedDraft.minute,
     }));
-  }, [controlledDraft, formattedDraft.hour, formattedDraft.minute]);
+  }, [controlledDraft, formattedDraft.hour, formattedDraft.minute, is24Hour]);
 
   const field = (
     kind: 'hour' | 'minute',
@@ -583,9 +677,14 @@ export function TimeInput({
         pattern="[0-9]*"
         maxLength={2}
         value={draftText}
-        aria-label={kind === 'hour' ? 'Hour' : 'Minute'}
+        aria-label={kind === 'hour' ? format.text.hour : format.text.minute}
         aria-invalid={(draftText !== '' && !inputValid(draftText, kind, is24Hour)) || undefined}
         onFocus={(event) => event.currentTarget.select()}
+        onBlur={() => {
+          if (controlledDraft === undefined && inputValid(draftText, kind, is24Hour)) {
+            setInnerDraft((current) => ({ ...current, [kind]: formattedDraft[kind] }));
+          }
+        }}
         onChange={(event) => {
           const raw = event.target.value.replace(/\D/g, '').slice(0, 2);
           const nextDraft = { ...draft, [kind]: raw };
@@ -604,6 +703,7 @@ export function TimeInput({
 
   return (
     <div
+      dir={format.direction}
       {...domProps}
       className={cx('time-input', className)}
       data-variant={variant}

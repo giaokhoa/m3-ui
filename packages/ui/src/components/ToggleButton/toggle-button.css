@@ -1,9 +1,8 @@
 .toggle-button {
-  transition:
-    border-radius var(--_toggle-button-effects-duration) var(--_toggle-button-effects-easing),
+  transition: var(--m3-motion-transition, border-radius var(--_toggle-button-effects-duration) var(--_toggle-button-effects-easing),
     background-color var(--_toggle-button-effects-duration) var(--_toggle-button-effects-easing),
     color var(--_toggle-button-effects-duration) var(--_toggle-button-effects-easing),
-    border-color var(--_toggle-button-effects-duration) var(--_toggle-button-effects-easing);
+    border-color var(--_toggle-button-effects-duration) var(--_toggle-button-effects-easing));
 }
 
 .toggle-button[data-focus-visible] {
@@ -16,12 +15,6 @@
   transition: none;
 }
 
-[dir='rtl'] .toggle-button .button__content {
+.toggle-button .button__content:dir(rtl) {
   direction: rtl;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .toggle-button {
-    transition: none !important;
-  }
 }

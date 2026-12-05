@@ -19,7 +19,9 @@
     "clean": "turbo run clean",
     "test:docs-browser": "turbo run test:docs-browser --filter=@m3-ui/storybook",
     "test:visual": "turbo run test:visual --filter=@m3-ui/storybook",
-    "test:turbo-policy": "node scripts/turbo-policy-check.mjs"
+    "test:turbo-policy": "node scripts/turbo-policy-check.mjs && node --test scripts/turbo-inputs.node-tests.mjs",
+    "test:hydration-browser": "turbo run test:hydration-browser --filter=@m3-ui/storybook",
+    "test:package-browser": "node scripts/package-consumer-smoke.mjs --browser"
   },
   "devDependencies": {
     "turbo": "^2.10.12",

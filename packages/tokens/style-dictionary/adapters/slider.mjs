@@ -64,6 +64,9 @@ export function createSliderCss(context) {
     line('--_slider-pressed-thumb-track-gap', thumbTrackGap(pressedHandleWidth)),
     line('--_slider-disabled-thumb-track-gap', thumbTrackGap(disabledHandleWidth)),
     line('--_slider-handle-color', get('component.slider.handleColor')),
+    line('--_slider-track-icon-color', get('component.slider.webCurrent.trackIconColor')),
+    line('--_slider-active-track-icon-color', get('component.slider.webCurrent.activeTrackIconColor')),
+    line('--_slider-track-icon-padding', get('component.slider.webCurrent.trackIconHorizontalPadding')),
     line('--_slider-active-track-color', get('component.slider.activeTrackColor')),
     line('--_slider-inactive-track-color', get('component.slider.inactiveTrackColor')),
     line('--_slider-disabled-handle-color', get('component.slider.disabledHandleColor')),
@@ -145,6 +148,9 @@ export function createSliderCss(context) {
       line('--_slider-inactive-track-thickness', get(`${prefix}.inactiveTrackHeight`)),
       line('--_slider-active-outer-radius', get(`${prefix}.activeTrackShapeLeading`)),
       line('--_slider-inactive-outer-radius', get(`${prefix}.inactiveTrackShapeTrailing`)),
+      ...(['medium', 'large', 'xLarge'].includes(size)
+        ? [line('--_slider-track-icon-size', get(`${prefix}.iconSize`))]
+        : []),
       '}',
     ];
   });

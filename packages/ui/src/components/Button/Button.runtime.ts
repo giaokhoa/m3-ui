@@ -87,7 +87,7 @@ export function getButtonStyle(
       : { '--_button-container-radius': normalizeShapeValue(activeShape) }),
     transition:
       options.shapes !== undefined && !state.isDisabled
-        ? buttonShapeTransition
+        ? `var(--m3-motion-transition, ${buttonShapeTransition})`
         : 'none',
   };
 }

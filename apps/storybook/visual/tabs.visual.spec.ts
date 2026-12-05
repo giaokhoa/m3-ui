@@ -48,6 +48,83 @@ test.describe('Material 3 Tabs browser contract', () => {
     expect(motion.duration).not.toBe('0s');
   });
 
+  test('primary indicator follows late font metrics without a container resize', async ({ page }) => {
+    const runtimeErrors: string[] = [];
+    page.on('pageerror', (error) => runtimeErrors.push(error.message));
+    await openStory(page, 'components-tabs--primary-fixed');
+    await page.evaluate(() => document.fonts.ready);
+    const tabs = page.getByTestId('tabs');
+    const track = tabs.locator('.tabs__track');
+    const indicator = tabs.getByTestId('tabs-indicator');
+    const first = tabs.getByRole('tab').first();
+    const content = first.locator('.tabs__content');
+    const originalTrack = await track.boundingBox();
+    const originalContent = await content.boundingBox();
+
+    // Simulate the changed glyph metrics of a font that resolves after mount.
+    // The fixed tab track keeps the same width, so its observer cannot detect this.
+    await page.addStyleTag({ content: '.tabs__label { font: 700 28px/20px monospace; }' });
+    expectClose((await track.boundingBox())?.width, originalTrack!.width);
+    expect((await content.boundingBox())!.width).toBeGreaterThan(originalContent!.width + 20);
+    await expect.poll(async () => {
+      const source = await content.boundingBox();
+      const marker = await indicator.boundingBox();
+      return Math.max(Math.abs(source!.width - marker!.width), Math.abs(source!.x - marker!.x));
+    }).toBeLessThan(0.8);
+
+    // The observer must follow the newly selected tab, including later metric changes.
+    const second = tabs.getByRole('tab').nth(1);
+    await second.click();
+    await expect(second).toHaveAttribute('aria-selected', 'true');
+    await page.addStyleTag({ content: '.tabs__label { font-size: 18px; }' });
+    await expect.poll(async () => {
+      const source = await second.locator('.tabs__content').boundingBox();
+      const marker = await indicator.boundingBox();
+      return Math.max(Math.abs(source!.width - marker!.width), Math.abs(source!.x - marker!.x));
+    }).toBeLessThan(0.8);
+    expect(runtimeErrors).toEqual([]);
+  });
+
+  test('primary indicator follows caller label updates with the same items and selection', async ({ page }) => {
+    await openStory(page, 'components-tabs--changing-labels');
+    const tabs = page.getByTestId('tabs');
+    const track = tabs.locator('.tabs__track');
+    const selected = tabs.getByRole('tab').first();
+    const content = selected.locator('.tabs__content');
+    const indicator = tabs.getByTestId('tabs-indicator');
+    const originalTrack = await track.boundingBox();
+    const originalContent = await content.boundingBox();
+
+    await page.getByRole('button', { name: 'Show detailed labels' }).click();
+    await expect(selected).toHaveAccessibleName('Latest overview');
+    await expect(selected).toHaveAttribute('aria-selected', 'true');
+    expectClose((await track.boundingBox())?.width, originalTrack!.width);
+    expect((await content.boundingBox())!.width).toBeGreaterThan(originalContent!.width + 20);
+    await expect.poll(async () => {
+      const source = await content.boundingBox();
+      const marker = await indicator.boundingBox();
+      return Math.max(Math.abs(source!.width - marker!.width), Math.abs(source!.x - marker!.x));
+    }).toBeLessThan(0.8);
+  });
+
+  test('primary indicator follows a same-length item reorder without changing selection', async ({ page }) => {
+    await openStory(page, 'components-tabs--changing-labels');
+    const tabs = page.getByTestId('tabs');
+    const selected = tabs.getByRole('tab', { name: 'Overview' });
+    const content = selected.locator('.tabs__content');
+    const indicator = tabs.getByTestId('tabs-indicator');
+    const originalContent = await content.boundingBox();
+
+    await page.getByRole('button', { name: 'Reverse tab order' }).click();
+    await expect(selected).toHaveAttribute('aria-selected', 'true');
+    expect((await content.boundingBox())!.x).toBeGreaterThan(originalContent!.x + 100);
+    await expect.poll(async () => {
+      const source = await content.boundingBox();
+      const marker = await indicator.boundingBox();
+      return Math.max(Math.abs(source!.width - marker!.width), Math.abs(source!.x - marker!.x));
+    }).toBeLessThan(0.8);
+  });
+
   test('secondary indicator fills the selected tab instead of matching content', async ({ page }) => {
     await openStory(page, 'components-tabs--secondary-fixed');
     const tabs = page.getByTestId('tabs');

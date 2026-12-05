@@ -7,8 +7,8 @@
   background: var(--_bottom-app-bar-container-color);
   color: var(--_bottom-app-bar-content-color);
   border-radius: 0;
-  transition: block-size var(--_bottom-app-bar-motion-duration)
-    var(--_bottom-app-bar-motion-easing);
+  transition: var(--m3-motion-transition, block-size var(--_bottom-app-bar-motion-duration)
+    var(--_bottom-app-bar-motion-easing));
 }
 
 .bottom-app-bar__content {
@@ -67,10 +67,4 @@
 
 .bottom-app-bar[data-arrangement='end'] .bottom-app-bar__flexible-content {
   justify-content: flex-end;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bottom-app-bar {
-    transition-duration: 0ms;
-  }
 }

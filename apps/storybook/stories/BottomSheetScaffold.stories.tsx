@@ -3,13 +3,15 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   BottomSheetScaffold,
   Button,
-  SheetState,
   SheetValue,
   Snackbar,
   Surface,
   TopAppBar,
   VerticalDragHandle,
 } from '@m3-ui/ui';
+import {
+  SheetState,
+} from '@m3-ui/ui/advanced';
 
 const meta = {
   title: 'Components/BottomSheetScaffold',

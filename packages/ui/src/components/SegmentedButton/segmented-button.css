@@ -102,8 +102,8 @@
   justify-content: center;
   max-inline-size: 100%;
   transform: translateX(0);
-  transition: transform var(--_segmented-button-content-motion-duration)
-    var(--_segmented-button-content-motion-easing);
+  transition: var(--m3-motion-transition, transform var(--_segmented-button-content-motion-duration)
+    var(--_segmented-button-content-motion-easing));
 }
 
 .segmented-button__content[data-displace] {
@@ -154,13 +154,12 @@
   color: var(--_segmented-button-unselected-icon-color);
   opacity: 1;
   transform: scale(1);
-  transition:
-    opacity var(--_segmented-button-icon-motion-duration)
+  transition: var(--m3-motion-transition, opacity var(--_segmented-button-icon-motion-duration)
       var(--_segmented-button-icon-motion-easing),
     transform var(--_segmented-button-icon-motion-duration)
       var(--_segmented-button-icon-motion-easing),
     color var(--_segmented-button-icon-motion-duration)
-      var(--_segmented-button-icon-motion-easing);
+      var(--_segmented-button-icon-motion-easing));
 }
 
 .segmented-button__icon > svg,
@@ -264,13 +263,6 @@
 
 .segmented-button__surface[data-disabled] .segmented-button__icon {
   color: var(--_segmented-button-disabled-icon-color);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .segmented-button__content,
-  .segmented-button__icon {
-    transition-duration: 0s;
-  }
 }
 
 @media (forced-colors: active) {

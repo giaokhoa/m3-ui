@@ -110,7 +110,7 @@
   background: var(--_short-navigation-bar-indicator-color);
   opacity: 0;
   transform: scaleX(0);
-  transition: transform 200ms ease, opacity 200ms ease;
+  transition: var(--m3-motion-transition, transform 200ms ease, opacity 200ms ease);
 }
 
 .short-navigation-bar-item[data-selected] .short-navigation-bar-item__indicator {
@@ -156,10 +156,4 @@
   letter-spacing: var(--_short-navigation-bar-label-letter-spacing);
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .short-navigation-bar-item__indicator {
-    transition-duration: 0ms;
-  }
 }

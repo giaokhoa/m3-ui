@@ -32,7 +32,7 @@
   "consumer": {
     "runtime": "browser-bundler",
     "moduleFormat": "esm",
-    "reactPeer": "^19.0.0",
+    "reactPeer": "^19.2.0",
     "typescriptResolution": "Bundler",
     "packageManager": "agnostic-after-pack",
     "minimumNode": null,
@@ -40,7 +40,8 @@
     "verifiedDevelopmentToolchain": {
       "node": "22",
       "pnpm": "12.3.4"
-    }
+    },
+    "serverComponents": "library-owned-client-entrypoints-and-server-callable-core"
   },
   "changeRecords": {
     "mechanism": "changesets",

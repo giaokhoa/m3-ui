@@ -3,7 +3,7 @@
 ## Sources
 
 - AndroidX source of truth: `compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/Scrollbar.kt`
-- AndroidX revision: `059f5aff7b57aa6dc164065e53c55934bec4ee22`
+- AndroidX revision: `b31421bc22fc24b2f987f9858e397c2d426ee1b8`
 - Relevant AndroidX tests: `compose/material3/material3/src/androidDeviceTest/kotlin/androidx/compose/material3/ScrollbarTest.kt`
 - Material Web audit revision: `cac97678831d48d4eb4a606ca50f92673a1dc20c`
 

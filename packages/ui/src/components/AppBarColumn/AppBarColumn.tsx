@@ -1,3 +1,4 @@
+import { useUI } from '../../provider/UIContext';
 import clsx from 'clsx';
 import {
   cloneElement,
@@ -57,11 +58,14 @@ function sameLayout(a: AppBarColumnLayout, b: AppBarColumnLayout) {
 export function AppBarColumn({
   items,
   maxItemCount,
-  overflowLabel = 'More actions',
+  overflowLabel: overflowLabelProp,
   overflowTrigger,
   className,
   ...props
 }: AppBarColumnProps) {
+  const { messages } = useUI();
+  const overflowLabel = overflowLabelProp ?? messages.common.moreActions;
+
   const rootRef = useRef<HTMLDivElement>(null);
   const itemHeightsRef = useRef(new Map<string, number>());
   const overflowHeightRef = useRef<number | null>(null);

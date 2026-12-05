@@ -2,6 +2,9 @@
   "component": {
     "slider": {
       "webCurrent": {
+        "trackIconColor": { "$type": "string", "$value": "{color.role.onSurfaceVariant}" },
+        "activeTrackIconColor": { "$type": "string", "$value": "{color.role.onPrimary}" },
+        "trackIconHorizontalPadding": { "$type": "dimension", "$value": { "value": 10, "unit": "px" } },
         "activeStopIndicatorContainerOpacity": { "$type": "number", "$value": 1 },
         "activeStopIndicatorContainerColor": { "$type": "string", "$value": "{color.role.onPrimary}" },
         "inactiveStopIndicatorContainerOpacity": { "$type": "number", "$value": 1 },

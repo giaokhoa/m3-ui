@@ -74,12 +74,12 @@ test('latest review records path-aware source selection and token provenance sep
     assert.ok(commitShaPattern.test(revision), `${scope}: scope head must be an exact commit`);
   }
 
-  assert.equal(latestReview.sources.compose.tokenRootChanged, false);
-  assert.equal(latestReview.sources.compose.canonicalDtcgChanged, false);
-  assert.equal(latestReview.sources.compose.generatedTokenCssChanged, false);
+  assert.equal(latestReview.sources.compose.tokenRootChanged, true);
+  assert.equal(latestReview.sources.compose.canonicalDtcgChanged, true);
+  assert.equal(latestReview.sources.compose.generatedTokenCssChanged, true);
   assert.equal(latestReview.sources.materialWeb.rePinRequired, false);
   assert.equal(latestReview.sources.materialWeb.relationToReviewedRevision, 'behind');
-  assert.equal(latestReview.reviewDecision.canonicalTokenRegeneration, false);
+  assert.equal(latestReview.reviewDecision.canonicalTokenRegeneration, true);
 });
 
 test('every reviewed semantic delta has a supported disposition and checked-in evidence', async () => {

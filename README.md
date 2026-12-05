@@ -97,6 +97,7 @@ pnpm exec turbo run build --filter=@m3-ui/docs
 pnpm exec turbo run dev --filter=@m3-ui/storybook
 pnpm test:visual
 pnpm test:docs-browser
+pnpm test:hydration-browser
 ```
 
 `pnpm dev` runs workspace development tasks through Turborepo. The docs app listens on port `4173` and Storybook on `6006`. Build, test, typecheck, clean, docs generation, and browser checks use the same task graph; package scripts own task implementations while dependency ordering stays in Turbo.
@@ -108,6 +109,8 @@ Preview runners that pass Vite-style host flags can target the docs package thro
 The packages are not published yet. `@m3-ui/ui` and `@m3-ui/tokens` remain `private: true`; `0.0.0` is only a workspace placeholder, not a proposed first public version.
 
 Use `pnpm release:dry-run` for the complete release-readiness gate. It combines the package policy guard, Changesets release-plan validation and the actual packed external-consumer smoke; use `--output <path>` to retain its JSON artifact report. The existing `pnpm test:package-policy` and `pnpm test:package-consumer` commands remain independently available and stay in normal CI. The release contract, blocked maintainer decisions, lockstep versioning policy and no-publish boundary are documented in [`release/README.md`](release/README.md).
+
+Artifact support, consumer fixtures, bundle budgets and hydration gates are documented in [`release/consumer-contracts.md`](release/consumer-contracts.md).
 
 ## Documentation and visual review
 
@@ -121,16 +124,19 @@ Storybook is the primary component visual-review surface. Playwright provides co
 
 ## Layout subsystem
 
-Material layout is available through the dedicated entrypoint:
+Material layout has dedicated entrypoints for common application flows, explicit renderer control, and server-callable calculations:
 
 ```ts
 import {
   ListDetailPaneScaffold,
   SupportingPaneScaffold,
-  ThreePaneScaffold,
+  useListDetail,
+} from '@m3-ui/ui/layout';
+import { ThreePaneScaffold } from '@m3-ui/ui/layout/advanced';
+import {
   calculatePaneScaffoldDirective,
   calculateWindowAdaptiveInfo,
-} from '@m3-ui/ui/layout';
+} from '@m3-ui/ui/layout/core';
 ```
 
 Source layout:
@@ -142,7 +148,7 @@ packages/ui/src/layout/
 └── index.ts       public layout barrel
 ```
 
-The package root also re-exports layout APIs for compatibility. See [`packages/ui/src/layout/README.md`](packages/ui/src/layout/README.md) for the current adaptive-layout implementation and parity coverage.
+The package root exposes the stable application components and hooks. Use `/layout/advanced` for explicit renderers and advanced React hooks, and `/layout/core` for server-callable state controllers and calculations. See the [public API tiers and migration guide](apps/docs/content/docs/develop/public-api.mdx) for the complete import map and [`packages/ui/src/layout/README.md`](packages/ui/src/layout/README.md) for adaptive-layout behavior and parity coverage.
 
 ## CSS consumption
 
@@ -161,6 +167,34 @@ import '@m3-ui/ui/styles/three-pane-scaffold.css';
 ```
 
 The UI style build expands required internal/generated adapter dependencies so consumers do not need to know the private CSS dependency graph.
+
+## JavaScript and server-component entrypoints
+
+The package requires React and React DOM 19.2 or newer within major 19. Adaptive pane retention uses `Activity`, so React 19.0 and 19.1 are outside the supported range.
+
+Client entrypoints carry a preserved `use client` directive. An App Router Server Component can render the library directly:
+
+```tsx
+import { ThemeProvider } from '@m3-ui/ui/theme';
+import { Button } from '@m3-ui/ui/button';
+import { getBaselineColorScheme } from '@m3-ui/ui/core';
+import '@m3-ui/ui/styles/button.css';
+
+export default function Page() {
+  const baseline = getBaselineColorScheme('light');
+  return (
+    <ThemeProvider>
+      <Button>{baseline.primary}</Button>
+    </ThemeProvider>
+  );
+}
+```
+
+The root, `/theme`, `/layout`, and individual component entrypoints are client boundaries. Use `/core` for server-callable theme/typography utilities and `/layout/core` for adaptive models/calculations. `/typography` also remains server callable. Server components pass serializable props to client entries; event handlers still belong in the application's client code. These are bundler/SSR contracts, not a promise of direct Node ESM loading for every external dependency.
+
+Each CSS-bearing family has matching selective JavaScript and style entrypoints, including `/time-picker`, `/navigation-suite-scaffold`, and `/styles/time-picker.css`. Import CSS explicitly: published JavaScript does not automatically load styles. This keeps a Button import from retaining unrelated token styles. The full stylesheet and modular entries are generated from the same runtime import graph; `component-catalog.mjs` is the one family inventory and is checked against the actual public source graph.
+
+The build emits independent component entries and shared chunks, keeps runtime dependencies external, and preserves client directives on public client entries. Components that only read theme context do not import provider orchestration or Material Color Utilities. See [Next.js server/client library guidance](https://nextjs.org/docs/app/getting-started/server-and-client-components#third-party-components) and [Rolldown directives](https://rolldown.rs/in-depth/directives) for the boundary requirements.
 
 ## Theme runtime
 

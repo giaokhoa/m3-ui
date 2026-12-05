@@ -41,10 +41,11 @@ for (const source of tokenSources) {
 
 const mappings = [
   ...Array.from({ length: 6 }, (_, level) => ({ canonical: `elevation.level${level}`, reference: `ElevationTokens.kt:level${level}` })),
-  { canonical: 'state.layer.opacity.dragged', reference: 'StateTokens.kt:draggedStateLayerOpacity' },
-  { canonical: 'state.layer.opacity.focus', reference: 'StateTokens.kt:focusStateLayerOpacity' },
-  { canonical: 'state.layer.opacity.hover', reference: 'StateTokens.kt:hoverStateLayerOpacity' },
-  { canonical: 'state.layer.opacity.pressed', reference: 'StateTokens.kt:pressedStateLayerOpacity' },
+  { canonical: 'state.layer.opacity.dragged', reference: 'StateLayerTokens.kt:draggedOpacity' },
+  { canonical: 'state.layer.opacity.focus', reference: 'StateLayerTokens.kt:focusOpacity' },
+  { canonical: 'state.layer.opacity.hover', reference: 'StateLayerTokens.kt:hoverOpacity' },
+  { canonical: 'state.layer.opacity.pressed', reference: 'StateLayerTokens.kt:pressedOpacity' },
+  { canonical: 'state.disabled.contentOpacity', reference: 'StateLayerTokens.kt:disabledOpacity' },
 
   { canonical: 'component.switch.track.width', reference: 'SwitchTokens.kt:trackWidth' },
   { canonical: 'component.switch.track.height', reference: 'SwitchTokens.kt:trackHeight' },

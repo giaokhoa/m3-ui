@@ -3,21 +3,27 @@ import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import {
   ListDetailPaneScaffold,
-  NavigableListDetailPaneScaffold,
-  NavigableSupportingPaneScaffold,
   NavigationSuiteScaffold,
-  NavigationSuiteScaffoldState,
-  PaneAdaptedValue,
   Scaffold,
   SupportingPaneScaffold,
   ThemeProvider,
+  useWindowAdaptiveInfo,
+} from './index';
+import {
+  NavigableListDetailPaneScaffold,
+  NavigableSupportingPaneScaffold,
+  NavigationSuiteScaffoldState,
   ThreePaneScaffold,
+} from './layout/advanced';
+import {
+  PaneAdaptedValue,
   calculatePaneScaffoldDirective,
   calculateWindowAdaptiveInfo,
   listDetailPaneScaffoldOrder,
+} from './layout/core';
+import {
   useContainerAdaptiveInfo,
-  useWindowAdaptiveInfo,
-} from './index';
+} from './experimental';
 
 function renderLane10(element: ReactElement) {
   return renderToString(

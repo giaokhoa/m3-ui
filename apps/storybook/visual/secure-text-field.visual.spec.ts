@@ -36,10 +36,14 @@ test.describe('Material 3 SecureTextField browser contracts', () => {
     await expect(input).toHaveAttribute('type', 'text');
     await expect(input).toHaveValue('correct horse battery staple');
     await expect(input).toBeFocused();
-    expect(await input.evaluate((el: HTMLInputElement) => [el.selectionStart, el.selectionEnd])).toEqual([7, 12]);
+    await expect(input).toHaveJSProperty('selectionStart', 7);
+    await expect(input).toHaveJSProperty('selectionEnd', 12);
     await page.getByRole('button', { name: 'Hide password' }).click();
     await expect(input).toHaveAttribute('type', 'password');
     await expect(input).toHaveValue('correct horse battery staple');
+    await expect(input).toBeFocused();
+    await expect(input).toHaveJSProperty('selectionStart', 7);
+    await expect(input).toHaveJSProperty('selectionEnd', 12);
   });
 
   test('form submission carries actual value and plaintext is not copied into DOM text/data attrs', async ({ page }) => {

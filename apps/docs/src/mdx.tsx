@@ -1,6 +1,6 @@
 import type { MDXComponents } from 'mdx/types';
 import type { ComponentType } from 'react';
-import { ApiReference } from './apiReference';
+import { ApiMigration, ApiReference } from './apiReference';
 import { componentPageMdxComponents } from './componentPageMdxComponents';
 import { NativeSignInFormPreview } from './formDemos';
 import { MaterialSpecTable } from './materialSpecTable';
@@ -23,6 +23,7 @@ function clientComponent(name: string): ComponentType<ClientMdxProps> {
 export const docsMdxComponents = {
   ...staticMdxComponents,
   ApiReference,
+  ApiMigration,
   MaterialSpecTable,
   ...componentPageMdxComponents,
   ...parityMdxComponents,

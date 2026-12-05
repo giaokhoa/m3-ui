@@ -1,0 +1,56 @@
+---
+title: UI preferences
+description: Inherit locale, library messages and motion preferences across components and portals.
+---
+
+`UIProvider` sets application locale, library-owned messages and motion preferences. `ThemeProvider` continues to own colors, fonts and themed portals.
+
+```tsx
+import { UIProvider, ThemeProvider, DatePicker, type UIMessageOverrides } from '@m3-ui/ui';
+import '@m3-ui/ui/styles.css';
+
+const messages: UIMessageOverrides = {
+  datePicker: { selectDate: 'Chọn ngày', nextMonth: 'Tháng sau', previousMonth: 'Tháng trước' },
+  timePicker: { hour: 'Giờ', minute: 'Phút', period: 'Buổi' },
+  navigation: { primary: 'Điều hướng chính' },
+  common: { moreActions: 'Thêm thao tác' },
+};
+
+export function App() {
+  return (
+    <UIProvider locale="vi-VN" messages={messages} motion="auto">
+      <ThemeProvider>
+        <DatePicker defaultValue="2026-08-26" />
+      </ThemeProvider>
+    </UIProvider>
+  );
+}
+```
+
+## Inheritance and overrides
+
+Omitted preferences inherit. A partial message group merges with the nearest provider; unspecified entries fall back to the parent, then English. Existing instance props such as `title`, `aria-label`, `overflowLabel` and pane-label formatters take precedence. Date and time components accept their own `locale` override.
+
+Locale determines date/number formatting and React Aria's own interaction translations. Supply `messages` to translate library-owned labels; dictionaries do not switch automatically with locale. Application text, item labels and dialog titles remain caller-owned.
+
+`useUI()` reads the resolved locale, read-only direction, messages and requested motion policy. There is no global `dir` override: use an RTL locale such as `ar-EG` or `he-IL` to keep DOM and React Aria keyboard direction aligned. A nested locale establishes its own direction.
+
+## Date and time values
+
+Date picker values, displayed-month anchors and year limits remain Gregorian ISO dates. The locale changes language, digits and week conventions; the picker constrains the calendar to Gregorian even for locales that default to another calendar. Time values remain numeric hour/minute pairs, with explicit `is24Hour`; native TimeInput drafts remain ASCII digits while dial/scroll numbers, periods and unit descriptions use locale formatting.
+
+## Motion
+
+`auto` is the root default and observes live `prefers-reduced-motion`. `reduced` removes nonessential interpolation while preserving final geometry, visible feedback, focus and state. `full` explicitly retains Material timing even when the system prefers reduced motion. Nested omitted policies inherit; explicit nested values establish a separate scope.
+
+The policy covers library runtime CSS, shared effects, frame clocks and adaptive transition rendering. It does not change canonical token values or disable arbitrary application animations. Custom application animation drivers retain lifecycle ownership; imperative pane-expansion/resize state keeps its explicit animation options.
+
+## Server rendering and portals
+
+Pass the same explicit request locale and messages on the server and client. `auto` uses a reduced snapshot for server rendering and first hydration, then observes the browser preference. Explicit `full` and `reduced` are deterministic.
+
+Place UIProvider outside the ThemeProvider that owns an overlay host. The host mirrors locale, direction and motion variables. A nested UI scope that opens overlays should contain its own ThemeProvider. Externally supplied portal hosts remain responsible for applying the matching scope.
+
+Without an enclosing UIProvider, ThemeProvider preserves native document/wrapper language and direction instead of assigning a fallback locale. Explicit ThemeProvider HTML `lang` and `dir` attributes remain available for native presentation; use UIProvider locale when React Aria keyboard direction and portal content must share that scope.
+
+The platform behavior follows [React Aria I18nProvider](https://react-aria.adobe.com/I18nProvider), [React's external-store hydration contract](https://react.dev/reference/react/useSyncExternalStore), and [W3C guidance on disabling interaction animation](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html).

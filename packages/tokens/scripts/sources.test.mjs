@@ -15,6 +15,8 @@ test('Figma and implementation corpora remain reference sources, not spec', () =
   for (const source of [
     material3Sources.compose,
     material3Sources.materialWeb,
+    material3Sources.materialWebRuntime,
+    material3Sources.materialColorUtilities,
     material3Sources.materialComponentsAndroid,
     material3Sources.flutter,
   ]) {
@@ -28,6 +30,8 @@ test('source metadata is pinned so freshness decisions are reproducible', () => 
   for (const source of [
     material3Sources.compose,
     material3Sources.materialWeb,
+    material3Sources.materialWebRuntime,
+    material3Sources.materialColorUtilities,
     material3Sources.materialComponentsAndroid,
     material3Sources.flutter,
   ]) {

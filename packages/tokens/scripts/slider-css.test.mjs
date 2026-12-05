@@ -21,6 +21,9 @@ test('Slider semantic colors alias canonical runtime roles', async () => {
   assert.equal(base.valueIndicatorContainerColor.$value, '{color.role.inverseSurface}');
   assert.equal(base.valueIndicatorLabelTextColor.$value, '{color.role.inverseOnSurface}');
 
+  assert.equal(web.trackIconColor.$value, '{color.role.onSurfaceVariant}');
+  assert.equal(web.activeTrackIconColor.$value, '{color.role.onPrimary}');
+  assert.deepEqual(web.trackIconHorizontalPadding.$value, { value: 10, unit: 'px' });
   assert.equal(web.stopIndicatorColor.$value, '{color.role.onSecondaryContainer}');
   assert.equal(web.stopIndicatorColorSelected.$value, '{color.role.onPrimary}');
   assert.equal(
@@ -36,6 +39,9 @@ test('generated JS resolves Slider semantic aliases to ThemeProvider runtime exp
   );
 
   assert.equal(generated.ComponentSliderHandleColor, 'var(--primary)');
+  assert.equal(generated.ComponentSliderWebCurrentTrackIconColor, 'var(--on-surface-variant)');
+  assert.equal(generated.ComponentSliderWebCurrentActiveTrackIconColor, 'var(--on-primary)');
+  assert.equal(generated.ComponentSliderWebCurrentTrackIconHorizontalPadding, '10px');
   assert.equal(generated.ComponentSliderInactiveTrackColor, 'var(--secondary-container)');
   assert.equal(generated.ComponentSliderDisabledHandleColor, 'var(--on-surface)');
   assert.equal(generated.ComponentSliderWebCurrentStopIndicatorColor, 'var(--on-secondary-container)');
@@ -47,6 +53,9 @@ test('generated Slider CSS owns immutable paint, typography, gaps and size matri
 
   assert.match(css, /\.slider \{/);
   assert.match(css, /--_slider-handle-width: 4px;/);
+  assert.match(css, /--_slider-track-icon-color: var\(--on-surface-variant\);/);
+  assert.match(css, /--_slider-active-track-icon-color: var\(--on-primary\);/);
+  assert.match(css, /--_slider-track-icon-padding: 10px;/);
   assert.match(css, /--_slider-hover-handle-width: 4px;/);
   assert.match(css, /--_slider-focus-handle-width: 2px;/);
   assert.match(css, /--_slider-pressed-handle-width: 2px;/);
@@ -92,6 +101,11 @@ test('generated Slider CSS owns immutable paint, typography, gaps and size matri
     assert.match(block, new RegExp(`--_slider-inactive-track-thickness: ${track.replace('.', '\\.')};`));
     assert.match(block, new RegExp(`--_slider-active-outer-radius: ${radius.replace('.', '\\.')};`));
     assert.match(block, new RegExp(`--_slider-inactive-outer-radius: ${radius.replace('.', '\\.')};`));
+  }
+
+  for (const [size, iconSize] of [['medium', 24], ['large', 24], ['xLarge', 32]]) {
+    const block = css.match(new RegExp(`\\.slider\\[data-size='${size}'\\] \\{([^}]+)\\}`))?.[1] ?? '';
+    assert.match(block, new RegExp(`--_slider-track-icon-size: ${iconSize}px;`));
   }
 
   assert.doesNotMatch(css, /--_slider-min-target:/);

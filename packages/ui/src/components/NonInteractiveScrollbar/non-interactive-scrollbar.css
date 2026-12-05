@@ -16,7 +16,7 @@
   inset: 0;
   opacity: 0;
   transition-property: opacity;
-  transition-duration: var(--_non-interactive-scrollbar-fade-duration);
+  transition-duration: var(--m3-motion-duration, var(--_non-interactive-scrollbar-fade-duration));
   transition-timing-function: linear;
 }
 
@@ -70,10 +70,4 @@
   .non-interactive-scrollbar__thumb {
   inset-block-end: var(--_non-interactive-scrollbar-cross-axis-inset);
   block-size: var(--_non-interactive-scrollbar-thickness);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .non-interactive-scrollbar__fade-layer {
-    transition-duration: 0ms;
-  }
 }

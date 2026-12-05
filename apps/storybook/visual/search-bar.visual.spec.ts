@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 async function openStory(page: Page, id: string) {
   await page.goto(`/iframe.html?id=${id}&viewMode=story`, { waitUntil: 'networkidle' });
@@ -14,6 +14,12 @@ async function settle(element: ReturnType<Page['locator']>) {
   await element.evaluate(async (node) => {
     await Promise.all(node.getAnimations().map((animation) => animation.finished));
   });
+}
+
+async function expectInlineStartAlignment(input: Locator, direction: 'ltr' | 'rtl') {
+  await expect(input).toHaveCSS('direction', direction);
+  const alignment = await input.evaluate((element) => getComputedStyle(element).textAlign);
+  expect(['start', direction === 'rtl' ? 'right' : 'left']).toContain(alignment);
 }
 
 test.describe('Material 3 SearchBar browser contract', () => {
@@ -190,7 +196,7 @@ test.describe('Material 3 SearchBar browser contract', () => {
     const nav = await page.getByTestId('app-bar-navigation').boundingBox();
     const action = await page.getByTestId('app-bar-action').boundingBox();
     expect(nav?.x ?? 0).toBeGreaterThan(action?.x ?? 0);
-    await expect(page.getByTestId('app-bar-search-input')).toHaveCSS('text-align', 'right');
+    await expectInlineStartAlignment(page.getByTestId('app-bar-search-input'), 'rtl');
   });
 
   test('collapsed RTL ordering remains logical', async ({ page }) => {
@@ -204,6 +210,6 @@ test.describe('Material 3 SearchBar browser contract', () => {
     const trailingBox = await trailing.boundingBox();
     expect(leadingBox?.x ?? 0).toBeGreaterThan(inputBox?.x ?? 0);
     expect(trailingBox?.x ?? 0).toBeLessThan(inputBox?.x ?? 0);
-    await expect(input).toHaveCSS('text-align', 'right');
+    await expectInlineStartAlignment(input, 'rtl');
   });
 });

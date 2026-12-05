@@ -1,9 +1,12 @@
+import { useUI } from '../../provider/UIContext';
 import clsx from 'clsx';
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
+import { type ButtonProps as AriaButtonProps } from 'react-aria-components';
 import {
-  Button as AriaButton,
-  type ButtonProps as AriaButtonProps,
-} from 'react-aria-components';
+  NavigationCollection,
+  NavigationItemHost,
+  type NavigationSelectionProps,
+} from '../NavigationBar/NavigationCollection';
 import { Ripple, useRipple } from '../../internal/ripple';
 import {
   getNavigationRailItemStyle,
@@ -14,21 +17,20 @@ import {
 import './navigation-rail.css';
 
 export interface NavigationRailProps
-  extends Omit<HTMLAttributes<HTMLElement>, 'color'>,
-    NavigationRailStyleOptions {
+  extends
+    Omit<HTMLAttributes<HTMLElement>, 'color'>,
+    NavigationRailStyleOptions,
+    NavigationSelectionProps {
   header?: ReactNode;
-  /**
-   * Controls the semantic wrapper around rail items. The default preserves the
-   * existing tab-style NavigationRailItem contract; route-navigation rails can
-   * opt into native link semantics with `links`.
-   */
-  itemSemantics?: 'tabs' | 'links';
 }
 
 export interface NavigationRailItemProps
-  extends Omit<AriaButtonProps, 'children'>,
+  extends
+    Omit<AriaButtonProps, 'children' | 'id'>,
     NavigationRailItemStyleOptions {
-  selected: boolean;
+  /** Collection key; pair with the same NavigationPanel id in tab mode. */
+  id?: string | number;
+  selected?: boolean;
   icon: ReactNode;
   label?: ReactNode;
   alwaysShowLabel?: boolean;
@@ -38,48 +40,66 @@ export function NavigationRail({
   containerColor,
   contentColor,
   header,
-  itemSemantics = 'tabs',
+  itemSemantics,
+  selectedKey,
+  defaultSelectedKey,
+  onSelectionChange,
+  keyboardActivation,
+  panels,
   className,
   style,
   children,
-  'aria-label': ariaLabel = 'Primary navigation',
+  'aria-label': ariaLabelProp,
   ...props
 }: NavigationRailProps) {
+  const { messages } = useUI();
+  const ariaLabel = ariaLabelProp ?? messages.navigation.primary;
+
   const navigationStyle = {
     ...getNavigationRailStyle({ containerColor, contentColor }),
     ...style,
   } as CSSProperties;
-  const tabSemantics = itemSemantics === 'tabs';
 
   return (
-    <nav
-      {...props}
-      aria-label={ariaLabel}
-      className={clsx('navigation-rail', className)}
-      style={navigationStyle}
-    >
-      <div className="navigation-rail__content">
-        {header !== undefined ? (
-          <>
-            <div className="navigation-rail__header">{header}</div>
-            <div aria-hidden="true" className="navigation-rail__header-spacer" />
-          </>
-        ) : null}
-        <div
-          aria-label={tabSemantics ? ariaLabel : undefined}
-          className="navigation-rail__items"
-          role={tabSemantics ? 'tablist' : undefined}
-          aria-orientation={tabSemantics ? 'vertical' : undefined}
+    <NavigationCollection
+      itemSemantics={itemSemantics}
+      selectedKey={selectedKey}
+      defaultSelectedKey={defaultSelectedKey}
+      onSelectionChange={onSelectionChange}
+      keyboardActivation={keyboardActivation}
+      panels={panels}
+      orientation="vertical"
+      label={ariaLabel}
+      className="navigation-rail__items"
+      render={(items) => (
+        <nav
+          {...props}
+          aria-label={ariaLabel}
+          className={clsx('navigation-rail', className)}
+          style={navigationStyle}
         >
-          {children}
-        </div>
-      </div>
-    </nav>
+          <div className="navigation-rail__content">
+            {header !== undefined ? (
+              <>
+                <div className="navigation-rail__header">{header}</div>
+                <div
+                  aria-hidden="true"
+                  className="navigation-rail__header-spacer"
+                />
+              </>
+            ) : null}
+            {items}
+          </div>
+        </nav>
+      )}
+    >
+      {children}
+    </NavigationCollection>
   );
 }
 
 export function NavigationRailItem({
-  selected,
+  selected = false,
   icon,
   label,
   alwaysShowLabel = true,
@@ -101,21 +121,14 @@ export function NavigationRailItem({
   const ripplePressProps = ripple.getPressProps({ onPressStart, onPressEnd });
 
   return (
-    <AriaButton
+    <NavigationItemHost
       {...props}
       {...ripplePressProps}
       isDisabled={isDisabled}
-      data-selected={selected || undefined}
       data-has-label={hasLabel || undefined}
-      data-label-hidden={hasLabel && !alwaysShowLabel && !selected ? true : undefined}
-      render={(domProps, renderProps) => {
-        const tabProps = {
-          ...domProps,
-          role: 'tab' as const,
-          'aria-selected': selected,
-        };
-        return render ? render(tabProps, renderProps) : <button {...tabProps} />;
-      }}
+      hideUnselectedLabel={hasLabel && !alwaysShowLabel}
+      selected={selected}
+      render={render}
       className={(renderProps) => {
         const userClassName =
           typeof className === 'function' ? className(renderProps) : className;
@@ -172,6 +185,6 @@ export function NavigationRailItem({
           ) : null}
         </span>
       )}
-    </AriaButton>
+    </NavigationItemHost>
   );
 }

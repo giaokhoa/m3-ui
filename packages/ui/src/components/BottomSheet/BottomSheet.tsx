@@ -1,3 +1,5 @@
+import { usePrefersReducedMotion } from '../../internal/motion/usePrefersReducedMotion';
+import { useUI } from '../../provider/UIContext';
 import '@m3-ui/tokens/elevation.css';
 import clsx from 'clsx';
 import {
@@ -138,18 +140,18 @@ function restingOffset(state: SheetState, layout: SheetLayout): number {
   return Math.max(0, anchor - layout.expandedAnchor);
 }
 
-function handleActionLabel(state: SheetState): string {
+function handleActionLabel(state: SheetState, text: ReturnType<typeof useUI>['messages']['bottomSheet']): string {
   if (state.currentValue === SheetValue.PartiallyExpanded) {
-    return 'Expand bottom sheet';
+    return text.expand;
   }
   if (state.currentValue === SheetValue.Expanded) {
     return state.hasPartiallyExpandedState
-      ? 'Collapse bottom sheet'
+      ? text.collapse
       : state.enabledValues.has(SheetValue.Hidden)
-        ? 'Dismiss bottom sheet'
-        : 'Bottom sheet drag handle';
+        ? text.dismiss
+        : text.dragHandle;
   }
-  return 'Show bottom sheet';
+  return text.show;
 }
 
 function durationToMilliseconds(duration: string): number {
@@ -179,14 +181,17 @@ export function BottomSheet({
   style,
   children,
   role = 'region',
-  'aria-label': ariaLabel = 'Bottom sheet',
+  'aria-label': ariaLabelProp,
   'aria-hidden': ariaHidden,
   inert,
   ...props
 }: BottomSheetProps) {
+  const { messages } = useUI();
+  const ariaLabel = ariaLabelProp ?? messages.bottomSheet.label;
+
   const internalState = useSheetState();
   const sheetState = state ?? internalState;
-  useSyncExternalStore(
+  const sheetRevision = useSyncExternalStore(
     sheetState.subscribe,
     sheetState.getSnapshot,
     sheetState.getSnapshot,
@@ -251,7 +256,7 @@ export function BottomSheet({
       observer.observe(sheet.offsetParent);
     }
     return () => observer.disconnect();
-  }, [partialExpandedHeight, sheetState]);
+  }, [partialExpandedHeight, sheetState, sheetRevision]);
 
   const beginDrag = (event: ReactPointerEvent<HTMLButtonElement>) => {
     if (
@@ -418,7 +423,7 @@ export function BottomSheet({
         <button
           type="button"
           className="bottom-sheet__drag-handle"
-          aria-label={handleActionLabel(sheetState)}
+          aria-label={handleActionLabel(sheetState, messages.bottomSheet)}
           disabled={!isHandleActionEnabled}
           onBlur={() => {
             setHandleFocusVisible(false);
@@ -520,6 +525,10 @@ export function ModalBottomSheet({
   onTransitionEnd,
   ...sheetProps
 }: ModalBottomSheetProps) {
+  const reducedMotion = usePrefersReducedMotion();
+
+  const { messages } = useUI();
+
   const internalState = useSheetState();
   const sheetState = state ?? internalState;
   useSyncExternalStore(
@@ -555,9 +564,6 @@ export function ModalBottomSheet({
 
   const armDismissFallback = () => {
     clearDismissTimer();
-    const reducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const duration = reducedMotion
       ? 0
       : durationToMilliseconds(bottomSheetRuntime.motion.hide.duration) + 32;
@@ -630,7 +636,7 @@ export function ModalBottomSheet({
     >
       <AriaModal className="modal-bottom-sheet-modal">
         <AriaDialog
-          aria-label={sheetProps['aria-label'] ?? 'Bottom sheet'}
+          aria-label={sheetProps['aria-label'] ?? messages.bottomSheet.label}
           className="modal-bottom-sheet-dialog"
         >
           <BottomSheet

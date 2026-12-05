@@ -2,7 +2,7 @@
 
 `ThreePaneScaffold.paneTransitions` is the web-native customization surface corresponding to the configurable enter transition, exit transition, and bounds animation spec exposed by Material3 Adaptive `AnimatedPane`.
 
-The ownership boundary stays the same as the default renderer: `adaptive/paneMotion.ts` still chooses *which* pane motion applies and the scaffold measurement engine still owns pane allocation. `paneTransitions` only replaces render-time visual channels or the interpolation timing for an already-selected bounds motion. Omitting the prop uses the existing Material transition engine without modification.
+The ownership boundary stays the same as the default renderer: `adaptive/paneMotion.ts` still chooses *which* pane motion applies and the scaffold measurement engine still owns pane allocation. `paneTransitions` only replaces render-time visual channels or the interpolation timing for an already-selected bounds motion. Omitting the prop uses the existing Material transition engine in full-motion mode; the UIProvider web motion policy resolves whether interpolation is displayed.
 
 ## API
 
@@ -42,7 +42,7 @@ Configuration is keyed by scaffold role:
 
 ## Reduced motion
 
-The library does not silently change Material default timing in response to `prefers-reduced-motion`; doing so would make the no-override path diverge from the pinned Material contract. Applications that choose to reduce or remove pane motion can derive `paneTransitions` from their own media-query/accessibility policy. A zero-duration enter/exit spec with neutral visual states is an explicit snap/opt-out path.
+`UIProvider` defaults to `motion="auto"`, respecting live `prefers-reduced-motion` preferences. `reduced` paints the target frame, preserves layout/focus/state, disables decorative predictive-back scale and requests a zero-duration timeline from the public transition source. The standard driver completes the operation; custom application drivers retain lifecycle ownership. `full` explicitly retains Material or caller-supplied timing. Nested omitted policies inherit. Pure pane motion/measurement calculators and canonical tokens are unchanged. See [UI preferences](../../../provider/README.md) and [W3C Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html).
 
 ## Unsupported Compose equivalence
 

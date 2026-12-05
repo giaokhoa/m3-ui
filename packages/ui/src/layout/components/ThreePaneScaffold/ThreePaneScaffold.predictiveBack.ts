@@ -285,13 +285,13 @@ export function samplePredictiveBackReturnSpring(
  */
 export function usePredictiveBackScale(
   state: PredictiveBackScaffoldState | undefined,
+  stateIdentity: object | undefined = state,
+  reducedMotion = false,
 ): number {
   const progressFraction = composeFloat(state?.progressFraction ?? 0);
   const isPredictiveBackInProgress = state?.isPredictiveBackInProgress ?? false;
   const predictiveBackRef = useRef(isPredictiveBackInProgress);
-  predictiveBackRef.current = isPredictiveBackInProgress;
-  const collectorRef = useRef<PredictiveBackScaleCollector | null>(null);
-  collectorRef.current ??= new PredictiveBackScaleCollector();
+  const [collector] = useState(() => new PredictiveBackScaleCollector());
   const scaleRef = useRef(1);
   const frameRef = useRef<number | null>(null);
   const processEmissionRef = useRef<(emission: PredictiveBackScaleCollection) => void>(() => {});
@@ -309,7 +309,7 @@ export function usePredictiveBackScale(
     const initialScale = scaleRef.current;
     const durationMs = calculatePredictiveBackReturnSpringDurationMs(initialScale);
     const completeReturn = () => {
-      const nextEmission = collectorRef.current!.completeReturn(predictiveBackRef.current);
+      const nextEmission = collector.completeReturn(predictiveBackRef.current);
       processEmissionRef.current(nextEmission);
     };
     if (durationMs === 0) {
@@ -338,7 +338,11 @@ export function usePredictiveBackScale(
     };
     frameRef.current = requestFrame(tick);
   };
-  processEmissionRef.current = processEmission;
+  // Event/animation callbacks observe only values from committed renders.
+  useLayoutEffect(() => {
+    predictiveBackRef.current = isPredictiveBackInProgress;
+    processEmissionRef.current = processEmission;
+  });
 
   // LaunchedEffect(this) cancels an in-flight return animation only when the
   // scaffold-state identity changes or the composable leaves the tree. Progress
@@ -349,19 +353,27 @@ export function usePredictiveBackScale(
         cancelFrame(frameRef.current);
         frameRef.current = null;
       }
-      collectorRef.current!.cancelReturn();
+      collector.cancelReturn();
     };
-  }, [state]);
+  }, [stateIdentity]);
 
   useLayoutEffect(() => {
-    const emission = collectorRef.current!.collect({
+    if (reducedMotion) {
+      if (frameRef.current !== null) cancelFrame(frameRef.current);
+      frameRef.current = null;
+      collector.cancelReturn();
+      scaleRef.current = 1;
+      setAnimatedScale(1);
+      return;
+    }
+    const emission = collector.collect({
       progressFraction,
       isPredictiveBackInProgress: predictiveBackRef.current,
     });
     processEmissionRef.current(emission);
-  }, [state, progressFraction]);
+  }, [stateIdentity, progressFraction, reducedMotion]);
 
-  return animatedScale;
+  return reducedMotion ? 1 : animatedScale;
 }
 
 /**

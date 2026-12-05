@@ -85,10 +85,34 @@ test('checked-in monitor scopes are explicit, path-aware, and stable', () => {
         path: 'compose/material3/material3',
       },
       {
+        id: 'compose:ripple',
+        repository: 'androidx/androidx',
+        ref: 'androidx-main',
+        path: 'compose/material3/material3-ripple',
+      },
+      {
+        id: 'materialColorUtilities:typescript',
+        repository: 'material-foundation/material-color-utilities',
+        ref: 'main',
+        path: 'typescript',
+      },
+      {
         id: 'materialWeb:tokens',
         repository: 'material-components/material-web',
         ref: 'main',
         path: 'tokens',
+      },
+      {
+        id: 'materialWebRuntime:labs',
+        repository: 'material-components/material-web',
+        ref: 'main',
+        path: 'labs/gb',
+      },
+      {
+        id: 'materialWebRuntime:ripple',
+        repository: 'material-components/material-web',
+        ref: 'main',
+        path: 'ripple',
       },
     ],
   );

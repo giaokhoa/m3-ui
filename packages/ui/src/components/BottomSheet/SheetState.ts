@@ -25,7 +25,7 @@ export interface SheetAnchorOptions {
   viewportHeight: number;
   sheetHeight: number;
   enabledValues?: Iterable<SheetValue>;
-  /** Visible height at the PartiallyExpanded anchor. Defaults to half the viewport. */
+  /** Visible height at the partial anchor. Defaults to half the sheet, capped at half the viewport. */
   partialExpandedHeight?: number;
 }
 
@@ -54,43 +54,30 @@ function assertPositiveFinite(value: number, name: string) {
   }
 }
 
-function effectiveValue(
-  value: SheetValue,
-  anchors: SheetAnchors,
-): SheetValue {
-  if (
-    value === SheetValue.PartiallyExpanded &&
-    anchors[SheetValue.PartiallyExpanded] !== undefined &&
-    anchors[SheetValue.Expanded] !== undefined &&
-    Math.abs(
-      anchors[SheetValue.PartiallyExpanded]! -
-        anchors[SheetValue.Expanded]!,
-    ) < 0.5
-  ) {
-    return SheetValue.Expanded;
-  }
-  return value;
-}
-
-function canonicalAnchorEntries(anchors: SheetAnchors) {
+function canonicalAnchorEntries(anchors: SheetAnchors, currentValue: SheetValue) {
   const entries = allSheetValues
     .flatMap((value) => {
       const offset = anchors[value];
-      if (offset === undefined) return [];
-      return [{ value: effectiveValue(value, anchors), offset }];
+      return offset === undefined ? [] : [{ value, offset }];
     })
     .sort((a, b) => a.offset - b.offset);
 
-  return entries.filter(
-    (entry, index) =>
-      index === 0 ||
-      Math.abs(entry.offset - entries[index - 1]!.offset) >= 0.5,
-  );
+  return entries.reduce<typeof entries>((distinct, entry) => {
+    const previous = distinct[distinct.length - 1];
+    if (previous && Math.abs(entry.offset - previous.offset) < 0.5) {
+      // An explicit peek can share an offset with Expanded. Keep the selected
+      // state at rest, while a drag advances to the next distinct position.
+      if (entry.value === currentValue) distinct[distinct.length - 1] = entry;
+    } else {
+      distinct.push(entry);
+    }
+    return distinct;
+  }, []);
 }
 
 /**
  * Mirrors AndroidX deterministic anchors. Generic BottomSheet defaults Partial
- * to at most half the viewport; compositions such as BottomSheetScaffold can
+ * to half the sheet, capped at half the viewport; BottomSheetScaffold can
  * supply their explicit peek height without introducing a second state model.
  */
 export function calculateSheetAnchors({
@@ -123,9 +110,9 @@ export function calculateSheetAnchors({
   if (enabled.has(SheetValue.Hidden)) {
     anchors[SheetValue.Hidden] = viewportHeight;
   }
-  if (enabled.has(SheetValue.PartiallyExpanded)) {
+  if (enabled.has(SheetValue.PartiallyExpanded) && sheetHeight > 0) {
     const visibleHeight = Math.min(
-      partialExpandedHeight ?? viewportHeight / 2,
+      partialExpandedHeight ?? Math.min(viewportHeight / 2, sheetHeight / 2),
       sheetHeight,
       viewportHeight,
     );
@@ -157,12 +144,11 @@ export function resolveSheetTarget({
   assertPositiveFinite(positionalThreshold, 'positionalThreshold');
   assertPositiveFinite(velocityThreshold, 'velocityThreshold');
 
-  const entries = canonicalAnchorEntries(anchors);
+  const entries = canonicalAnchorEntries(anchors, currentValue);
   if (entries.length === 0) return currentValue;
 
-  const normalizedCurrent = effectiveValue(currentValue, anchors);
   let currentIndex = entries.findIndex(
-    (entry) => entry.value === normalizedCurrent,
+    (entry) => entry.value === currentValue,
   );
   if (currentIndex < 0) {
     currentIndex = entries.reduce((best, entry, index) => {
@@ -301,11 +287,13 @@ export class SheetState {
   }
 
   reconcileAnchors(anchors: SheetAnchors): boolean {
-    const normalized = effectiveValue(this.value, anchors);
-    if (normalized === this.value) return false;
-    this.value = normalized;
-    this.emit();
-    return true;
+    if (anchors[this.value] !== undefined) return false;
+    const fallback = [
+      SheetValue.Expanded,
+      SheetValue.PartiallyExpanded,
+      SheetValue.Hidden,
+    ].find((value) => this.enabledValues.has(value) && anchors[value] !== undefined);
+    return fallback === undefined ? false : this.setValue(fallback);
   }
 
   show(): boolean {

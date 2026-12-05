@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-05",
+  "issue": 480,
+  "policy": "These immutable manifests describe the September source generation. Their bytes and recorded revisions remain fixed; unregistered and active manifests must match the current source registry. December resolutions are recorded separately.",
+  "currentReview": "material-upstream-repin-review-2026-12-05.json",
+  "manifests": {
+    "material-web-fab-menu-drift.json": {
+      "sha256": "ee5976b6e43bf2384da526722632b10065db7b9e59be2452ef20c9c506d5d932",
+      "revisions": {
+        "source.composeRevision": "059f5aff7b57aa6dc164065e53c55934bec4ee22"
+      }
+    },
+    "material-web-menu-drift.json": {
+      "sha256": "2d4d241a3d5464352d1c3956fbbb4f0680d3ea914cc48cc12675e0a3943a3615",
+      "revisions": {
+        "source.composeRevision": "059f5aff7b57aa6dc164065e53c55934bec4ee22"
+      }
+    },
+    "material-web-navigation-drift.json": {
+      "sha256": "2b608d83ba0f6d2b65ae498c7274d3a1cad7762307f20454e19645705dc3bcc5",
+      "revisions": {
+        "source.composeRevision": "059f5aff7b57aa6dc164065e53c55934bec4ee22"
+      }
+    },
+    "material-web-pickers-drift.json": {
+      "sha256": "153f1c50dfa2645f314bca221d15d5eee25abac9f4b793f8697849751ad29b13",
+      "revisions": {
+        "source.composeRevision": "059f5aff7b57aa6dc164065e53c55934bec4ee22"
+      }
+    },
+    "material-web-slider-drift.json": {
+      "sha256": "2ddd652d7cd5b4c276336633e77173ebd80d4aac10ff72e05cfc67b060ec0668",
+      "revisions": {
+        "source.composeRevision": "059f5aff7b57aa6dc164065e53c55934bec4ee22"
+      }
+    },
+    "material-web-switch-drift.json": {
+      "sha256": "c4c0571e156c412955788a9d6eea605f09884e0fe85cd9934df8e834eb84a3ff",
+      "revisions": {
+        "source.composeRevision": "059f5aff7b57aa6dc164065e53c55934bec4ee22"
+      }
+    },
+    "material-web-text-field-drift.json": {
+      "sha256": "03e818234a4027874f9bd9f4197e58cce1beae4853fd94a82966a25404641bab",
+      "revisions": {
+        "source.composeRevision": "059f5aff7b57aa6dc164065e53c55934bec4ee22"
+      }
+    }
+  }
+}

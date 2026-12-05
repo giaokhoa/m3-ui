@@ -23,15 +23,16 @@ export interface DatePickerCommonProps
     HTMLAttributes<HTMLDivElement>,
     'defaultValue' | 'onChange' | 'title'
   > {
-  /** Locale used for month, weekday and headline formatting. */
+  /** Inherits UIProvider/React Aria. Formats Gregorian ISO dates using locale language/digits/week rules. */
   locale?: string;
   /** Logical first day of the week. React Aria otherwise uses the locale default. */
   firstDayOfWeek?: DatePickerFirstDayOfWeek;
   /** Inclusive year limits. Mirrors the current Material 3 default of 1900–2100. */
   yearRange?: readonly [number, number];
-  /** Date that anchors the visible month. Use an ISO calendar date, not a JS Date. */
+  /** ISO date anchoring the visible month, normalized to its first day. Day focus is independent. */
   displayedMonth?: DatePickerDate;
   defaultDisplayedMonth?: DatePickerDate;
+  /** Reports user navigation to a different month; external prop updates do not emit it. */
   onDisplayedMonthChange?: (month: DatePickerDate) => void;
   displayMode?: DatePickerDisplayMode;
   defaultDisplayMode?: DatePickerDisplayMode;

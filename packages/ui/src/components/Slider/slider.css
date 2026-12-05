@@ -179,6 +179,46 @@
   border-end-start-radius: var(--_slider-inactive-outer-radius);
 }
 
+/* Measures only the active painted length; it contains no duplicate icon. */
+.slider__track-icon-space {
+  position: absolute;
+  box-sizing: border-box;
+  block-size: 1px;
+  padding-inline-end: var(--_slider-end-track-gap);
+  pointer-events: none;
+}
+
+/* Decorative paint only; React Aria retains the complete input target. */
+.slider__track-icon {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 0;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: calc(var(--_slider-track-icon-size) + 2 * var(--_slider-track-icon-padding));
+  block-size: var(--_slider-track-icon-size);
+  padding-inline: var(--_slider-track-icon-padding);
+  color: var(--_slider-track-icon-color);
+  fill: currentColor;
+  font-size: var(--_slider-track-icon-size);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.slider__track-icon[data-over-active] {
+  color: var(--_slider-active-track-icon-color);
+}
+
+.slider__track-icon > * {
+  inline-size: var(--_slider-track-icon-size);
+  block-size: var(--_slider-track-icon-size);
+  color: inherit;
+  fill: currentColor;
+  pointer-events: none;
+}
+
 .slider__stop,
 .slider__tick {
   position: absolute;
@@ -365,15 +405,20 @@
   transform: translateY(-50%);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .slider__handle,
-  .slider__handle-nub,
-  .slider__value-indicator {
-    transition: none;
-  }
-}
-
 @media (forced-colors: active) {
+  .slider__track-icon {
+    forced-color-adjust: none;
+    color: Canvas;
+  }
+
+  .slider__track-icon[data-over-active] {
+    color: HighlightText;
+  }
+
+  .slider[data-disabled] .slider__track-icon {
+    color: Canvas;
+  }
+
   .slider__segment,
   .slider__handle-nub,
   .slider__stop,

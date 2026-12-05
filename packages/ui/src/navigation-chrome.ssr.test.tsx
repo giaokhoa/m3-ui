@@ -5,7 +5,6 @@ import {
   AppBarColumn,
   AppBarRow,
   BottomAppBar,
-  DrawerState,
   DrawerValue,
   FlexibleBottomAppBar,
   HorizontalFloatingToolbar,
@@ -14,6 +13,7 @@ import {
   NavigationBar,
   NavigationBarItem,
   NavigationDrawerItem,
+  NavigationDrawerList,
   NavigationRail,
   NavigationRailItem,
   PermanentDrawerSheet,
@@ -25,10 +25,13 @@ import {
   TopAppBar,
   WideNavigationRail,
   WideNavigationRailItem,
-  WideNavigationRailState,
   WideNavigationRailValue,
   type AppBarAction,
 } from './index';
+import {
+  DrawerState,
+  WideNavigationRailState,
+} from './advanced';
 
 function renderLane8(element: ReactElement) {
   return renderToString(
@@ -91,10 +94,10 @@ describe('Lane 8 navigation and application chrome SSR contracts', () => {
   it('keeps permanent drawer server-safe and closed modal drawer out of the portal tree', () => {
     const closed = new DrawerState({ initialValue: DrawerValue.Closed });
     const items = (
-      <>
+      <NavigationDrawerList aria-label="Drawer destinations">
         <NavigationDrawerItem selected icon={homeIcon}>Home</NavigationDrawerItem>
         <NavigationDrawerItem selected={false} icon={searchIcon}>Search</NavigationDrawerItem>
-      </>
+      </NavigationDrawerList>
     );
     const tree = (
       <>

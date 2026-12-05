@@ -27,7 +27,7 @@ The 240px default linear width is deliberately a runtime projection because Andr
 
 ## Runtime behavior
 
-Pinned AndroidX Compose revision `059f5aff7b57aa6dc164065e53c55934bec4ee22` is used for `WavyProgressIndicator.kt`, `ProgressIndicator.kt`, the component drawing helpers, `ProgressIndicatorTokens`, `LinearProgressIndicatorTokens`, `CircularProgressIndicatorTokens`, and `MotionTokens`. Compose supplies current wavy geometry, progress coercion, determinate amplitude lifecycle, zero-speed behavior, circular continuity, and indeterminate motion.
+Pinned AndroidX Compose revision `b31421bc22fc24b2f987f9858e397c2d426ee1b8` is used for `WavyProgressIndicator.kt`, `ProgressIndicator.kt`, the component drawing helpers, `ProgressIndicatorTokens`, `LinearProgressIndicatorTokens`, `CircularProgressIndicatorTokens`, and `MotionTokens`. Compose supplies current wavy geometry, progress coercion, determinate amplitude lifecycle, zero-speed behavior, circular continuity, and indeterminate motion.
 
 Current Material Web revision `cac97678831d48d4eb4a606ca50f92673a1dc20c` remains the audit pin for web renderer behavior. Standard progress keeps its existing Web adaptations; this wavy hardening does not rewrite standard indicators or canonical tokens.
 
@@ -51,3 +51,9 @@ Circular wave generation selects an integral number of waves around the circumfe
 - Buffer and four-color remain standard-progress Web adaptations; the wavy public APIs do not inherit those unrelated controls.
 - Renderer-only dimensions and animation mechanics stay local rather than becoming synthetic tokens.
 - No general-purpose chart/path library or new dependency is introduced.
+
+## December 2026 mode reconciliation
+
+Current Compose commit [`acea2f5c1fbed47dd06e10a320162576e4cb1fd7`](https://github.com/androidx/androidx/commit/acea2f5c1fbed47dd06e10a320162576e4cb1fd7), reviewed at `b31421bc22fc24b2f987f9858e397c2d426ee1b8`, gives non-finite progress a new implicit indeterminate meaning and adds native handoff animation. The web API deliberately retains its explicit `isIndeterminate` contract: invalid numeric `value` alone normalizes to the minimum, and does not silently change the accessible mode. Set `isIndeterminate` while progress is unknown, then clear it and supply the known value.
+
+The web renderer switches its determinate/indeterminate drawing mode with that prop. It does not reproduce Compose's native tail-exit/rotation handoff choreography. Public browser probes cover repeated transitions in both directions, NaN before and after known progress, custom `10..20` ranges, finite geometry in every SVG primitive, correct ARIA values and normal/reduced motion. No invalid-SVG defect was reproduced. This is an explicit reviewed web adaptation, not an assertion of identical native animation.

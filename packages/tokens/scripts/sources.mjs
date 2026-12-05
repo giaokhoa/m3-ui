@@ -3,12 +3,12 @@ export const material3Sources = Object.freeze({
     kind: 'normative-text',
     name: 'Material Design 3',
     origin: 'https://m3.material.io',
-    retrievedAt: '2026-08-22',
+    retrievedAt: '2026-12-05',
     pages: Object.freeze({
-      colorOverview: 'https://m3.material.io/styles/color/overview',
-      colorRoles: 'https://m3.material.io/styles/color/the-color-system/color-roles',
+      colorOverview: 'https://m3.material.io/styles/color/system',
+      colorRoles: 'https://m3.material.io/styles/color/roles',
       typographyOverview: 'https://m3.material.io/styles/typography/overview',
-      typographyTokens: 'https://m3.material.io/styles/typography/type-scale-tokens',
+      typographyTokens: 'https://m3.material.io/styles/typography/tokens',
       shapeOverview: 'https://m3.material.io/styles/shape/overview',
       motionOverview: 'https://m3.material.io/styles/motion/overview',
       elevationOverview: 'https://m3.material.io/styles/elevation/overview',
@@ -37,13 +37,14 @@ export const material3Sources = Object.freeze({
     kind: 'implementation-reference',
     name: 'AndroidX Compose Material3',
     repository: 'androidx/androidx',
-    revision: '059f5aff7b57aa6dc164065e53c55934bec4ee22',
-    revisionAt: '2026-09-10T23:49:53Z',
+    revision: 'b31421bc22fc24b2f987f9858e397c2d426ee1b8',
+    revisionAt: '2026-12-04T03:26:40Z',
     tokenRoot: 'compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens',
     freshness: Object.freeze({
       ref: 'androidx-main',
       scopes: Object.freeze([
         Object.freeze({ id: 'core', path: 'compose/material3/material3' }),
+        Object.freeze({ id: 'ripple', path: 'compose/material3/material3-ripple' }),
         Object.freeze({ id: 'adaptive', path: 'compose/material3/adaptive' }),
         Object.freeze({
           id: 'adaptive-navigation-suite',
@@ -65,6 +66,33 @@ export const material3Sources = Object.freeze({
     freshness: Object.freeze({
       ref: 'main',
       scopes: Object.freeze([Object.freeze({ id: 'tokens', path: 'tokens' })]),
+    }),
+  }),
+  materialWebRuntime: Object.freeze({
+    kind: 'implementation-reference',
+    name: 'Material Web runtime',
+    repository: 'material-components/material-web',
+    revision: '7513f667486a2d37e089779d10ada87f6516e1ec',
+    revisionAt: '2026-12-03T18:43:36Z',
+    freshness: Object.freeze({
+      ref: 'main',
+      scopes: Object.freeze([
+        Object.freeze({ id: 'labs', path: 'labs/gb' }),
+        Object.freeze({ id: 'ripple', path: 'ripple' }),
+      ]),
+    }),
+  }),
+  materialColorUtilities: Object.freeze({
+    kind: 'implementation-reference',
+    name: 'Material Color Utilities TypeScript',
+    repository: 'material-foundation/material-color-utilities',
+    revision: 'fac5217ed82f8e9674d4b23e590afd33862fcd2b',
+    revisionAt: '2026-12-01T00:38:07Z',
+    packageName: '@material/material-color-utilities',
+    packageVersion: '0.4.0',
+    freshness: Object.freeze({
+      ref: 'main',
+      scopes: Object.freeze([Object.freeze({ id: 'typescript', path: 'typescript' })]),
     }),
   }),
   materialComponentsAndroid: Object.freeze({

@@ -35,7 +35,8 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.navigation-bar-item:disabled {
+.navigation-bar-item:disabled,
+.navigation-bar-item[data-disabled] {
   cursor: default;
 }
 
@@ -58,8 +59,8 @@
   block-size: var(--_navigation-bar-indicator-height);
   border-radius: var(--_navigation-bar-indicator-radius);
   transform: translateX(-50%);
-  transition: inset-block-start var(--_navigation-bar-indicator-size-duration)
-    var(--_navigation-bar-indicator-size-easing);
+  transition: var(--m3-motion-transition, inset-block-start var(--_navigation-bar-indicator-size-duration)
+    var(--_navigation-bar-indicator-size-easing));
   --ripple-color: var(--_ripple-color);
 }
 
@@ -72,9 +73,8 @@
   opacity: 0;
   transform: scaleX(0);
   transition-property: transform, opacity;
-  transition-duration:
-    var(--_navigation-bar-indicator-size-duration),
-    var(--_navigation-bar-indicator-opacity-duration);
+  transition-duration: var(--m3-motion-duration, var(--_navigation-bar-indicator-size-duration),
+    var(--_navigation-bar-indicator-opacity-duration));
   transition-timing-function:
     var(--_navigation-bar-indicator-size-easing),
     var(--_navigation-bar-indicator-opacity-easing);
@@ -99,8 +99,8 @@
   block-size: var(--_navigation-bar-icon-size);
   color: var(--_navigation-bar-icon-color);
   opacity: var(--_navigation-bar-content-opacity);
-  transition: color var(--_navigation-bar-indicator-opacity-duration)
-    var(--_navigation-bar-indicator-opacity-easing);
+  transition: var(--m3-motion-transition, color var(--_navigation-bar-indicator-opacity-duration)
+    var(--_navigation-bar-indicator-opacity-easing));
 }
 
 .navigation-bar-item__icon > svg {
@@ -131,7 +131,7 @@
   white-space: nowrap;
   transform: translateX(-50%);
   transition-property: color, opacity;
-  transition-duration: var(--_navigation-bar-indicator-opacity-duration);
+  transition-duration: var(--m3-motion-duration, var(--_navigation-bar-indicator-opacity-duration));
   transition-timing-function: var(--_navigation-bar-indicator-opacity-easing);
 }
 
@@ -148,13 +148,4 @@
 
 .navigation-bar-item[data-label-hidden] .navigation-bar-item__indicator-ripple {
   inset-block-start: var(--_navigation-bar-indicator-centered-top);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .navigation-bar-item__indicator-ripple,
-  .navigation-bar-item__indicator,
-  .navigation-bar-item__icon,
-  .navigation-bar-item__label {
-    transition-duration: 0ms;
-  }
 }

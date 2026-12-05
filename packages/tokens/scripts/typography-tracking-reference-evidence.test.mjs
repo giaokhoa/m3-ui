@@ -71,18 +71,11 @@ test('Flutter generated Material token database output agrees with Figma and Mat
   assert.deepEqual(androidTracking, expectedTracking);
 });
 
-test('the unresolved canonical/Compose tracking difference is exactly three roles and remains a normative-spec review', () => {
-  const composeTracking = foundationDrift.typography.compose.baselineTracking;
+test('the corrected canonical and current Compose tracking agree with all 15 independently recorded roles', () => {
   const canonicalTracking = Object.fromEntries(
     evidence.roleOrder.map((role) => [role, canonical.typography[role].letterSpacing.$value.value]),
   );
-  assert.deepEqual(canonicalTracking, composeTracking);
-
-  const differingRoles = evidence.roleOrder.filter((role) => canonicalTracking[role] !== expectedTracking[role]);
-  assert.deepEqual(differingRoles, ['displayLarge', 'titleMedium', 'bodyMedium']);
-
-  const drift = foundationDrift.typography.drift.find((entry) => entry.id === 'typography-baseline-tracking-source-lag');
-  assert.ok(drift, 'missing typography baseline tracking drift record');
-  assert.equal(drift.classification, 'cross-source-value-drift');
-  assert.equal(drift.preferredReference, 'normative-spec-review');
+  assert.deepEqual(canonicalTracking, expectedTracking);
+  assert.deepEqual(foundationDrift.typography.compose.baselineTracking, expectedTracking);
+  assert.equal(foundationDrift.typography.drift.some((entry) => entry.id === 'typography-baseline-tracking-source-lag'), false);
 });
