@@ -1,6 +1,6 @@
 # IconButton parity notes
 
-Pinned AndroidX revision: `059f5aff7b57aa6dc164065e53c55934bec4ee22`.
+Pinned AndroidX revision: `b31421bc22fc24b2f987f9858e397c2d426ee1b8`.
 
 ## Upstream sources
 
@@ -14,11 +14,11 @@ Generated component geometry and colors are projected from the canonical DTCG gr
 - `FilledIconButtonTokens.kt`
 - `FilledTonalIconButtonTokens.kt`
 - `OutlinedIconButtonTokens.kt`
-- `XSmallIconButtonTokens.kt`
-- `SmallIconButtonTokens.kt`
-- `MediumIconButtonTokens.kt`
-- `LargeIconButtonTokens.kt`
-- `XLargeIconButtonTokens.kt`
+- `IconButtonXSmallTokens.kt`
+- `IconButtonSmallTokens.kt`
+- `IconButtonMediumTokens.kt`
+- `IconButtonLargeTokens.kt`
+- `XIconButtonLargeTokens.kt`
 
 Default rendering consumes generated `@m3-ui/tokens/icon-button.css`; React does not serialize the static size/variant/state matrix. The narrow expressive-shape helper runtime reads generated token exports only because the public `shapes` API needs concrete per-instance shape values.
 

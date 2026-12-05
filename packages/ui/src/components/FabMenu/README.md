@@ -2,7 +2,7 @@
 
 ## Source boundary
 
-- AndroidX Compose Material3 source of truth: `FloatingActionButtonMenu.kt` at `059f5aff7b57aa6dc164065e53c55934bec4ee22`.
+- AndroidX Compose Material3 source of truth: `FloatingActionButtonMenu.kt` at `b31421bc22fc24b2f987f9858e397c2d426ee1b8`.
 - Token references reviewed from that source: `FabMenuBaselineTokens`, `FabBaselineTokens`, `FabMediumTokens`, `FabLargeTokens`, `FabPrimaryContainerTokens`, and `MotionSchemeKeyTokens`.
 - Material Web audit/reference revision: `cac97678831d48d4eb4a606ca50f92673a1dc20c`.
 - Canonical repo build inputs remain `packages/tokens/tokens/**/*.json` through Style Dictionary. This component does not mutate canonical tokens.

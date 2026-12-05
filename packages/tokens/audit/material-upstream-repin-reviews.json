@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "latestReviewId": "2026-09-11-compose-365",
+  "latestReviewId": "2026-12-05-compose-480",
   "reviews": [
     {
       "id": "2026-09-10-compose-329",
@@ -11,6 +11,11 @@
       "id": "2026-09-11-compose-365",
       "issue": 365,
       "file": "material-upstream-repin-review-2026-09-11.json"
+    },
+    {
+      "id": "2026-12-05-compose-480",
+      "issue": 480,
+      "file": "material-upstream-repin-review-2026-12-05.json"
     }
   ]
 }

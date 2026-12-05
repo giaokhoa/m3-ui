@@ -1,153 +1,72 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-
 import { material3Sources } from './sources.mjs';
 
-async function repoJson(relativePath) {
-  return JSON.parse(
-    await readFile(new URL(`../../../${relativePath}`, import.meta.url), 'utf8'),
-  );
-}
-
-const review = await repoJson('packages/tokens/audit/typography-normative-review.json');
-const drift = await repoJson('packages/tokens/audit/foundation-drift.json');
-const canonical = await repoJson('packages/tokens/tokens/core/typography.json');
-const reference = await repoJson(
-  'packages/tokens/audit/typography-tracking-reference-evidence.json',
-);
-const figma = await repoJson('packages/tokens/audit/figma-reference-evidence.json');
-
-const canonicalTracking = (role) => canonical.typography[role].letterSpacing.$value.value;
-const canonicalWeight = (role) => {
-  const value = canonical.typography[role].fontWeight.$value;
-  const alias = value.match(/^\{typeface\.weight\.([A-Za-z]+)\}$/)?.[1];
-  assert.ok(alias, `${role} font weight must remain a canonical typeface alias`);
+const auditRoot = new URL('../audit/', import.meta.url);
+const historicalBytes = await readFile(new URL('typography-normative-review.json', auditRoot));
+const historical = JSON.parse(historicalBytes);
+const resolution = JSON.parse(await readFile(new URL('typography-resolution-2026-12-05.json', auditRoot), 'utf8'));
+const drift = JSON.parse(await readFile(new URL('foundation-drift.json', auditRoot), 'utf8'));
+const canonical = JSON.parse(await readFile(new URL('../tokens/core/typography.json', import.meta.url), 'utf8'));
+const tracking = (role) => canonical.typography[role].letterSpacing.$value.value;
+const weight = (role) => {
+  const alias = canonical.typography[role].fontWeight.$value.match(/^\{typeface\.weight\.([A-Za-z]+)\}$/)?.[1];
+  assert.ok(alias, `${role} must retain its canonical typeface alias`);
   return canonical.typeface.weight[alias].$value;
 };
 
-test('normative review records official pages, source pins and an explicit unavailable-value result', () => {
-  assert.equal(review.issue, 338);
-  assert.equal(review.reviewedAt, '2026-09-10');
-  assert.equal(review.buildInput, false);
-  assert.deepEqual(review.normative.pages, [
-    material3Sources.spec.pages.typographyOverview,
-    material3Sources.spec.pages.typographyTokens,
-  ]);
-  assert.equal(
-    review.normative.retrievalResult,
-    'javascript-shell-no-text-verifiable-token-values',
-  );
-  assert.equal(review.normative.thirdPartyValuesAcceptedAsNormative, false);
-
-  assert.equal(review.sources.compose.repository, material3Sources.compose.repository);
-  assert.equal(review.sources.compose.revision, material3Sources.compose.revision);
-  assert.equal(review.sources.compose.revisionAt, material3Sources.compose.revisionAt);
-  assert.equal(review.sources.figma.version, material3Sources.figma.version);
-  assert.equal(review.sources.figma.releasedAt, material3Sources.figma.releasedAt);
-  assert.equal(review.sources.materialWeb.repository, material3Sources.materialWeb.repository);
-  assert.equal(review.sources.materialWeb.revision, material3Sources.materialWeb.revision);
-  assert.equal(
-    review.sources.materialWeb.generatedVersion,
-    material3Sources.materialWeb.latestGeneratedVersion,
-  );
-  assert.equal(
-    review.sources.materialComponentsAndroid.repository,
-    material3Sources.materialComponentsAndroid.repository,
-  );
-  assert.equal(
-    review.sources.materialComponentsAndroid.revision,
-    material3Sources.materialComponentsAndroid.revision,
-  );
-  assert.equal(
-    review.sources.materialComponentsAndroid.generatedVersion,
-    material3Sources.materialComponentsAndroid.generatedVersion,
-  );
-  assert.equal(review.sources.flutter.repository, material3Sources.flutter.repository);
-  assert.equal(review.sources.flutter.revision, material3Sources.flutter.revision);
-  assert.equal(review.sources.flutter.generatedFrom, material3Sources.flutter.generatedFrom);
+test('the September normative review remains an immutable historical decision', () => {
+  assert.equal(createHash('sha256').update(historicalBytes).digest('hex'), '8bee516a5a533e77c00a6e3f25071fb4a5419f60aabc7c5918eda860848dad56');
+  assert.equal(historical.issue, 338);
+  assert.equal(historical.sources.compose.revision, '059f5aff7b57aa6dc164065e53c55934bec4ee22');
+  assert.equal(historical.normative.retrievalResult, 'javascript-shell-no-text-verifiable-token-values');
+  assert.equal(historical.baseline.disposition, 'insufficient-normative-evidence');
+  assert.equal(historical.baseline.canonicalChange, false);
+  assert.equal(historical.decision.majorityVoteUsed, false);
 });
 
-test('baseline disagreement stays explicit and does not majority-vote canonical DTCG', () => {
-  assert.equal(review.baseline.disposition, 'insufficient-normative-evidence');
-  assert.equal(review.baseline.canonicalChange, false);
-  assert.deepEqual(review.baseline.roleOrder, [
-    'displayLarge',
-    'titleMedium',
-    'bodyMedium',
+test('the December resolution distinguishes direct guidance from resource-embedded numeric tables', () => {
+  assert.equal(resolution.issue, 480);
+  assert.equal(resolution.buildInput, false);
+  assert.equal(resolution.sources.compose.revision, material3Sources.compose.revision);
+  assert.equal(resolution.sources.compose.revisionAt, material3Sources.compose.revisionAt);
+  assert.equal(resolution.sources.compose.generatedVersion, '41.1.19');
+  assert.equal(resolution.sources.compose.fixRevision, 'ac364f3c7f575c0e10f089b254a8eedb5b7d705a');
+  assert.equal(resolution.normative.retrievalResult, 'official-guidance-retrieved-numeric-tables-resource-embedded');
+  assert.equal(new URL(resolution.normative.contentUrl).origin, 'https://m3.material.io');
+  assert.match(resolution.normative.contentSha256, /^[0-9a-f]{64}$/);
+  assert.equal(resolution.normative.thirdPartyValuesAcceptedAsNormative, false);
+  assert.equal(resolution.decision.majorityVoteUsed, false);
+  assert.equal(resolution.decision.upstreamCopiedIntoCanonical, false);
+});
+
+test('the official rounding correction changes exactly the three reviewed baseline tracking values', () => {
+  assert.deepEqual(resolution.baseline.changes, [
+    { role: 'displayLarge', from: -0.2, to: -0.25 },
+    { role: 'titleMedium', from: 0.2, to: 0.15 },
+    { role: 'bodyMedium', from: 0.2, to: 0.25 },
   ]);
-
-  const figmaTracking = Object.fromEntries(
-    figma.typographyBaselineTracking.map(({ role, baselineValue }) => [role, baselineValue]),
-  );
-  const androidTracking = Object.fromEntries(
-    Object.entries(reference.materialComponentsAndroid.roles).map(([role, value]) => [
-      role,
-      value.trackingPx,
-    ]),
-  );
-
-  for (const role of review.baseline.roleOrder) {
-    const values = review.baseline.differences[role];
-    assert.equal(values.canonical, canonicalTracking(role));
-    assert.equal(values.compose, drift.typography.compose.baselineTracking[role]);
-    assert.equal(values.figma, figmaTracking[role]);
-    assert.equal(
-      values.materialWeb,
-      drift.typography.materialWeb.latestGenerated.baselineTracking[role],
-    );
-    assert.equal(values.materialComponentsAndroid, androidTracking[role]);
-    assert.equal(values.flutter, reference.flutter.roles[role]);
-    assert.equal(values.canonical, values.compose);
-    assert.notEqual(values.canonical, values.materialWeb);
+  for (const { role, from, to } of resolution.baseline.changes) {
+    assert.equal(historical.baseline.differences[role].canonical, from);
+    assert.equal(tracking(role), to);
+    assert.equal(drift.typography.compose.baselineTracking[role], to);
   }
-
-  assert.equal(review.decision.majorityVoteUsed, false);
-  assert.equal(review.decision.upstreamCopiedIntoCanonical, false);
-  assert.equal(review.decision.canonicalDtcgChanged, false);
-  assert.equal(review.decision.generatedOutputsChanged, false);
-  assert.equal(review.decision.driftMustRemainExplicit, true);
+  assert.equal(drift.typography.drift.some((entry) => entry.id === resolution.baseline.driftId), false);
+  assert.equal(drift.typography.resolvedDrift.find((entry) => entry.id === resolution.baseline.driftId)?.resolution, 'typography-resolution-2026-12-05.json');
 });
 
-test('emphasized Compose TODO is source-specific drift while canonical keeps reviewed generated evidence', () => {
-  assert.equal(review.emphasized.disposition, 'source-specific-implementation-drift');
-  assert.equal(review.emphasized.canonicalChange, false);
-  assert.equal(review.emphasized.composeBlockMarkedTodo, true);
-  assert.equal(drift.typography.compose.emphasizedBlockMarkedTodo, true);
-  assert.match(review.emphasized.evidenceCoverage.compose, /exact reviewed TypeScaleTokens/);
-  assert.match(review.emphasized.evidenceCoverage.figma, /15 emphasized text styles/);
-  assert.match(review.emphasized.evidenceCoverage.materialWeb, /full generated/);
-  assert.match(review.emphasized.evidenceCoverage.materialComponentsAndroid, /baseline/);
-  assert.match(review.emphasized.evidenceCoverage.flutter, /baseline/);
-
-  const expected = review.emphasized.representativeDifferences;
-  assert.equal(expected.displayLargeTracking.canonical, canonicalTracking('displayLargeEmphasized'));
-  assert.equal(expected.bodyLargeTracking.canonical, canonicalTracking('bodyLargeEmphasized'));
-  assert.equal(expected.titleMediumWeight.canonical, canonicalWeight('titleMediumEmphasized'));
-  assert.equal(expected.titleSmallWeight.canonical, canonicalWeight('titleSmallEmphasized'));
-  assert.equal(expected.labelLargeWeight.canonical, canonicalWeight('labelLargeEmphasized'));
-  assert.equal(expected.labelMediumWeight.canonical, canonicalWeight('labelMediumEmphasized'));
-  assert.equal(expected.labelSmallWeight.canonical, canonicalWeight('labelSmallEmphasized'));
-
-  assert.equal(expected.displayLargeTracking.compose, drift.typography.compose.knownEmphasizedDrift.displayLargeTracking);
-  assert.equal(expected.bodyLargeTracking.compose, drift.typography.compose.knownEmphasizedDrift.bodyLargeTracking);
-  assert.equal(expected.titleMediumWeight.compose, drift.typography.compose.knownEmphasizedDrift.titleMediumSmallWeight);
-  assert.equal(expected.labelLargeWeight.compose, drift.typography.compose.knownEmphasizedDrift.labelWeight);
-
-  assert.equal(expected.displayLargeTracking.materialWeb, canonicalTracking('displayLargeEmphasized'));
-  assert.equal(expected.bodyLargeTracking.materialWeb, canonicalTracking('bodyLargeEmphasized'));
-  assert.equal(expected.titleMediumWeight.materialWeb, 600);
-  assert.equal(expected.labelLargeWeight.materialWeb, 600);
-});
-
-test('existing drift registry still exposes both typography disagreements separately', () => {
-  const byId = new Map(drift.typography.drift.map((entry) => [entry.id, entry]));
-  assert.equal(
-    byId.get(review.baseline.driftId)?.classification,
-    'cross-source-value-drift',
-  );
-  assert.equal(
-    byId.get(review.emphasized.driftId)?.classification,
-    'source-drift',
-  );
+test('corrected emphasized tracking does not erase the remaining emphasized weight discrepancy', () => {
+  assert.equal(tracking('displayLargeEmphasized'), -0.25);
+  assert.equal(tracking('bodyLargeEmphasized'), 0.5);
+  assert.deepEqual(drift.typography.compose.resolvedEmphasizedTracking, { bodyLargeTracking: 0.5, displayLargeTracking: -0.25 });
+  assert.equal(resolution.emphasized.canonicalChange, false);
+  assert.equal(resolution.emphasized.composeBlockMarkedTodo, true);
+  const remaining = resolution.emphasized.remainingDifferences;
+  assert.equal(remaining.composeWeight, 700);
+  assert.equal(remaining.canonicalWeight, 600);
+  for (const role of remaining.roles) assert.equal(weight(role), 600, role);
+  assert.deepEqual(drift.typography.compose.knownEmphasizedDrift, { labelWeight: 700, titleMediumSmallWeight: 700 });
+  assert.equal(drift.typography.drift.find((entry) => entry.id === historical.emphasized.driftId)?.classification, 'source-drift');
 });
