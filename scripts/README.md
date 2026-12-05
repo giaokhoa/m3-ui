@@ -13,3 +13,5 @@ Package tasks remain owned by each workspace; Turbo owns their ordering and cach
 Each task extends `$TURBO_DEFAULT$` with explicit `$TURBO_ROOT$` paths. Dependency build hashes already cover upstream token/UI source inputs; additional source reads that do not follow the workspace dependency graph must be declared separately. Do not add whole application directories: node_modules, dist and test-results are not contract inputs.
 
 When a test starts reading a new cross-package location, update its task inputs and add a representative mutation case. File-presence checks matter too: adding a forbidden legacy file or deleting referenced evidence must invalidate a cached result. Immutable token build tasks deliberately do not depend on UI source merely because token contract tests inspect it.
+
+The shared root `tsconfig.base.json` participates in Turbo global dependencies. UI builds and the documentation API generator resolve it through package `extends`, so a change must invalidate both runtime/declaration builds and consumers of their API contract.
