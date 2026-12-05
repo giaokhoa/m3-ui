@@ -53,7 +53,7 @@ test('Lane 6 keeps motion ownership at the components that actually animate', ()
 
   assert.equal(
     familyById.get('snackbar').dimensions.motion.status,
-    'not-applicable',
+    'required',
   );
 });
 

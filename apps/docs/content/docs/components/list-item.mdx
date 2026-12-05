@@ -78,6 +78,31 @@ Keep each selected state application-controlled/uncontrolled through the documen
 
 `isDragged` is a Material visual state only. It does not implement HTML drag-and-drop, pointer reordering, data transfer, or application sorting by itself.
 
+## Expressive list interactions
+
+`ExpandableListItem`, `RevealListItem` and `ReorderableList` add the Compose-inspired expressive list patterns without changing the existing `ListItem` action/selection semantics. They consume the canonical expanded, reveal and reorder Style Dictionary tokens.
+
+```tsx
+import { ExpandableListItem, RevealListItem, ReorderableList } from '@m3-ui/ui';
+
+<ExpandableListItem title="Account settings" defaultExpanded>
+  <p>More options</p>
+</ExpandableListItem>
+
+<RevealListItem revealLabel="Show actions" actions={<button onClick={remove}>Delete</button>}>
+  Swipe me
+</RevealListItem>
+
+<ReorderableList
+  items={items}
+  getKey={(item) => item.id}
+  renderItem={(item) => item.title}
+  onReorder={setItems}
+/>
+```
+
+Disclosure uses `aria-expanded` and a focus-excluded collapsed region. Reveal supports swipe (mirrored in RTL) and a keyboard-accessible toggle; actions receive focus only when shown. Reorder supports native drag/drop and a dedicated handle for touch and ArrowUp/ArrowDown keyboard control, with an announcement of the new position. Supply stable `getKey` values and keep the reordering state in the application.
+
 ## Accessibility
 
 Choose the semantic mode that matches the row's real behavior. Keep leading/trailing decorative content from becoming duplicate accessible names, and use real links when navigation semantics are needed.

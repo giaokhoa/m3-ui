@@ -124,15 +124,19 @@ function TooltipCaret({
       onBoundaryOffsetChange(boundaryOffset(Math.min(limit, edgeRadius * scale)));
     };
     measure();
-    const resizeObserver = new ResizeObserver(measure);
-    resizeObserver.observe(overlay);
-    resizeObserver.observe(arrow);
-    const mutationObserver = new MutationObserver(measure);
-    mutationObserver.observe(overlay, { attributes: true, attributeFilter: ['class', 'style'] });
-    mutationObserver.observe(arrow, { attributes: true, attributeFilter: ['data-placement'] });
+    const resizeObserver = typeof ResizeObserver === 'undefined'
+      ? undefined
+      : new ResizeObserver(measure);
+    resizeObserver?.observe(overlay);
+    resizeObserver?.observe(arrow);
+    const mutationObserver = typeof MutationObserver === 'undefined'
+      ? undefined
+      : new MutationObserver(measure);
+    mutationObserver?.observe(overlay, { attributes: true, attributeFilter: ['class', 'style'] });
+    mutationObserver?.observe(arrow, { attributes: true, attributeFilter: ['data-placement'] });
     return () => {
-      resizeObserver.disconnect();
-      mutationObserver.disconnect();
+      resizeObserver?.disconnect();
+      mutationObserver?.disconnect();
     };
   }, [onBoundaryOffsetChange]);
 

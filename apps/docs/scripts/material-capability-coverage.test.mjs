@@ -12,7 +12,7 @@ const expectedReviewedCapabilities = {
     'exposed-read-only-menu',
     'exposed-combobox',
   ],
-  'list-item': ['standard', 'single-selection', 'multiple-selection', 'segmented'],
+  'list-item': ['expandable', 'reveal', 'reorder', 'standard', 'single-selection', 'multiple-selection', 'segmented'],
   tooltip: ['plain', 'rich', 'caret'],
   'search-bar': [
     'collapsed',

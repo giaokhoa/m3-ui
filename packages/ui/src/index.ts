@@ -199,6 +199,20 @@ export type {
   DialogTitleProps,
   DialogTriggerProps,
 } from './components/Dialog/Dialog';
+export {
+  FullScreenDialog,
+} from './components/Dialog/FullScreenDialog';
+export type {
+  FullScreenDialogProps,
+} from './components/Dialog/FullScreenDialog';
+export {
+  DatePickerDialog,
+  TimePickerDialog,
+} from './components/Dialog/PickerDialogs';
+export type {
+  DatePickerDialogProps,
+  TimePickerDialogProps,
+} from './components/Dialog/PickerDialogs';
 export type {
   DividerStyle,
   DividerThickness,
@@ -310,6 +324,16 @@ export type {
   IconButtonVariant,
   IconButtonWidth,
 } from './components/IconButton/IconButton.types';
+export {
+  ExpandableListItem,
+  ReorderableList,
+  RevealListItem,
+} from './components/ListItem/ExpressiveList';
+export type {
+  ExpandableListItemProps,
+  ReorderableListProps,
+  RevealListItemProps,
+} from './components/ListItem/ExpressiveList';
 export {
   ListItem,
   ListItemSelectionGroup,
@@ -582,6 +606,18 @@ export type {
   SnackbarProps,
 } from './components/Snackbar/Snackbar';
 export {
+  SnackbarHost,
+  SnackbarHostProvider,
+  SnackbarHostState,
+  useSnackbarHost,
+} from './components/Snackbar/SnackbarHost';
+export type {
+  SnackbarDuration,
+  SnackbarHostProps,
+  SnackbarOutcome,
+  SnackbarRequestOptions,
+} from './components/Snackbar/SnackbarHost';
+export {
   SplitButton,
 } from './components/SplitButton/SplitButton';
 export type {
@@ -847,7 +883,11 @@ export type {
   ColorCssVariable,
   ColorRole,
   ColorScheme,
+  DynamicSchemeVariant,
+  MotionScheme,
   ThemeMode,
+  ThemeShapes,
+  ThemeTypography,
 } from './theme/types';
 export {
   getMaterialTypeCssProperties,

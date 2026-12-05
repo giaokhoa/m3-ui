@@ -1,4 +1,8 @@
 export type ThemeMode = 'light' | 'dark';
+export type DynamicSchemeVariant = 'tonalSpot' | 'vibrant' | 'expressive' | 'neutral' | 'fidelity' | 'content' | 'monochrome';
+export type MotionScheme = 'standard' | 'expressive';
+export type ThemeTypography = Partial<Record<'plain' | 'brand', string>>;
+export type ThemeShapes = Partial<Record<'none' | 'extraSmall' | 'small' | 'medium' | 'large' | 'largeIncreased' | 'extraLarge' | 'extraLargeIncreased' | 'extraExtraLarge' | 'full', string>>;
 
 export interface ColorScheme {
   background: string;

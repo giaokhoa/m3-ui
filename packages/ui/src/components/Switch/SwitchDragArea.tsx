@@ -29,7 +29,7 @@ export function SwitchDragArea({
   const [progress, setProgress] = useState<number>();
   const selection = useRef(state);
   const session = useRef<DragSession | null>(null);
-  const suppressClick = useRef(false);
+  const pendingClickCleanup = useRef<(() => void) | null>(null);
 
   useLayoutEffect(() => {
     selection.current = state;
@@ -40,12 +40,14 @@ export function SwitchDragArea({
     const active = session.current;
     session.current = null;
     active?.dispose();
+    pendingClickCleanup.current?.();
   }, []);
 
   function onPointerDown(event: ReactPointerEvent<HTMLSpanElement>) {
     if (isDisabled || isReadOnly || event.button !== 0 || !event.isPrimary) return;
     session.current?.cancel();
-    suppressClick.current = false;
+    pendingClickCleanup.current?.();
+    pendingClickCleanup.current = null;
 
     const slot = event.currentTarget;
     const track = slot.querySelector<HTMLElement>('.switch__track')!;
@@ -80,8 +82,27 @@ export function SwitchDragArea({
       if (dragging) {
         // The browser's click following a drag must not toggle RAC a second time.
         // RAC observes this canceled click and ends its existing press itself.
-        suppressClick.current = true;
         if (commit) {
+          // The click synthesized after pointerup may target the label rather
+          // than the thumb. Capture at the label boundary, not only this slot.
+          const label = slot.closest('label');
+          if (label) {
+            const suppress = (event: MouseEvent) => {
+              if (event.detail === 0) return; // Keyboard activation is independent.
+              event.preventDefault();
+              event.stopPropagation();
+              cleanup();
+            };
+            const timeout = window?.setTimeout(() => cleanup(), 0);
+            const cleanup = () => {
+              label.removeEventListener('click', suppress, true);
+              if (timeout !== undefined) window?.clearTimeout(timeout);
+              if (pendingClickCleanup.current === cleanup) pendingClickCleanup.current = null;
+            };
+            label.addEventListener('click', suppress, true);
+            pendingClickCleanup.current?.();
+            pendingClickCleanup.current = cleanup;
+          }
           const next = currentProgress >= 0.5;
           if (next !== selection.current.isSelected) selection.current.setSelected(next);
           slot.closest('label')?.querySelector('input')?.focus({ preventScroll: true });
@@ -136,12 +157,6 @@ export function SwitchDragArea({
       onPointerDown={onPointerDown}
       onLostPointerCapture={(event) => {
         if (event.target === event.currentTarget) session.current?.cancel(event.nativeEvent);
-      }}
-      onClickCapture={(event) => {
-        if (!suppressClick.current) return;
-        suppressClick.current = false;
-        event.preventDefault();
-        event.stopPropagation();
       }}
     >
       {children}

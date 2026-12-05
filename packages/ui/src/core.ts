@@ -17,7 +17,11 @@ export type {
   ColorCssVariable,
   ColorRole,
   ColorScheme,
+  DynamicSchemeVariant,
+  MotionScheme,
   ThemeMode,
+  ThemeShapes,
+  ThemeTypography,
 } from './theme/types';
 export {
   getMaterialTypeCssProperties,

@@ -2,6 +2,11 @@
 // Edit named exports and their tier here, then run pnpm --filter @m3-ui/ui exports:generate.
 export const publicExports = [
   {
+    from: 'src/locales/catalog.ts',
+    tier: 'stable', scope: 'locales', server: true,
+    values: ['en', 'viVN', 'mergeMessages'], types: [],
+  },
+  {
     from: 'src/provider/UIProvider.tsx',
     tier: 'stable',
     scope: 'provider',
@@ -424,6 +429,17 @@ export const publicExports = [
     ],
   },
   {
+    from: 'src/components/Dialog/PickerDialogs.tsx',
+    tier: 'stable', scope: 'components', family: 'dialog',
+    values: ['DatePickerDialog', 'TimePickerDialog'],
+    types: ['DatePickerDialogProps', 'TimePickerDialogProps'],
+  },
+  {
+    from: 'src/components/Dialog/FullScreenDialog.tsx',
+    tier: 'stable', scope: 'components', family: 'dialog',
+    values: ['FullScreenDialog'], types: ['FullScreenDialogProps'],
+  },
+  {
     from: 'src/components/Dialog/Dialog.defaults.ts',
     tier: 'advanced',
     scope: 'components',
@@ -702,6 +718,12 @@ export const publicExports = [
       'IconButtonVariant',
       'IconButtonWidth',
     ],
+  },
+  {
+    from: 'src/components/ListItem/ExpressiveList.tsx',
+    tier: 'stable', scope: 'components', family: 'list-item',
+    values: ['ExpandableListItem', 'RevealListItem', 'ReorderableList'],
+    types: ['ExpandableListItemProps', 'RevealListItemProps', 'ReorderableListProps'],
   },
   {
     from: 'src/components/ListItem/ListItem.tsx',
@@ -1219,6 +1241,12 @@ export const publicExports = [
     family: 'snackbar',
     values: [],
     types: ['SnackbarStyle', 'SnackbarStyleOptions'],
+  },
+  {
+    from: 'src/components/Snackbar/SnackbarHost.tsx',
+    tier: 'stable', scope: 'components', family: 'snackbar',
+    values: ['SnackbarHost', 'SnackbarHostProvider', 'useSnackbarHost', 'SnackbarHostState'],
+    types: ['SnackbarHostProps', 'SnackbarRequestOptions', 'SnackbarDuration', 'SnackbarOutcome'],
   },
   {
     from: 'src/components/Snackbar/Snackbar.tsx',
@@ -2080,7 +2108,7 @@ export const publicExports = [
     scope: 'theme',
     server: true,
     values: [],
-    types: ['ColorCssVariable', 'ColorRole', 'ColorScheme', 'ThemeMode'],
+    types: ['ColorCssVariable', 'ColorRole', 'ColorScheme', 'DynamicSchemeVariant', 'MotionScheme', 'ThemeMode', 'ThemeTypography', 'ThemeShapes'],
   },
   {
     from: 'src/theme/typography/typeScale.ts',

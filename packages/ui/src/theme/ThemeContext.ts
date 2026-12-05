@@ -1,11 +1,17 @@
 import { createContext, useContext } from 'react';
-import type { ColorScheme, ThemeMode } from './types';
+import type { ColorScheme, DynamicSchemeVariant, MotionScheme, ThemeMode, ThemeShapes, ThemeTypography } from './types';
 
 export type RippleFocusIndication = 'opacity' | 'inset-ring';
 
 export interface ThemeContextValue {
   mode: ThemeMode;
   sourceColor?: string;
+  schemeVariant: DynamicSchemeVariant;
+  motionScheme: MotionScheme;
+  colorSchemeOverrides?: Partial<ColorScheme>;
+  typography: ThemeTypography;
+  shapes: ThemeShapes;
+  loadExternalFonts: boolean;
   contrastLevel: number;
   rippleFocus: RippleFocusIndication;
   scheme: ColorScheme;

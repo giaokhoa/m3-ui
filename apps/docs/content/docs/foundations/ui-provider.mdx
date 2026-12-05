@@ -27,6 +27,39 @@ export function App() {
 }
 ```
 
+## Opt-in locale dictionaries
+
+English and Vietnamese message packs are available on the optional `@m3-ui/ui/locales` subpath. Imports of `UIProvider` and individual components do not pull in the Vietnamese dictionary. Set `locale` and `messages` together; changing the locale alone does not load a translation.
+
+```tsx
+import { UIProvider } from '@m3-ui/ui';
+import { viVN, mergeMessages } from '@m3-ui/ui/locales';
+
+<UIProvider locale="vi-VN" messages={mergeMessages(viVN, {
+  datePicker: { selectDate: 'Chọn ngày giao hàng' },
+})}>
+  <App />
+</UIProvider>
+```
+
+Use `en` from the same subpath for a complete typed English pack. Dictionaries include dialog/snackbar, navigation, adaptive pane and formatter groups; application-owned labels remain under application control.
+
+## Theme customization and motion schemes
+
+`ThemeProvider` accepts a partial `colorScheme`, a Material `schemeVariant` used with `sourceColor`, typed `typography` and `shapes` overrides, and `loadExternalFonts={false}` to suppress Google Fonts requests under strict CSP. The default remains `tonalSpot` and external font loading remains enabled when omitted.
+
+`motionScheme="standard" | "expressive"` changes Material spring curves independently of `UIProvider motion="auto" | "reduced" | "full"`. Theme-scoped variables are compiled from canonical Style Dictionary tokens; the selected scheme and overrides follow nested theme boundaries and owned overlay portals. Reduced motion still removes nonessential interpolation in either scheme.
+
+```tsx
+<UIProvider motion="reduced">
+  <ThemeProvider sourceColor="#6750a4" schemeVariant="expressive"
+    motionScheme="expressive" loadExternalFonts={false}
+    typography={{ plain: 'system-ui' }} shapes={{ medium: '16px' }}>
+    <App />
+  </ThemeProvider>
+</UIProvider>
+```
+
 ## Inheritance and overrides
 
 Omitted preferences inherit. A partial message group merges with the nearest provider; unspecified entries fall back to the parent, then English. Existing instance props such as `title`, `aria-label`, `overflowLabel` and pane-label formatters take precedence. Date and time components accept their own `locale` override.
