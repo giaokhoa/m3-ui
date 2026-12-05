@@ -17,7 +17,6 @@ const coverage = JSON.parse(
 const sizes = JSON.parse(
   await repoFile('packages/tokens/tokens/component/slider-sizes.json'),
 ).component.slider.size;
-const sliderSource = await repoFile('packages/ui/src/components/Slider/Slider.tsx');
 const sliderReadme = await repoFile('packages/ui/src/components/Slider/README.md');
 
 function dimension(token) {
@@ -27,7 +26,7 @@ function dimension(token) {
 test('track-icon audit is pinned to the reviewed Material sources', () => {
   assert.equal(audit.issue, 337);
   assert.equal(audit.disposition, 'intentional-web-adaptation');
-  assert.equal(audit.compose.revision, material3Sources.compose.revision);
+  assert.equal(audit.compose.revision, '059f5aff7b57aa6dc164065e53c55934bec4ee22');
   assert.equal(audit.canonical.materialWeb.revision, material3Sources.materialWeb.revision);
   assert.equal(
     audit.canonical.materialWeb.generatedVersion,
@@ -77,13 +76,12 @@ test('reviewed Compose evidence classifies track icons as sample-only custom-tra
   assert.equal(findings.rangeSlider.trackIconSample, false);
 });
 
-test('m3-ui keeps the intentional web API boundary explicit', () => {
-  const materialProps = sliderSource.match(
-    /interface MaterialSliderProps \{([\s\S]*?)\n\}/,
-  );
-  assert.ok(materialProps, 'MaterialSliderProps must remain inspectable');
-  assert.doesNotMatch(materialProps[1], /\btrackIcon\b/);
-  assert.doesNotMatch(materialProps[1], /\bcustomTrack\b/);
+test('the historical Compose-only decision stays explicit beside the later labs resolution', async () => {
+  const resolution = JSON.parse(await repoFile('packages/tokens/audit/slider-track-icon-resolution-2026-12-05.json'));
+  assert.equal(resolution.historicalReview, 'slider-track-icon-parity.json');
+  assert.equal(resolution.materialWeb.revision, '7513f667486a2d37e089779d10ada87f6516e1ec');
+  assert.equal(resolution.web.prop, 'Slider.trackIcon');
+  assert.deepEqual(resolution.web.supportedSizes, ['medium', 'large', 'xLarge']);
 
   assert.equal(audit.web.dedicatedTrackIconProp, false);
   assert.equal(audit.web.arbitraryComposeTrackComposableProp, false);

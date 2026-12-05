@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-05",
+  "parentIssue": 479,
+  "issue": 484,
+  "historicalReview": "slider-track-icon-parity.json",
+  "historicalReviewModified": false,
+  "disposition": "public-web-capability",
+  "materialWeb": {
+    "repository": "https://github.com/material-components/material-web",
+    "revision": "7513f667486a2d37e089779d10ada87f6516e1ec",
+    "introducedBy": "75c02bf7a3a509a299437134ca52befaaa96be62",
+    "placementFixedBy": "c6e9a66360b1fdac82970dfa5e168a9817b89a93",
+    "files": [
+      {
+        "path": "labs/gb/components/slider/slider-element.ts",
+        "revision": "7513f667486a2d37e089779d10ada87f6516e1ec",
+        "sha256": "bdff305b750a4e96491f48515b55b7724ccf2f26c01b38388e8160069b794469",
+        "lines": 1085
+      },
+      {
+        "path": "labs/gb/components/slider/slider.ts",
+        "revision": "7513f667486a2d37e089779d10ada87f6516e1ec",
+        "sha256": "478363b0cd65e660761ec54ed07075b024603aec4a954e7557cf63ed1ca0196f",
+        "lines": 659
+      },
+      {
+        "path": "labs/gb/components/slider/slider.scss",
+        "revision": "7513f667486a2d37e089779d10ada87f6516e1ec",
+        "sha256": "caa38c8e6b3f3871ff66e366317a60b9ff17882ae881e8f901bf5211e60d52d2",
+        "lines": 712
+      },
+      {
+        "path": "labs/gb/components/slider/_slider-tokens.scss",
+        "revision": "7513f667486a2d37e089779d10ada87f6516e1ec",
+        "sha256": "c35c0644b5636bb822824da3b5b2de5a69f23779fab2ad1a3487b761c2cd32c1",
+        "lines": 87
+      }
+    ]
+  },
+  "compose": {
+    "revision": "b31421bc22fc24b2f987f9858e397c2d426ee1b8",
+    "decision": "The earlier Compose custom-track sample does not establish this API. The later dedicated public Material Web labs slot does."
+  },
+  "web": {
+    "prop": "Slider.trackIcon",
+    "supportedSizes": [
+      "medium",
+      "large",
+      "xLarge"
+    ],
+    "orientation": "horizontal",
+    "range": false,
+    "decorative": true,
+    "accessibility": "aria-hidden and inert subtree; existing RAC native slider owns name, focus, disabled and value semantics",
+    "rtl": "Logical inline positioning; UIProvider locale supplies matching RAC direction",
+    "placement": "Active painted segment must fit icon plus padding on both sides; otherwise place past handle on inactive track",
+    "disabled": "Retains active/inactive icon roles, matching labs; RAC disables all interaction",
+    "forcedColors": "HighlightText on the active Highlight track; Canvas on inactive CanvasText and disabled GrayText tracks"
+  },
+  "canonical": {
+    "iconSize": {
+      "medium": "24px",
+      "large": "24px",
+      "xLarge": "32px"
+    },
+    "historicalSizeAnatomyPaddingPreserved": {
+      "medium": "6px",
+      "large": "6px",
+      "xLarge": "8px"
+    },
+    "newHorizontalPadding": "10px",
+    "activeColor": "{color.role.onPrimary}",
+    "inactiveColor": "{color.role.onSurfaceVariant}",
+    "owner": "component.slider.webCurrent canonical DTCG \u2192 Slider Style Dictionary adapter"
+  },
+  "verification": {
+    "browser": "apps/storybook/visual/slider-track-icon.visual.spec.ts",
+    "runtime": "apps/storybook/visual/material-runtime.visual.spec.ts",
+    "ledger": "docs/material-runtime-sync-2026-12-05.md"
+  }
+}
