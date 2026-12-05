@@ -120,6 +120,18 @@
           "value": 6,
           "unit": "px"
         }
+      },
+      "uncontainedPeriodContainerColor": {
+        "$type": "string",
+        "$value": "{color.role.surfaceContainerLowest}"
+      },
+      "uncontainedPeriodSelectedContainerColor": {
+        "$type": "string",
+        "$value": "{color.role.primaryContainer}"
+      },
+      "uncontainedPeriodSelectedLabelTextColor": {
+        "$type": "string",
+        "$value": "{color.role.onPrimaryContainer}"
       }
     }
   }
