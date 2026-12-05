@@ -2,11 +2,13 @@ import { Suspense, useEffect, useState, useTransition } from 'react';
 import {
   MutableThreePaneScaffoldState,
   PaneAdaptedValue,
-  ThreePaneScaffold,
   defaultPaneScaffoldDirective,
   supportingPaneScaffoldOrder,
   type ThreePaneScaffoldState,
-} from '@m3-ui/ui/layout';
+} from '@m3-ui/ui/layout/core';
+import {
+  ThreePaneScaffold,
+} from '@m3-ui/ui/layout/advanced';
 
 const currentState = {
   primary: PaneAdaptedValue.Expanded,

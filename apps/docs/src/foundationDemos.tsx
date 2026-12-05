@@ -2,8 +2,10 @@ import type { CSSProperties } from 'react';
 import {
   colorRoleToCssVariable,
   createDynamicColorScheme,
-  getMaterialTypeCssProperties,
   schemeToCssVariables,
+} from '@m3-ui/ui/core';
+import {
+  getMaterialTypeCssProperties,
   type ColorRole,
   type MaterialTypeEmphasis,
   type MaterialTypeRole,

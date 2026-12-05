@@ -1,6 +1,8 @@
 import { useRef } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useContainerAdaptiveInfo } from '@m3-ui/ui/layout';
+import {
+  useContainerAdaptiveInfo,
+} from '@m3-ui/ui/experimental';
 
 const meta = {
   title: 'Layout/ContainerAdaptiveInfo',

@@ -3,7 +3,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   DockedEdge,
   DragToResizeState,
-  ListDetailPaneScaffold,
   ListDetailPaneScaffoldRole,
   PaneAdaptStrategy,
   PaneAlignment,
@@ -11,6 +10,9 @@ import {
   calculateThreePaneScaffoldValueFromDirective,
   calculateWindowAdaptiveInfo,
   listDetailPaneScaffoldAdaptStrategies,
+} from '@m3-ui/ui/layout/core';
+import {
+  ListDetailPaneScaffold,
 } from '@m3-ui/ui/layout';
 
 const meta = {

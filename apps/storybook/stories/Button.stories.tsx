@@ -6,8 +6,10 @@ import {
   OutlinedButton,
   TextButton,
   ThemeProvider,
-  buttonShapesForSize,
 } from '@m3-ui/ui';
+import {
+  buttonShapesForSize,
+} from '@m3-ui/ui/advanced';
 
 const meta = {
   title: 'Components/Button',

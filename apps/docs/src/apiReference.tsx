@@ -24,6 +24,10 @@ interface ApiReferenceAnnotation {
 }
 
 interface ApiReferenceEntry {
+  tier: 'stable' | 'advanced' | 'experimental';
+  typeOnly: boolean;
+  importPath: string;
+  importPaths: string[];
   name: string;
   kind: string;
   description: string;
@@ -48,7 +52,7 @@ const data = apiReferenceData as ApiReferenceData;
 export type PublicApiName = keyof typeof apiReferenceData.exports;
 
 export interface ApiReferenceProps {
-  /** Public export name from `@m3-ui/ui`. */
+  /** Public export name from any documented m3-ui entrypoint. */
   name: PublicApiName;
   /** Expand the inherited React/web props section initially. */
   showInherited?: boolean;
@@ -79,7 +83,10 @@ function PropertyTable({
               <td>
                 <code>{property.name}</code>
                 {property.required ? (
-                  <span className="docs-api-reference__required" aria-label="required">
+                  <span
+                    className="docs-api-reference__required"
+                    aria-label="required"
+                  >
                     *
                   </span>
                 ) : null}
@@ -106,7 +113,10 @@ function PropertyTable({
   );
 }
 
-export function ApiReference({ name, showInherited = false }: ApiReferenceProps) {
+export function ApiReference({
+  name,
+  showInherited = false,
+}: ApiReferenceProps) {
   const entry = data.exports[name];
   if (!entry) {
     throw new Error(
@@ -115,8 +125,12 @@ export function ApiReference({ name, showInherited = false }: ApiReferenceProps)
     );
   }
 
-  const localProps = entry.props.filter((property) => property.origin.kind === 'm3-ui');
-  const inheritedProps = entry.props.filter((property) => property.origin.kind !== 'm3-ui');
+  const localProps = entry.props.filter(
+    (property) => property.origin.kind === 'm3-ui',
+  );
+  const inheritedProps = entry.props.filter(
+    (property) => property.origin.kind !== 'm3-ui',
+  );
   const headingId = `api-reference-${entry.name.replace(/[^a-zA-Z0-9_-]+/g, '-').toLowerCase()}`;
 
   return (
@@ -125,21 +139,32 @@ export function ApiReference({ name, showInherited = false }: ApiReferenceProps)
       color="var(--surface-container-low)"
       contentColor="var(--on-surface)"
     >
-      <section className="docs-api-reference__content" aria-labelledby={headingId}>
+      <section
+        className="docs-api-reference__content"
+        aria-labelledby={headingId}
+      >
         <div
           className="docs-api-reference__eyebrow"
           style={getMaterialTypeCssProperties('labelLarge')}
         >
-          Generated public API
+          Generated public API · {entry.tier}
         </div>
         <h3 id={headingId} style={getMaterialTypeCssProperties('titleLarge')}>
           {entry.name}
         </h3>
+        <pre aria-label={`${entry.name} import`}>
+          <code>{`import ${entry.typeOnly ? 'type ' : ''}{ ${entry.name} } from '${entry.importPath}';`}</code>
+        </pre>
         {entry.description ? (
-          <p style={getMaterialTypeCssProperties('bodyMedium')}>{entry.description}</p>
+          <p style={getMaterialTypeCssProperties('bodyMedium')}>
+            {entry.description}
+          </p>
         ) : null}
 
-        <div className="docs-api-reference__signatures" aria-label={`${entry.name} signatures`}>
+        <div
+          className="docs-api-reference__signatures"
+          aria-label={`${entry.name} signatures`}
+        >
           {entry.signatures.map((signature) => (
             <pre key={signature}>
               <code>{signature}</code>
@@ -161,12 +186,18 @@ export function ApiReference({ name, showInherited = false }: ApiReferenceProps)
         {localProps.length > 0 ? (
           <div className="docs-api-reference__props">
             <h4 style={getMaterialTypeCssProperties('titleMedium')}>Props</h4>
-            <PropertyTable label={`${entry.name} props`} properties={localProps} />
+            <PropertyTable
+              label={`${entry.name} props`}
+              properties={localProps}
+            />
           </div>
         ) : null}
 
         {inheritedProps.length > 0 ? (
-          <details className="docs-api-reference__inherited" open={showInherited}>
+          <details
+            className="docs-api-reference__inherited"
+            open={showInherited}
+          >
             <summary style={getMaterialTypeCssProperties('titleSmall')}>
               Inherited React / web props ({inheritedProps.length})
             </summary>
@@ -191,5 +222,42 @@ export function ApiReference({ name, showInherited = false }: ApiReferenceProps)
         ) : null}
       </section>
     </Surface>
+  );
+}
+
+/** Migration rows share the same verified package allowlist as each API reference. */
+export function ApiMigration() {
+  const moved = Object.values(data.exports).filter(
+    (entry) => entry.tier !== 'stable',
+  );
+  return (
+    <div className="docs-api-reference__table-scroll">
+      <table
+        className="docs-api-reference__table"
+        aria-label="Public API import migration"
+      >
+        <thead>
+          <tr>
+            <th>Previous root export</th>
+            <th>Current import</th>
+            <th>Tier</th>
+          </tr>
+        </thead>
+        <tbody>
+          {moved.map((entry) => (
+            <tr key={entry.name}>
+              <td>
+                <code>{entry.name}</code>
+              </td>
+              <td>
+                <code>{entry.importPath}</code>
+                {entry.typeOnly ? ' (type)' : ''}
+              </td>
+              <td>{entry.tier}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }

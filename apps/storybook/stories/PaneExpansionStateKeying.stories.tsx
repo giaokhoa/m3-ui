@@ -2,13 +2,17 @@ import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   PaneAdaptedValue,
-  ThreePaneScaffold,
   ThreePaneScaffoldRole,
-  VerticalDragHandle,
   calculatePaneScaffoldDirective,
   calculateWindowAdaptiveInfo,
   listDetailPaneScaffoldOrder,
   type ThreePaneScaffoldValue,
+} from '@m3-ui/ui/layout/core';
+import {
+  ThreePaneScaffold,
+} from '@m3-ui/ui/layout/advanced';
+import {
+  VerticalDragHandle,
 } from '@m3-ui/ui';
 
 const meta = {

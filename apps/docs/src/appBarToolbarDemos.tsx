@@ -8,9 +8,11 @@ import {
   IconButton,
   TopAppBar,
   VerticalFloatingToolbar,
-  createFloatingToolbarState,
   getMaterialTypeCssProperties,
 } from '@m3-ui/ui';
+import {
+  createFloatingToolbarState,
+} from '@m3-ui/ui/advanced';
 import './app-bar-toolbar-demos.css';
 
 function Icon({ children }: { children: ReactNode }) {

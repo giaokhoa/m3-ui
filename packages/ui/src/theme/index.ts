@@ -1,6 +1,31 @@
-export * from './baseline';
-export * from './cssVariables';
-export * from './dynamic';
-export * from './ThemeProvider';
-export * from './typography/typeScale';
-export * from './types';
+// Generated from scripts/public-exports.mjs. Edit the named allowlist, then run exports:generate.
+// stable interface; client boundary emitted in the package build.
+export {
+  useTheme,
+} from './ThemeContext';
+export type {
+  RippleFocusIndication,
+  ThemeContextValue,
+} from './ThemeContext';
+export {
+  ThemeProvider,
+} from './ThemeProvider';
+export type {
+  ThemeProviderProps,
+  ThemeStyle,
+} from './ThemeProvider';
+export type {
+  ColorCssVariable,
+  ColorRole,
+  ColorScheme,
+  ThemeMode,
+} from './types';
+export {
+  getMaterialTypeCssProperties,
+  getMaterialTypeStyle,
+} from './typography/typeScale';
+export type {
+  MaterialTypeEmphasis,
+  MaterialTypeRole,
+  MaterialTypeStyle,
+} from './typography/typeScale';

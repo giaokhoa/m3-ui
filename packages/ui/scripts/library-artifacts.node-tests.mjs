@@ -15,7 +15,7 @@ test('every selective public family has built JS, declarations, and a stylesheet
   for (const [name, entry] of Object.entries(componentCatalog)) {
     const exported = manifest.exports[`./${name}`];
     assert.equal(exported?.import, `./dist/entries/${name}.js`);
-    assert.equal(exported?.types, entry.module.replace(/^src\//, './dist/').replace(/\.tsx?$/, '.d.ts'));
+    assert.equal(exported?.types, `./dist/entries/${name}.d.ts`);
     await Promise.all([exported.import, exported.types, `dist/styles/${name}.css`]
       .map((file) => access(resolve(packageRoot, file))));
     const styles = await readFile(resolve(packageRoot, `dist/styles/${name}.css`), 'utf8');
@@ -30,7 +30,7 @@ test('published client entries preserve the RSC directive and pure entries stay 
     const source = await readFile(resolve(packageRoot, `dist/${name}.js`), 'utf8');
     assert.equal(/^['"]use client['"];/.test(source), !serverEntryNames.has(name), name);
   }
-  const server = await createServer({ configFile: false, root: packageRoot, server: { middlewareMode: true }, ssr: { noExternal: ['@material/material-color-utilities'] } });
+  const server = await createServer({ configFile: false, root: packageRoot, server: { middlewareMode: true, ws: false }, ssr: { noExternal: ['@material/material-color-utilities'] } });
   t.after(() => server.close());
   const core = await server.ssrLoadModule('/dist/core.js');
   assert.equal(typeof core.getBaselineColorScheme('light').primary, 'string');

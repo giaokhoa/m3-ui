@@ -1,12 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   PaneAdaptedValue,
-  ThreePaneScaffold,
   ThreePaneScaffoldRole,
   listDetailPaneScaffoldOrder,
   type PaneScaffoldDirective,
   type ThreePaneScaffoldValue,
-} from '@m3-ui/ui/layout';
+} from '@m3-ui/ui/layout/core';
+import {
+  ThreePaneScaffold,
+} from '@m3-ui/ui/layout/advanced';
 
 const meta = {
   title: 'Layout/PaneMargins',

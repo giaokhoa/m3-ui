@@ -107,7 +107,9 @@ For baseline themes, generated `@m3-ui/tokens/theme.css` supplies the canonical 
 The variable names are the web projection used by `m3-ui`; they intentionally omit the `--md-sys-` prefix. When JavaScript needs the name of a typed role, use the public helper instead of rebuilding the naming convention:
 
 ```tsx
-import { colorRoleToCssVariable } from '@m3-ui/ui';
+import {
+  colorRoleToCssVariable,
+} from '@m3-ui/ui/core';
 
 const primaryVariable = colorRoleToCssVariable('primary');
 // --primary
