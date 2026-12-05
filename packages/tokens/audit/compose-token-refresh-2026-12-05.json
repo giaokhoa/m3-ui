@@ -1,0 +1,3207 @@
+{
+  "schemaVersion": 1,
+  "issue": 480,
+  "parentIssue": 479,
+  "reviewedAt": "2026-12-05",
+  "buildInput": false,
+  "repository": "androidx/androidx",
+  "fromRevision": "059f5aff7b57aa6dc164065e53c55934bec4ee22",
+  "revision": "b31421bc22fc24b2f987f9858e397c2d426ee1b8",
+  "refreshRevision": "76990c62ac531d3642e624e35eeadfe2298505b7",
+  "refreshUrl": "https://github.com/androidx/androidx/commit/76990c62ac531d3642e624e35eeadfe2298505b7",
+  "inventory": {
+    "previous": 120,
+    "current": 132,
+    "foundation": 18,
+    "component": 114,
+    "reconciled": 131,
+    "excluded": 1,
+    "pending": 0
+  },
+  "generationCounts": {
+    "24.1.2": 3,
+    "41.1.19": 123,
+    "v0_161": 1,
+    "v0_210": 5
+  },
+  "method": {
+    "coverageLevel": "source-file-ownership-with-explicit-semantic-dispositions",
+    "declarationParityClaim": false,
+    "independentNewFileComparisons": "compose-token-new-file-expectations-2026-12-05.json",
+    "semanticDiffScope": "The per-file lists name declarations added, removed or changed across exact pins. Alias resolution and runtime use, not raw diff volume, determine adoption. Complex Kotlin implementation-only objects are not treated as DTCG inputs.",
+    "visualPreservation": "The refresh commit explicitly defers breaking visual changes under b/588071802. Existing source partitions and web adaptations are preserved; only the separate official typography correction changes canonical values in #480."
+  },
+  "removed": [
+    {
+      "file": "TonalButtonTokens.kt",
+      "disposition": "replaced-by-filled-tonal-family",
+      "replacement": "FilledTonalButtonTokens.kt",
+      "reason": "The duplicate tonal generator family was removed. Existing filledTonal canonical colors, disabled policy and toggle role distinctions remain independently reviewed."
+    }
+  ],
+  "historicalEvidence": {
+    "policy": "Dated September drift/reconciliation files retain their reviewed pins and values. This December review is the current resolution, not a retroactive claim that old observations came from the new pin.",
+    "unchangedFiles": {
+      "material-upstream-repin-review.json": "9d09ce783d18c6556486546ed4b390cb433c20de6107fe05931d4006e62e9396",
+      "material-upstream-repin-review-2026-09-11.json": "0d332737208b1c9f5f523873309f9d076936429f5eea0915cb2a210c1eeb2e2b",
+      "typography-normative-review.json": "8bee516a5a533e77c00a6e3f25071fb4a5419f60aabc7c5918eda860848dad56"
+    }
+  },
+  "files": [
+    {
+      "file": "AppBarLargeFlexibleTokens.kt",
+      "change": "modified",
+      "previousFile": "AppBarLargeFlexibleTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "2d09a7ac785c56c1bdfc92f9ffff907746157b1e2688d45ac9586c760a55fe61",
+      "coverageFamily": "app-bar",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "AppBarLargeTokens.kt",
+      "change": "modified",
+      "previousFile": "AppBarLargeTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "bc97676c93f5d010fe6df452bc249972a860a8146b6a6f20026e1830123098cb",
+      "coverageFamily": "app-bar",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "AppBarMediumFlexibleTokens.kt",
+      "change": "modified",
+      "previousFile": "AppBarMediumFlexibleTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "6cf67004e606a01c769683e8b92bdf4e26891bdd4c15c433f01c92cd8267bd31",
+      "coverageFamily": "app-bar",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "AppBarMediumTokens.kt",
+      "change": "modified",
+      "previousFile": "AppBarMediumTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "614b472a0b92c18c4ac78b2f388ca2c535c15011f4724041f11d9fdd43f34610",
+      "coverageFamily": "app-bar",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "AppBarSmallTokens.kt",
+      "change": "modified",
+      "previousFile": "AppBarSmallTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "02241da7a7350d2b47014525d129f1e48f7e582be66fea368a4aa7e73dea2e2f",
+      "coverageFamily": "app-bar",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "SearchContainerHeight",
+          "SearchContainerShape",
+          "SearchLabelTextFont"
+        ],
+        "removed": [],
+        "changed": []
+      }
+    },
+    {
+      "file": "AppBarTokens.kt",
+      "change": "modified",
+      "previousFile": "AppBarTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "78d16074eff1020c6c2c0bd1f3ab13767fd5936d79d7e4278b6c505e611bef03",
+      "coverageFamily": "app-bar",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "SearchContainerColor",
+          "SearchLabelColor",
+          "SearchLeadingSpace",
+          "SearchOnScrollContainerColor",
+          "SearchTrailingSpace"
+        ],
+        "removed": [],
+        "changed": [
+          "IconButtonSpace",
+          "LeadingSpace",
+          "TrailingSpace"
+        ]
+      }
+    },
+    {
+      "file": "AssistChipTokens.kt",
+      "change": "modified",
+      "previousFile": "AssistChipTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "e770948222c814326134a0db87ec02f5efc399506db236408ce81969a67b9152",
+      "coverageFamily": "chip",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "BadgeTokens.kt",
+      "change": "modified",
+      "previousFile": "BadgeTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "f312744cf929ca0b2f5b2b55666090113e4c37cfa4481706d406e7ac84bdfe1a",
+      "coverageFamily": "badge",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "BaselineButtonTokens.kt",
+      "change": "modified",
+      "previousFile": "BaselineButtonTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "02c73fd947c68aeb8826031515697a12306b37e29e8e14c0c85ad6f5d0a1bf73",
+      "coverageFamily": "button",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "FocusIndicatorColor",
+          "LabelText"
+        ],
+        "removed": [
+          "HoveredContainerElevation"
+        ],
+        "changed": [
+          "DisabledIconColor",
+          "DisabledLabelTextColor",
+          "IconLabelSpace",
+          "LeadingSpace",
+          "SelectedContainerShapeRound",
+          "SelectedContainerShapeSquare",
+          "TrailingSpace"
+        ]
+      }
+    },
+    {
+      "file": "BottomAppBarTokens.kt",
+      "change": "unchanged",
+      "previousFile": "BottomAppBarTokens.kt",
+      "generatedVersion": "v0_210",
+      "sha256": "b95023384cbda19d40a6fde99eeeb279db240876e2cfdd8d0a200f0a4ff68125",
+      "coverageFamily": "bottom-app-bar",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "ButtonLargeTokens.kt",
+      "change": "modified",
+      "previousFile": "ButtonLargeTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "74a2a73912a83d933b91aa347dba949a9c29ba64bef069f3c8458cd5b6177215",
+      "coverageFamily": "button",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "LabelText"
+        ],
+        "removed": [],
+        "changed": [
+          "IconLabelSpace",
+          "LeadingSpace",
+          "SelectedContainerShapeRound",
+          "SelectedContainerShapeSquare",
+          "TrailingSpace"
+        ]
+      }
+    },
+    {
+      "file": "ButtonMediumTokens.kt",
+      "change": "modified",
+      "previousFile": "ButtonMediumTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "d52514e456fd09a9e40cf392c72f3781d93a5592f9321244ccc81adec57b0015",
+      "coverageFamily": "button",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "LabelText"
+        ],
+        "removed": [],
+        "changed": [
+          "IconLabelSpace",
+          "LeadingSpace",
+          "SelectedContainerShapeRound",
+          "SelectedContainerShapeSquare",
+          "TrailingSpace"
+        ]
+      }
+    },
+    {
+      "file": "ButtonSmallTokens.kt",
+      "change": "modified",
+      "previousFile": "ButtonSmallTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "9e206d9883eaa10ea4af0e34251ab5031c48d078b0c86328bbee89aa06859b85",
+      "coverageFamily": "button",
+      "coverageStatus": "reconciled",
+      "disposition": "generated-convergence-runtime-preserved",
+      "reason": "The source retains an explicit b/588071802 visual compatibility TODO. Existing canonical/web runtime choices remain reviewed independently of unconsumed generator values.",
+      "declarationChanges": {
+        "added": [
+          "LabelText"
+        ],
+        "removed": [],
+        "changed": [
+          "IconLabelSpace",
+          "LeadingSpace",
+          "SelectedContainerShapeRound",
+          "TrailingSpace"
+        ]
+      }
+    },
+    {
+      "file": "ButtonXLargeTokens.kt",
+      "change": "modified",
+      "previousFile": "ButtonXLargeTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "85da61c995c06e2ee056b678e268493e26d2efdd2780735918021e29edcb6842",
+      "coverageFamily": "button",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "LabelText"
+        ],
+        "removed": [],
+        "changed": [
+          "IconLabelSpace",
+          "LeadingSpace",
+          "SelectedContainerShapeRound",
+          "SelectedContainerShapeSquare",
+          "TrailingSpace"
+        ]
+      }
+    },
+    {
+      "file": "ButtonXSmallTokens.kt",
+      "change": "modified",
+      "previousFile": "ButtonXSmallTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "2b2bcfa7919a8a87bf20544d8ce0ec396cc3e3e6db9f21ef3624d898a2bed84d",
+      "coverageFamily": "button",
+      "coverageStatus": "reconciled",
+      "disposition": "already-represented-web-values",
+      "reason": "Generator spacing changes to 4dp icon gap and 12dp leading/trailing, matching existing expressive canonical XSmall values. Selected round/square shapes become opposite targets; canonical toggle shape policy already models that.",
+      "declarationChanges": {
+        "added": [
+          "LabelText"
+        ],
+        "removed": [],
+        "changed": [
+          "IconLabelSpace",
+          "LeadingSpace",
+          "SelectedContainerShapeRound",
+          "SelectedContainerShapeSquare",
+          "TrailingSpace"
+        ]
+      }
+    },
+    {
+      "file": "CheckboxTokens.kt",
+      "change": "modified",
+      "previousFile": "CheckboxTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "5f270102303db6b3ec7cf0358c80d1d502b99b930ced46e282485ef610159e23",
+      "coverageFamily": "checkbox",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "ChipsTokens.kt",
+      "change": "modified",
+      "previousFile": "ChipsTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "04305c5196bcb6761f60742265500fe731950b36c03c311a31a687099813c5d2",
+      "coverageFamily": "chip",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "FilterPaddingLeading",
+          "FilterPaddingTrailing",
+          "GapHorizontal",
+          "InputPaddingLeading",
+          "InputPaddingTrailing",
+          "PaddingBottom",
+          "PaddingLeadingWithAvatar",
+          "PaddingLeadingWithLeadingIcon",
+          "PaddingTop",
+          "PaddingTrailing",
+          "PressedShapeMotion"
+        ],
+        "removed": [],
+        "changed": []
+      }
+    },
+    {
+      "file": "CircularProgressIndicatorTokens.kt",
+      "change": "modified",
+      "previousFile": "CircularProgressIndicatorTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "401d9a5bf9dc5f39049474b1e999cfe8201f87d9d7a18616619f0eed9fb1e899",
+      "coverageFamily": "progress-indicator",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "LargeSize"
+        ],
+        "removed": [
+          "WaveSize"
+        ],
+        "changed": [
+          "TrackActiveSpace"
+        ]
+      }
+    },
+    {
+      "file": "ColorDarkTokens.kt",
+      "change": "unchanged",
+      "previousFile": "ColorDarkTokens.kt",
+      "generatedVersion": "v0_210",
+      "sha256": "2da1ca902e19448f2c6a9807b859984bd70c5ed563e4f4ccaf3606ce0c6e1668",
+      "coverageFamily": "foundation-color",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "ColorLightTokens.kt",
+      "change": "unchanged",
+      "previousFile": "ColorLightTokens.kt",
+      "generatedVersion": "v0_210",
+      "sha256": "28903596b271fa6822ffc6d14edd24554befd7cd1227261e72d0643fad808007",
+      "coverageFamily": "foundation-color",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "ColorSchemeKeyTokens.kt",
+      "change": "modified",
+      "previousFile": "ColorSchemeKeyTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "5c88c862366df4bd057f9166c726e75bf042fa124969bfed4366b642b0729593",
+      "coverageFamily": "foundation-color",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "ConnectedButtonGroupSmallTokens.kt",
+      "change": "modified",
+      "previousFile": "ConnectedButtonGroupSmallTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "c4bb3002246ac8410d5178a78cad830f021e908dbfe4309781043d0045cd756f",
+      "coverageFamily": "button-group",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "BetweenSpace"
+        ]
+      }
+    },
+    {
+      "file": "DateInputModalTokens.kt",
+      "change": "unchanged",
+      "previousFile": "DateInputModalTokens.kt",
+      "generatedVersion": "v0_161",
+      "sha256": "16d0f84e0622cb2ac7f2b2cecf3a947b1e5a89c088dd3c4fb779940797fb8600",
+      "coverageFamily": "pickers",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "DatePickerModalTokens.kt",
+      "change": "modified",
+      "previousFile": "DatePickerModalTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "f1640c217e49724b3e4bb5afb3df7d1edfd60bae907d403dfa70554e78077de1",
+      "coverageFamily": "pickers",
+      "coverageStatus": "reconciled",
+      "disposition": "generated-convergence-runtime-preserved",
+      "reason": "The source retains an explicit b/588071802 visual compatibility TODO. Existing canonical/web runtime choices remain reviewed independently of unconsumed generator values.",
+      "declarationChanges": {
+        "added": [
+          "SelectionDateInRangeRangeLabelTextColor",
+          "YearContainerHeight",
+          "YearContainerWidth",
+          "YearLabelTextFont",
+          "YearSelectedContainerColor",
+          "YearSelectedLabelTextColor",
+          "YearStateLayerHeight",
+          "YearStateLayerShape",
+          "YearStateLayerWidth",
+          "YearUnselectedLabelTextColor"
+        ],
+        "removed": [
+          "SelectionDateInRangeLabelTextColor",
+          "SelectionYearContainerHeight",
+          "SelectionYearContainerWidth",
+          "SelectionYearLabelTextFont",
+          "SelectionYearSelectedContainerColor",
+          "SelectionYearSelectedLabelTextColor",
+          "SelectionYearStateLayerHeight",
+          "SelectionYearStateLayerShape",
+          "SelectionYearStateLayerWidth",
+          "SelectionYearUnselectedLabelTextColor"
+        ],
+        "changed": []
+      }
+    },
+    {
+      "file": "DialogTokens.kt",
+      "change": "modified",
+      "previousFile": "DialogTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "9820c36b9d988f8587527e09e58509e9ecfe9ed2d42c0871b6e643976762a2c6",
+      "coverageFamily": "dialog",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "DividerTokens.kt",
+      "change": "modified",
+      "previousFile": "DividerTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "51d29fa6c8e7c843903e77050d94af1a35b46812c6702977f79b1f5119320458",
+      "coverageFamily": "divider",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "DockedToolbarTokens.kt",
+      "change": "modified",
+      "previousFile": "DockedToolbarTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "74b5de0f894f38872348de169c52ed312f39d48f8ea399cb15fd41a282f6cd02",
+      "coverageFamily": "toolbar",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [],
+        "removed": [
+          "ContainerColor"
+        ],
+        "changed": [
+          "ContainerLeadingSpace",
+          "ContainerTrailingSpace"
+        ]
+      }
+    },
+    {
+      "file": "DragHandleTokens.kt",
+      "change": "modified",
+      "previousFile": "DragHandleTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "417652aaf65a7f2dce9c8594804292fcb82265704b0f95f002a4a53b83b878df",
+      "coverageFamily": "drag-handle",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "Elevation"
+        ],
+        "removed": [],
+        "changed": []
+      }
+    },
+    {
+      "file": "ElevatedButtonTokens.kt",
+      "change": "modified",
+      "previousFile": "ElevatedButtonTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "e0fc2b8d4bd2d846af40f7f38654f61e43f58791c6251cf814c70b1a4723050d",
+      "coverageFamily": "button",
+      "coverageStatus": "reconciled",
+      "disposition": "generated-convergence-runtime-preserved",
+      "reason": "The source retains an explicit b/588071802 visual compatibility TODO. Existing canonical/web runtime choices remain reviewed independently of unconsumed generator values.",
+      "declarationChanges": {
+        "added": [
+          "SelectedLabelTextColor",
+          "UnselectedLabelTextColor"
+        ],
+        "removed": [
+          "LabelTextSelectedColor",
+          "LabelTextUnselectedColor"
+        ],
+        "changed": [
+          "DisabledIconColor",
+          "UnselectedIconColor"
+        ]
+      }
+    },
+    {
+      "file": "ElevatedCardTokens.kt",
+      "change": "modified",
+      "previousFile": "ElevatedCardTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "6e21006748d18ad1f73e91cda3a41bef5602f01564690750101155bf987f383d",
+      "coverageFamily": "card",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "ElevationTokens.kt",
+      "change": "modified",
+      "previousFile": "ElevationTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "a0ea0ba43cb8d895e2bbf49c9ab35e768a71884d0c20770822692f3c73197bb2",
+      "coverageFamily": "foundation-elevation",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "ExpandedListTokens.kt",
+      "change": "modified",
+      "previousFile": "ExpandedListTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "e46bb475a8111a24bec1d51ce849f6c6aa3b3992c8dca89fec9e2f9e8dd5709e",
+      "coverageFamily": "list",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "ExpressiveMotionTokens.kt",
+      "change": "modified",
+      "previousFile": "ExpressiveMotionTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "08f24c1c36e45903e1037ba999474c50488ec57a9b14db2516a2c3197fd15be2",
+      "coverageFamily": "foundation-motion",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "ExtendedFabLargeTokens.kt",
+      "change": "modified",
+      "previousFile": "ExtendedFabLargeTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "b3c5a651f0193f4244d15c60b5383d48c180f120572aff4517424f78404ea20f",
+      "coverageFamily": "fab",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "LabelText"
+        ],
+        "removed": [],
+        "changed": [
+          "IconLabelSpace",
+          "IconSize"
+        ]
+      }
+    },
+    {
+      "file": "ExtendedFabMediumTokens.kt",
+      "change": "modified",
+      "previousFile": "ExtendedFabMediumTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "2a608d2908e3d8edcfb7c518e4fc0e4410bb40f65be61d47872cafb5847e827c",
+      "coverageFamily": "fab",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "ContainerShape",
+          "LabelText"
+        ],
+        "removed": [],
+        "changed": [
+          "IconLabelSpace"
+        ]
+      }
+    },
+    {
+      "file": "ExtendedFabPrimaryContainerTokens.kt",
+      "change": "added",
+      "previousFile": null,
+      "generatedVersion": "41.1.19",
+      "sha256": "82883f1eb64be6bddeca30d74792d1f65737dbf1ca406ea2b6ce2e54bfef7f69",
+      "coverageFamily": "fab",
+      "coverageStatus": "reconciled",
+      "disposition": "source-repartition-already-represented",
+      "reason": "The 13 newly split PrimaryContainer color/elevation declarations match existing extended.container.primary semantics.",
+      "declarationChanges": {
+        "added": [
+          "ContainerColor",
+          "ContainerElevation",
+          "FocusedContainerElevation",
+          "FocusedIconColor",
+          "FocusedLabelTextColor",
+          "HoveredContainerElevation",
+          "HoveredIconColor",
+          "HoveredLabelTextColor",
+          "IconColor",
+          "LabelTextColor",
+          "PressedContainerElevation",
+          "PressedIconColor",
+          "PressedLabelTextColor"
+        ],
+        "removed": [],
+        "changed": []
+      }
+    },
+    {
+      "file": "ExtendedFabPrimaryTokens.kt",
+      "change": "modified",
+      "previousFile": "ExtendedFabPrimaryTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "a9a98102c293fd73d8e897e58d3fbd1b7889710ca8c21ef498e1fc72c003d7a8",
+      "coverageFamily": "fab",
+      "coverageStatus": "reconciled",
+      "disposition": "source-repartition-already-represented",
+      "reason": "Primary now means Primary/OnPrimary rather than PrimaryContainer/OnPrimaryContainer. Existing canonical extended.variant.primary and extended.container.primary already distinguish both; the new PrimaryContainer file owns the latter.",
+      "declarationChanges": {
+        "added": [
+          "FocusedContainerElevation",
+          "FocusedIconColor",
+          "FocusedLabelTextColor",
+          "HoveredContainerElevation",
+          "HoveredIconColor",
+          "HoveredLabelTextColor"
+        ],
+        "removed": [
+          "ContainerHeight",
+          "ContainerShape",
+          "FocusContainerElevation",
+          "FocusIconColor",
+          "FocusLabelTextColor",
+          "HoverContainerElevation",
+          "HoverIconColor",
+          "HoverLabelTextColor",
+          "IconSize",
+          "LabelTextFont",
+          "LoweredContainerElevation",
+          "LoweredFocusContainerElevation",
+          "LoweredHoverContainerElevation",
+          "LoweredPressedContainerElevation"
+        ],
+        "changed": [
+          "ContainerColor",
+          "IconColor",
+          "LabelTextColor",
+          "PressedIconColor",
+          "PressedLabelTextColor"
+        ]
+      }
+    },
+    {
+      "file": "ExtendedFabSecondaryContainerTokens.kt",
+      "change": "added",
+      "previousFile": null,
+      "generatedVersion": "41.1.19",
+      "sha256": "72ec779e55109415b2cbe85547677b688e3415c7ea2bbbc689914ba0b5b51a16",
+      "coverageFamily": "fab",
+      "coverageStatus": "reconciled",
+      "disposition": "source-repartition-already-represented",
+      "reason": "The 13 newly split SecondaryContainer color/elevation declarations match existing extended.container.secondary semantics.",
+      "declarationChanges": {
+        "added": [
+          "ContainerColor",
+          "ContainerElevation",
+          "FocusedContainerElevation",
+          "FocusedIconColor",
+          "FocusedLabelTextColor",
+          "HoveredContainerElevation",
+          "HoveredIconColor",
+          "HoveredLabelTextColor",
+          "IconColor",
+          "LabelTextColor",
+          "PressedContainerElevation",
+          "PressedIconColor",
+          "PressedLabelTextColor"
+        ],
+        "removed": [],
+        "changed": []
+      }
+    },
+    {
+      "file": "ExtendedFabSmallTokens.kt",
+      "change": "modified",
+      "previousFile": "ExtendedFabSmallTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "a727b44901e1d78cefe94473c574ba0f8c04a19becc54fd27a5a68a943122279",
+      "coverageFamily": "fab",
+      "coverageStatus": "reconciled",
+      "disposition": "generated-convergence-runtime-preserved",
+      "reason": "The source retains an explicit b/588071802 visual compatibility TODO. Existing canonical/web runtime choices remain reviewed independently of unconsumed generator values.",
+      "declarationChanges": {
+        "added": [
+          "LabelText"
+        ],
+        "removed": [],
+        "changed": [
+          "IconLabelSpace",
+          "LeadingSpace",
+          "TrailingSpace"
+        ]
+      }
+    },
+    {
+      "file": "FabBaselineTokens.kt",
+      "change": "modified",
+      "previousFile": "FabBaselineTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "c4d4884b32409bf495f846130a526f8bf2f05b0bf9c48e4a45068dcdae62731f",
+      "coverageFamily": "fab",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "FabLargeTokens.kt",
+      "change": "modified",
+      "previousFile": "FabLargeTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "da14e534d0dbb016361211645a911fd0af3bc9ac0ddd0deee795706835bb0dcb",
+      "coverageFamily": "fab",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "IconSize"
+        ]
+      }
+    },
+    {
+      "file": "FabMediumTokens.kt",
+      "change": "modified",
+      "previousFile": "FabMediumTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "94706fabdac9941586897f858c13d90f4b08111316732e629a24c28e0b6cd9c7",
+      "coverageFamily": "fab",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "ContainerShape"
+        ],
+        "removed": [],
+        "changed": []
+      }
+    },
+    {
+      "file": "FabMenuBaselineTokens.kt",
+      "change": "modified",
+      "previousFile": "FabMenuBaselineTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "7cc26ca70d7817e251fc15e409f9dfa231c7450af4e8a18a0ea00847af4e1e63",
+      "coverageFamily": "fab-menu",
+      "coverageStatus": "reconciled",
+      "disposition": "generated-convergence-runtime-preserved",
+      "reason": "ListItem names become Item names; generated base elevation converges to level 0 already represented by webContainerElevation. Keep legacy level 3 source semantics as historical evidence and the existing web runtime adapter choice.",
+      "declarationChanges": {
+        "added": [
+          "ItemBetweenSpace",
+          "ItemContainerElevation",
+          "ItemContainerHeight",
+          "ItemContainerShape",
+          "ItemIconLabelSpace",
+          "ItemIconSize",
+          "ItemLabelText",
+          "ItemLeadingSpace",
+          "ItemTrailingSpace"
+        ],
+        "removed": [
+          "ListItemBetweenSpace",
+          "ListItemContainerElevation",
+          "ListItemContainerHeight",
+          "ListItemContainerShape",
+          "ListItemIconLabelSpace",
+          "ListItemIconSize",
+          "ListItemLeadingSpace",
+          "ListItemTrailingSpace"
+        ],
+        "changed": [
+          "CloseButtonBetweenSpace"
+        ]
+      }
+    },
+    {
+      "file": "FabMenuPrimaryContainerTokens.kt",
+      "change": "added",
+      "previousFile": null,
+      "generatedVersion": "41.1.19",
+      "sha256": "5eec86cee66c6e6694078b9cc6ecc8d06faa1733664ef1e82ac68702b9afe063",
+      "coverageFamily": "fab-menu",
+      "coverageStatus": "reconciled",
+      "disposition": "source-repartition-already-represented",
+      "reason": "The 12 color/elevation declarations map to existing primaryContainer item role semantics; icon and label state colors share contentColor.",
+      "declarationChanges": {
+        "added": [
+          "ListItemContainerColor",
+          "ListItemFocusedContainerElevation",
+          "ListItemFocusedIconColor",
+          "ListItemFocusedLabelTextColor",
+          "ListItemHoveredContainerElevation",
+          "ListItemHoveredIconColor",
+          "ListItemHoveredLabelTextColor",
+          "ListItemIconColor",
+          "ListItemLabelTextColor",
+          "ListItemPressedContainerElevation",
+          "ListItemPressedIconColor",
+          "ListItemPressedLabelTextColor"
+        ],
+        "removed": [],
+        "changed": []
+      }
+    },
+    {
+      "file": "FabMenuSecondaryContainerTokens.kt",
+      "change": "added",
+      "previousFile": null,
+      "generatedVersion": "41.1.19",
+      "sha256": "f5d6e4d6ef1ba084d9f0bda4204f3f0d537db0b3237d0677398b0548d8688322",
+      "coverageFamily": "fab-menu",
+      "coverageStatus": "reconciled",
+      "disposition": "source-repartition-already-represented",
+      "reason": "The 12 color/elevation declarations map to existing secondaryContainer item role semantics; icon and label state colors share contentColor.",
+      "declarationChanges": {
+        "added": [
+          "ListItemContainerColor",
+          "ListItemFocusedContainerElevation",
+          "ListItemFocusedIconColor",
+          "ListItemFocusedLabelTextColor",
+          "ListItemHoveredContainerElevation",
+          "ListItemHoveredIconColor",
+          "ListItemHoveredLabelTextColor",
+          "ListItemIconColor",
+          "ListItemLabelTextColor",
+          "ListItemPressedContainerElevation",
+          "ListItemPressedIconColor",
+          "ListItemPressedLabelTextColor"
+        ],
+        "removed": [],
+        "changed": []
+      }
+    },
+    {
+      "file": "FabMenuTertiaryContainerTokens.kt",
+      "change": "added",
+      "previousFile": null,
+      "generatedVersion": "41.1.19",
+      "sha256": "fd791ef3c7f1c672898a8a848042adf32278941e2e055ccc45296c94126999de",
+      "coverageFamily": "fab-menu",
+      "coverageStatus": "reconciled",
+      "disposition": "source-repartition-already-represented",
+      "reason": "The 12 color/elevation declarations map to existing tertiaryContainer item role semantics; icon and label state colors share contentColor.",
+      "declarationChanges": {
+        "added": [
+          "ListItemContainerColor",
+          "ListItemFocusedContainerElevation",
+          "ListItemFocusedIconColor",
+          "ListItemFocusedLabelTextColor",
+          "ListItemHoveredContainerElevation",
+          "ListItemHoveredIconColor",
+          "ListItemHoveredLabelTextColor",
+          "ListItemIconColor",
+          "ListItemLabelTextColor",
+          "ListItemPressedContainerElevation",
+          "ListItemPressedIconColor",
+          "ListItemPressedLabelTextColor"
+        ],
+        "removed": [],
+        "changed": []
+      }
+    },
+    {
+      "file": "FabPrimaryContainerTokens.kt",
+      "change": "modified",
+      "previousFile": "FabPrimaryContainerTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "1b3328ff1be9e25da4bd625fdb104775650d7dce2526535d8ed5f2d949335e9d",
+      "coverageFamily": "fab",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "FabPrimaryTokens.kt",
+      "change": "added",
+      "previousFile": null,
+      "generatedVersion": "41.1.19",
+      "sha256": "0371f7ce689be1fb2aa93a69cddabadfc61a97b670d3fde588b58d9a8512ec56",
+      "coverageFamily": "fab",
+      "coverageStatus": "reconciled",
+      "disposition": "source-repartition-already-represented",
+      "reason": "The 9 Primary role/elevation declarations already exist in canonical fab.variant.primary.",
+      "declarationChanges": {
+        "added": [
+          "ContainerColor",
+          "ContainerElevation",
+          "FocusedContainerElevation",
+          "FocusedIconColor",
+          "HoveredContainerElevation",
+          "HoveredIconColor",
+          "IconColor",
+          "PressedContainerElevation",
+          "PressedIconColor"
+        ],
+        "removed": [],
+        "changed": []
+      }
+    },
+    {
+      "file": "FabSecondaryContainerTokens.kt",
+      "change": "modified",
+      "previousFile": "FabSecondaryContainerTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "76c29225552e17159d6d8ebbd33c55678c00f832b7abcb06c67b6c0cb8123d16",
+      "coverageFamily": "fab",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "FabSecondaryTokens.kt",
+      "change": "added",
+      "previousFile": null,
+      "generatedVersion": "41.1.19",
+      "sha256": "20da3b90f90ffa488b8f2c5788bb4aa944b2f436d1764bfc84b67dd51d829fab",
+      "coverageFamily": "fab",
+      "coverageStatus": "reconciled",
+      "disposition": "source-repartition-already-represented",
+      "reason": "The 9 Secondary role/elevation declarations already exist in canonical fab.variant.secondary.",
+      "declarationChanges": {
+        "added": [
+          "ContainerColor",
+          "ContainerElevation",
+          "FocusedContainerElevation",
+          "FocusedIconColor",
+          "HoveredContainerElevation",
+          "HoveredIconColor",
+          "IconColor",
+          "PressedContainerElevation",
+          "PressedIconColor"
+        ],
+        "removed": [],
+        "changed": []
+      }
+    },
+    {
+      "file": "FabSmallTokens.kt",
+      "change": "modified",
+      "previousFile": "FabSmallTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "d09015baeda3fd76f1ece9f5d19c06d57333f25eb7cfe8399bcb482404cf9210",
+      "coverageFamily": "fab",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "FabTertiaryTokens.kt",
+      "change": "added",
+      "previousFile": null,
+      "generatedVersion": "41.1.19",
+      "sha256": "0700d32c7e17ac85e2970b689ee711da616b768041659d5dea32c11c8e959ecf",
+      "coverageFamily": "fab",
+      "coverageStatus": "reconciled",
+      "disposition": "source-repartition-already-represented",
+      "reason": "The 9 Tertiary role/elevation declarations already exist in canonical fab.variant.tertiary.",
+      "declarationChanges": {
+        "added": [
+          "ContainerColor",
+          "ContainerElevation",
+          "FocusedContainerElevation",
+          "FocusedIconColor",
+          "HoveredContainerElevation",
+          "HoveredIconColor",
+          "IconColor",
+          "PressedContainerElevation",
+          "PressedIconColor"
+        ],
+        "removed": [],
+        "changed": []
+      }
+    },
+    {
+      "file": "FilledAutocompleteTokens.kt",
+      "change": "modified",
+      "previousFile": "FilledAutocompleteTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "4afafe798e043e4d8d783b80c2b484b07e3b6f224ec4c1c94ce868f58d40d6c6",
+      "coverageFamily": "autocomplete-search",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "ActiveIndicatorColor",
+          "ActiveIndicatorHeight",
+          "CaretColor",
+          "ContainerColor",
+          "ContainerShape",
+          "DisabledActiveIndicatorColor",
+          "DisabledActiveIndicatorHeight",
+          "DisabledActiveIndicatorOpacity",
+          "DisabledContainerColor",
+          "DisabledContainerOpacity",
+          "DisabledInputTextColor",
+          "DisabledInputTextOpacity",
+          "DisabledLabelTextColor",
+          "DisabledLabelTextOpacity",
+          "DisabledLeadingIconColor",
+          "DisabledLeadingIconOpacity",
+          "DisabledSupportingTextColor",
+          "DisabledSupportingTextOpacity",
+          "DisabledTrailingIconColor",
+          "DisabledTrailingIconOpacity",
+          "ErrorActiveIndicatorColor",
+          "ErrorFocusActiveIndicatorColor",
+          "ErrorFocusCaretColor",
+          "ErrorFocusInputTextColor",
+          "ErrorFocusLabelTextColor",
+          "ErrorFocusLeadingIconColor",
+          "ErrorFocusSupportingTextColor",
+          "ErrorFocusTrailingIconColor",
+          "ErrorHoverActiveIndicatorColor",
+          "ErrorHoverInputTextColor",
+          "ErrorHoverLabelTextColor",
+          "ErrorHoverLeadingIconColor",
+          "ErrorHoverSupportingTextColor",
+          "ErrorHoverTrailingIconColor",
+          "ErrorInputTextColor",
+          "ErrorLabelTextColor",
+          "ErrorLeadingIconColor",
+          "ErrorSupportingTextColor",
+          "ErrorTrailingIconColor",
+          "FocusActiveIndicatorColor",
+          "FocusActiveIndicatorHeight",
+          "FocusInputTextColor",
+          "FocusLabelTextColor",
+          "FocusLeadingIconColor",
+          "FocusSupportingTextColor",
+          "FocusTrailingIconColor",
+          "HoverActiveIndicatorColor",
+          "HoverActiveIndicatorHeight",
+          "HoverInputTextColor",
+          "HoverLabelTextColor",
+          "HoverLeadingIconColor",
+          "HoverSupportingTextColor",
+          "HoverTrailingIconColor",
+          "InputTextColor",
+          "InputTextFont",
+          "LabelTextColor",
+          "LabelTextFont",
+          "LeadingIconColor",
+          "LeadingIconSize",
+          "SupportingTextColor",
+          "SupportingTextFont",
+          "TrailingIconColor",
+          "TrailingIconSize"
+        ],
+        "removed": [
+          "FieldDisabledInputTextColor",
+          "FieldDisabledInputTextOpacity",
+          "FieldDisabledLabelTextColor",
+          "FieldDisabledLabelTextOpacity",
+          "FieldDisabledSupportingTextColor",
+          "FieldDisabledSupportingTextOpacity",
+          "FieldErrorFocusInputTextColor",
+          "FieldErrorFocusLabelTextColor",
+          "FieldErrorFocusSupportingTextColor",
+          "FieldErrorHoverInputTextColor",
+          "FieldErrorHoverLabelTextColor",
+          "FieldErrorHoverSupportingTextColor",
+          "FieldErrorInputTextColor",
+          "FieldErrorLabelTextColor",
+          "FieldErrorSupportingTextColor",
+          "FieldFocusInputTextColor",
+          "FieldFocusLabelTextColor",
+          "FieldFocusSupportingTextColor",
+          "FieldHoverInputTextColor",
+          "FieldHoverLabelTextColor",
+          "FieldHoverSupportingTextColor",
+          "FieldInputTextColor",
+          "FieldInputTextFont",
+          "FieldLabelTextColor",
+          "FieldLabelTextFont",
+          "FieldSupportingTextColor",
+          "FieldSupportingTextFont",
+          "TextFieldActiveIndicatorColor",
+          "TextFieldActiveIndicatorHeight",
+          "TextFieldCaretColor",
+          "TextFieldContainerColor",
+          "TextFieldContainerShape",
+          "TextFieldDisabledActiveIndicatorColor",
+          "TextFieldDisabledActiveIndicatorHeight",
+          "TextFieldDisabledActiveIndicatorOpacity",
+          "TextFieldDisabledContainerColor",
+          "TextFieldDisabledContainerOpacity",
+          "TextFieldDisabledLeadingIconColor",
+          "TextFieldDisabledLeadingIconOpacity",
+          "TextFieldDisabledTrailingIconColor",
+          "TextFieldDisabledTrailingIconOpacity",
+          "TextFieldErrorActiveIndicatorColor",
+          "TextFieldErrorFocusActiveIndicatorColor",
+          "TextFieldErrorFocusCaretColor",
+          "TextFieldErrorFocusLeadingIconColor",
+          "TextFieldErrorFocusTrailingIconColor",
+          "TextFieldErrorHoverActiveIndicatorColor",
+          "TextFieldErrorHoverLeadingIconColor",
+          "TextFieldErrorHoverTrailingIconColor",
+          "TextFieldErrorLeadingIconColor",
+          "TextFieldErrorTrailingIconColor",
+          "TextFieldFocusActiveIndicatorColor",
+          "TextFieldFocusActiveIndicatorHeight",
+          "TextFieldFocusLeadingIconColor",
+          "TextFieldFocusTrailingIconColor",
+          "TextFieldHoverActiveIndicatorColor",
+          "TextFieldHoverActiveIndicatorHeight",
+          "TextFieldHoverLeadingIconColor",
+          "TextFieldHoverTrailingIconColor",
+          "TextFieldLeadingIconColor",
+          "TextFieldLeadingIconSize",
+          "TextFieldTrailingIconColor",
+          "TextFieldTrailingIconSize"
+        ],
+        "changed": []
+      }
+    },
+    {
+      "file": "FilledButtonTokens.kt",
+      "change": "modified",
+      "previousFile": "FilledButtonTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "1304804694398adc8cf4efee7bb9bdf46af147a080ff8106a3a1583cbe3c2798",
+      "coverageFamily": "button",
+      "coverageStatus": "reconciled",
+      "disposition": "generated-convergence-runtime-preserved",
+      "reason": "The source retains an explicit b/588071802 visual compatibility TODO. Existing canonical/web runtime choices remain reviewed independently of unconsumed generator values.",
+      "declarationChanges": {
+        "added": [
+          "SelectedLabelTextColor",
+          "UnselectedLabelTextColor"
+        ],
+        "removed": [
+          "LabelTextSelectedColor",
+          "LabelTextUnselectedColor"
+        ],
+        "changed": [
+          "DisabledIconColor"
+        ]
+      }
+    },
+    {
+      "file": "FilledCardTokens.kt",
+      "change": "modified",
+      "previousFile": "FilledCardTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "4b1804c51d34371b4095649f6b85ec0ddba0d243098a683f08121a3750f7a94f",
+      "coverageFamily": "card",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "FilledIconButtonTokens.kt",
+      "change": "modified",
+      "previousFile": "FilledIconButtonTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "9cfd9c0c926cadd2ca5391baf1f0d1832e098c91d54ccec1dfc82fae753b9b3e",
+      "coverageFamily": "icon-button",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "FilledTextFieldTokens.kt",
+      "change": "modified",
+      "previousFile": "FilledTextFieldTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "5f2bfc28723835fded355c4311ec5655fc4f4c8dbbe5996c589d44486a221e9d",
+      "coverageFamily": "text-field",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "FilledTonalButtonTokens.kt",
+      "change": "modified",
+      "previousFile": "FilledTonalButtonTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "d0c3a08254a6bbf53da22a0049452ff208f639ee16e95fb75c179e7102600a01",
+      "coverageFamily": "button",
+      "coverageStatus": "reconciled",
+      "disposition": "generated-convergence-runtime-preserved",
+      "reason": "Replaces removed TonalButton declarations and expands selection states. Generated disabled container opacity becomes 0.10 and label remains a documented OnSurfaceVariant TODO, while Button runtime explicitly retains 0.12 and OnSurface. Existing reviewed web 0.10/OnSurface policy remains valid.",
+      "declarationChanges": {
+        "added": [
+          "FocusedContainerElevation",
+          "FocusedIconColor",
+          "FocusedLabelTextColor",
+          "HoveredContainerElevation",
+          "HoveredIconColor",
+          "HoveredLabelTextColor",
+          "SelectedContainerColor",
+          "SelectedFocusedIconColor",
+          "SelectedFocusedLabelTextColor",
+          "SelectedHoveredIconColor",
+          "SelectedHoveredLabelTextColor",
+          "SelectedIconColor",
+          "SelectedLabelTextColor",
+          "SelectedPressedIconColor",
+          "SelectedPressedLabelTextColor",
+          "UnselectedContainerColor",
+          "UnselectedFocusedIconColor",
+          "UnselectedFocusedLabelTextColor",
+          "UnselectedHoveredIconColor",
+          "UnselectedHoveredLabelTextColor",
+          "UnselectedIconColor",
+          "UnselectedLabelTextColor",
+          "UnselectedPressedIconColor",
+          "UnselectedPressedLabelTextColor"
+        ],
+        "removed": [
+          "ContainerHeight",
+          "ContainerShape",
+          "FocusContainerElevation",
+          "FocusIconColor",
+          "FocusLabelTextColor",
+          "HoverContainerElevation",
+          "HoverIconColor",
+          "HoverLabelTextColor",
+          "IconSize",
+          "LabelTextFont"
+        ],
+        "changed": [
+          "DisabledContainerOpacity",
+          "DisabledLabelTextColor"
+        ]
+      }
+    },
+    {
+      "file": "FilledTonalIconButtonTokens.kt",
+      "change": "modified",
+      "previousFile": "FilledTonalIconButtonTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "a3324c165b57a45bfcb0485f9b9081e3f95e4937559b4b3df66e5f6483d1d695",
+      "coverageFamily": "icon-button",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "FilterChipTokens.kt",
+      "change": "modified",
+      "previousFile": "FilterChipTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "13c9af4c2e692c3eabb0486addf355fd4b8e0217ae7bd4bbc1ebe2482580ee40",
+      "coverageFamily": "chip",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "FloatingToolbarFabTokens.kt",
+      "change": "added",
+      "previousFile": null,
+      "generatedVersion": "41.1.19",
+      "sha256": "39fd493c4237ed1000fc6a2c2c0617619d60c37789286d2fa3d9b978295804e6",
+      "coverageFamily": "toolbar",
+      "coverageStatus": "reconciled",
+      "disposition": "source-repartition-already-represented",
+      "reason": "The 15 geometry/color/elevation declarations already exist in canonical toolbar.floatingFab.",
+      "declarationChanges": {
+        "added": [
+          "BetweenSpace",
+          "ContainerElevation",
+          "ContainerHeight",
+          "ContainerShape",
+          "ContainerWidth",
+          "IconSize",
+          "MediumContainerElevation",
+          "MediumContainerHeight",
+          "MediumContainerShape",
+          "MediumContainerWidth",
+          "MediumIconSize",
+          "StandardContainerColor",
+          "StandardIconColor",
+          "VibrantContainerColor",
+          "VibrantIconColor"
+        ],
+        "removed": [],
+        "changed": []
+      }
+    },
+    {
+      "file": "FloatingToolbarTokens.kt",
+      "change": "modified",
+      "previousFile": "FloatingToolbarTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "625f3204feed17afddaefa239ec14230bf1813b304b1c8785aebbb2bde9f039d",
+      "coverageFamily": "toolbar",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "ContainerElevation",
+          "HorizontalContainerExternalSpace",
+          "HorizontalContainerHeight",
+          "VerticalContainerExternalSpace",
+          "VerticalContainerWidth"
+        ],
+        "removed": [
+          "ContainerExternalPadding",
+          "ContainerHeight",
+          "StandardContainerColor",
+          "VibrantButtonSelectedContainerColor",
+          "VibrantButtonSelectedIconColor",
+          "VibrantButtonSelectedTextColor",
+          "VibrantButtonUnselectedIconColor",
+          "VibrantButtonUnselectedTextColor",
+          "VibrantContainerColor"
+        ],
+        "changed": [
+          "ContainerBetweenSpace",
+          "ContainerLeadingSpace",
+          "ContainerTrailingSpace"
+        ]
+      }
+    },
+    {
+      "file": "IconButtonLargeTokens.kt",
+      "change": "renamed",
+      "previousFile": "LargeIconButtonTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "8815a11ed3e1ddc366f17043fc9d7ac396db425d3a44babff50d73115521768a",
+      "coverageFamily": "icon-button",
+      "coverageStatus": "reconciled",
+      "disposition": "renamed-reference",
+      "reason": "Update source ownership and links. The semantic web family remains stable; measurement aliases resolve to the reviewed dimensions.",
+      "declarationChanges": {
+        "added": [
+          "DefaultLeadingSpace",
+          "DefaultTrailingSpace"
+        ],
+        "removed": [
+          "UniformLeadingSpace",
+          "UniformTrailingSpace"
+        ],
+        "changed": [
+          "NarrowLeadingSpace",
+          "NarrowTrailingSpace",
+          "WideLeadingSpace",
+          "WideTrailingSpace"
+        ]
+      }
+    },
+    {
+      "file": "IconButtonMediumTokens.kt",
+      "change": "renamed",
+      "previousFile": "MediumIconButtonTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "a1012a4db956011496fc7a175059b03e7cbc52d0c2840b991d692949dcff8d9e",
+      "coverageFamily": "icon-button",
+      "coverageStatus": "reconciled",
+      "disposition": "renamed-reference",
+      "reason": "Update source ownership and links. The semantic web family remains stable; measurement aliases resolve to the reviewed dimensions.",
+      "declarationChanges": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "DefaultLeadingSpace",
+          "DefaultTrailingSpace",
+          "NarrowLeadingSpace",
+          "NarrowTrailingSpace",
+          "WideLeadingSpace",
+          "WideTrailingSpace"
+        ]
+      }
+    },
+    {
+      "file": "IconButtonSmallTokens.kt",
+      "change": "renamed",
+      "previousFile": "SmallIconButtonTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "74cad9c2d1a7c074e16d62c9e2f88e341ad793262a5f207d9cf729ffccacae8f",
+      "coverageFamily": "icon-button",
+      "coverageStatus": "reconciled",
+      "disposition": "renamed-reference",
+      "reason": "Update source ownership and links. The semantic web family remains stable; measurement aliases resolve to the reviewed dimensions.",
+      "declarationChanges": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "DefaultLeadingSpace",
+          "DefaultTrailingSpace",
+          "NarrowLeadingSpace",
+          "NarrowTrailingSpace",
+          "WideLeadingSpace",
+          "WideTrailingSpace"
+        ]
+      }
+    },
+    {
+      "file": "IconButtonTokens.kt",
+      "change": "modified",
+      "previousFile": "IconButtonTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "c440d7bb93eaf60eaa0110f9749954c67c45d999f752754218b58de2f8232393",
+      "coverageFamily": "icon-button",
+      "coverageStatus": "reconciled",
+      "disposition": "source-repartition-already-represented",
+      "reason": "Generic filled/size semantics move into this file; the former standard color declarations move intact to StandardIconButtonTokens. Existing standard, variant and size canonical partitions remain separate.",
+      "declarationChanges": {
+        "added": [
+          "ContainerColor",
+          "ContainerHeight",
+          "ContainerShapeRound",
+          "ContainerShapeSquare",
+          "DefaultLeadingSpace",
+          "DefaultTrailingSpace",
+          "DisabledContainerColor",
+          "DisabledContainerOpacity",
+          "DisabledIconColor",
+          "DisabledIconOpacity",
+          "FocusIndicatorColor",
+          "FocusedIconColor",
+          "HoveredIconColor",
+          "IconColor",
+          "IconSize",
+          "NarrowLeadingSpace",
+          "NarrowTrailingSpace",
+          "PressedContainerShape",
+          "PressedIconColor",
+          "SelectedContainerColor",
+          "SelectedContainerShapeRound",
+          "SelectedContainerShapeSquare",
+          "SelectedFocusedIconColor",
+          "SelectedHoveredIconColor",
+          "SelectedIconColor",
+          "SelectedPressedIconColor",
+          "UnselectedContainerColor",
+          "UnselectedFocusedIconColor",
+          "UnselectedHoveredIconColor",
+          "UnselectedIconColor",
+          "UnselectedPressedIconColor",
+          "WideLeadingSpace",
+          "WideTrailingSpace"
+        ],
+        "removed": [
+          "Color",
+          "DisabledColor",
+          "DisabledOpacity",
+          "FocusedColor",
+          "HoveredColor",
+          "PressedColor",
+          "SelectedColor",
+          "SelectedFocusedColor",
+          "SelectedHoveredColor",
+          "SelectedPressedColor",
+          "UnselectedColor",
+          "UnselectedFocusedColor",
+          "UnselectedHoveredColor",
+          "UnselectedPressedColor"
+        ],
+        "changed": []
+      }
+    },
+    {
+      "file": "IconButtonXLargeTokens.kt",
+      "change": "renamed",
+      "previousFile": "XLargeIconButtonTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "4dccf6882b44f37bf2adadaea6d4a3cda65d423fee0f17245fafcf56c9705c45",
+      "coverageFamily": "icon-button",
+      "coverageStatus": "reconciled",
+      "disposition": "renamed-reference",
+      "reason": "Update source ownership and links. The semantic web family remains stable; measurement aliases resolve to the reviewed dimensions.",
+      "declarationChanges": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "DefaultLeadingSpace",
+          "DefaultTrailingSpace",
+          "NarrowLeadingSpace",
+          "NarrowTrailingSpace",
+          "WideLeadingSpace",
+          "WideTrailingSpace"
+        ]
+      }
+    },
+    {
+      "file": "IconButtonXSmallTokens.kt",
+      "change": "renamed",
+      "previousFile": "XSmallIconButtonTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "91ba924e65347c0b4e518a928433b7aa1e1bf8b26f654f21fa3222a2efe4e746",
+      "coverageFamily": "icon-button",
+      "coverageStatus": "reconciled",
+      "disposition": "renamed-reference",
+      "reason": "Update source ownership and links. The semantic web family remains stable; measurement aliases resolve to the reviewed dimensions.",
+      "declarationChanges": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "DefaultLeadingSpace",
+          "DefaultTrailingSpace",
+          "NarrowLeadingSpace",
+          "NarrowTrailingSpace",
+          "WideLeadingSpace",
+          "WideTrailingSpace"
+        ]
+      }
+    },
+    {
+      "file": "InputChipTokens.kt",
+      "change": "modified",
+      "previousFile": "InputChipTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "e1b7dd7e553262fee61f3011be275c113f8d54f830d2b33c52ab79eba77e5048",
+      "coverageFamily": "chip",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "LinearProgressIndicatorTokens.kt",
+      "change": "modified",
+      "previousFile": "LinearProgressIndicatorTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "5e3cb812626bb97639388cf7b218bb1b9c23dde261fa87251cf29159dd7fd3d7",
+      "coverageFamily": "progress-indicator",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "LargeHeight"
+        ],
+        "removed": [
+          "WaveHeight"
+        ],
+        "changed": [
+          "StopTrailingSpace",
+          "TrackActiveSpace"
+        ]
+      }
+    },
+    {
+      "file": "ListTokens.kt",
+      "change": "modified",
+      "previousFile": "ListTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "54adf1427e2af74f2a3eb3f56dd0d4b88814603efe265364bb11949b61ac6bbf",
+      "coverageFamily": "list",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "DividerBottomSpace",
+          "DividerLeadingSpace",
+          "DividerTopSpace",
+          "DividerTrailingSpace",
+          "ItemBetweenSpace",
+          "ItemBottomSpace",
+          "ItemLeadingSpace",
+          "ItemTopSpace",
+          "ItemTrailingSpace",
+          "SegmentedGap"
+        ]
+      }
+    },
+    {
+      "file": "LoadingIndicatorTokens.kt",
+      "change": "modified",
+      "previousFile": "LoadingIndicatorTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "f2d8b067c03f8be0856ea05955e676b6dff37ed649aad866ccf0cb53690bf085",
+      "coverageFamily": "loading-indicator",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "MeasurementTokens.kt",
+      "change": "added",
+      "previousFile": null,
+      "generatedVersion": "41.1.19",
+      "sha256": "f8ca32b8054615608c11e0fd610e07f8ccc68f70d72a7fc1f111ce960692b245",
+      "coverageFamily": "foundation-measurement",
+      "coverageStatus": "excluded",
+      "disposition": "excluded-generator-alias-scale",
+      "reason": "Resolve the 18 Space aliases when auditing references. Keep existing semantic component dimensions without introducing Android generator identifiers into the public DTCG scale.",
+      "declarationChanges": {
+        "added": [
+          "Space0",
+          "Space100",
+          "Space125",
+          "Space150",
+          "Space175",
+          "Space200",
+          "Space25",
+          "Space250",
+          "Space300",
+          "Space400",
+          "Space450",
+          "Space50",
+          "Space500",
+          "Space600",
+          "Space700",
+          "Space75",
+          "Space800",
+          "Space900"
+        ],
+        "removed": [],
+        "changed": []
+      }
+    },
+    {
+      "file": "MenuTokens.kt",
+      "change": "modified",
+      "previousFile": "MenuTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "1891bc790fc9a2ee62acae515e32ddd703cbdb4ba0bee7d228b7a9e7ecbe1763",
+      "coverageFamily": "menu",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [],
+        "removed": [
+          "FocusIndicatorColor",
+          "ListItemSelectedContainerColor",
+          "ListItemSelectedLabelTextColor",
+          "ListItemSelectedLeadingTrailingIconColor",
+          "MenuListItemLeadingIconColor"
+        ],
+        "changed": []
+      }
+    },
+    {
+      "file": "MotionSchemeKeyTokens.kt",
+      "change": "modified",
+      "previousFile": "MotionSchemeKeyTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "8a142ccb8e26074faee86466fc42c20ec47bd9c2358a0df0d891ec1e8926f417",
+      "coverageFamily": "foundation-motion",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "DefaultEffects",
+          "DefaultSpatial",
+          "FastEffects",
+          "FastSpatial",
+          "SlowEffects",
+          "SlowSpatial"
+        ],
+        "removed": [],
+        "changed": []
+      }
+    },
+    {
+      "file": "MotionTokens.kt",
+      "change": "modified",
+      "previousFile": "MotionTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "fd72d64082389197bb25fcda8c44ea6e129ae5aec22df77e84634c666644f49b",
+      "coverageFamily": "foundation-motion",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "NavigationBarHorizontalItemTokens.kt",
+      "change": "modified",
+      "previousFile": "NavigationBarHorizontalItemTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "cf3e2c187f604a9b2df83d9343435d1369a1bee32220100cd9819103630fedfd",
+      "coverageFamily": "navigation",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "ActiveIndicatorIconLabelSpace",
+          "LabelTextFont"
+        ],
+        "removed": [
+          "IconSize"
+        ],
+        "changed": [
+          "ActiveIndicatorLeadingSpace",
+          "ActiveIndicatorTrailingSpace"
+        ]
+      }
+    },
+    {
+      "file": "NavigationBarTokens.kt",
+      "change": "modified",
+      "previousFile": "NavigationBarTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "ffafb3f99a5b0577fc5d908015a7c052616a19da9571a2e83491792530088ff3",
+      "coverageFamily": "navigation",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "ContainerShape",
+          "ItemIconSize"
+        ],
+        "removed": [
+          "LabelTextFont",
+          "NavShape"
+        ],
+        "changed": [
+          "ItemBetweenSpace"
+        ]
+      }
+    },
+    {
+      "file": "NavigationBarVerticalItemTokens.kt",
+      "change": "modified",
+      "previousFile": "NavigationBarVerticalItemTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "d56f6a91a8874b8156b2f85509b3bbdc72445d358ac8c4f18fb55d09e596a18d",
+      "coverageFamily": "navigation",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "ActiveIndicatorIconLabelSpace",
+          "LabelTextFont"
+        ],
+        "removed": [
+          "IconSize"
+        ],
+        "changed": [
+          "ContainerBetweenSpace"
+        ]
+      }
+    },
+    {
+      "file": "NavigationDrawerTokens.kt",
+      "change": "unchanged",
+      "previousFile": "NavigationDrawerTokens.kt",
+      "generatedVersion": "v0_210",
+      "sha256": "0019bfc1ef12b72ec077a1ddc0c56ed99a52d0b8c3aeaadb9cf73ac9106ad9f6",
+      "coverageFamily": "navigation",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "NavigationRailBaselineItemTokens.kt",
+      "change": "modified",
+      "previousFile": "NavigationRailBaselineItemTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "9b32dcc7efb0a8fc2f290448d240bccc3e4a4f2bd4fa205129f9a3d2efa5b63b",
+      "coverageFamily": "navigation",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "ShortContainerHeight"
+        ],
+        "removed": [],
+        "changed": [
+          "ActiveIndicatorIconLabelSpace",
+          "ActiveIndicatorLeadingSpace",
+          "ActiveIndicatorTrailingSpace",
+          "ContainerVerticalSpace",
+          "HeaderSpaceMinimum"
+        ]
+      }
+    },
+    {
+      "file": "NavigationRailCollapsedTokens.kt",
+      "change": "modified",
+      "previousFile": "NavigationRailCollapsedTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "f4e149d66fc9929f07ce76badbbd10cda255df9779bba3c3606eff6ff6f8e602",
+      "coverageFamily": "navigation",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "ItemVerticalSpace"
+        ]
+      }
+    },
+    {
+      "file": "NavigationRailColorTokens.kt",
+      "change": "modified",
+      "previousFile": "NavigationRailColorTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "30c88fd62f68faddb19595b772cd03a5229bac9b83e5c8ba7d7f6895e097c5fc",
+      "coverageFamily": "navigation",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "NavigationRailExpandedTokens.kt",
+      "change": "modified",
+      "previousFile": "NavigationRailExpandedTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "cf71d80c20f77db3a92686410751d99c9e0e01ac29fa97ea3162ee5e6300ed12",
+      "coverageFamily": "navigation",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "ContainerColor"
+        ],
+        "removed": [],
+        "changed": []
+      }
+    },
+    {
+      "file": "NavigationRailHorizontalItemTokens.kt",
+      "change": "modified",
+      "previousFile": "NavigationRailHorizontalItemTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "66a51cdc74a191a1a1b84aafee3615e353f42cc3067cbdc287259cf3e5707fb7",
+      "coverageFamily": "navigation",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [],
+        "removed": [
+          "LeadingSpace"
+        ],
+        "changed": [
+          "FullWidthLeadingSpace",
+          "FullWidthTrailingSpace",
+          "IconLabelSpace"
+        ]
+      }
+    },
+    {
+      "file": "NavigationRailVerticalItemTokens.kt",
+      "change": "modified",
+      "previousFile": "NavigationRailVerticalItemTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "27f4dae2a1e467118a30357d4a38b490a5d08197afe187e2b21d0998038af671",
+      "coverageFamily": "navigation",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "IconLabelSpace",
+          "LeadingSpace",
+          "TrailingSpace"
+        ]
+      }
+    },
+    {
+      "file": "OutlinedAutocompleteTokens.kt",
+      "change": "modified",
+      "previousFile": "OutlinedAutocompleteTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "0bba869336425f7e9dfb4b646383aa26f931ffdb19219bb6c183ca247febbb9d",
+      "coverageFamily": "autocomplete-search",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "CaretColor",
+          "ContainerColor",
+          "ContainerShape",
+          "DisabledInputTextColor",
+          "DisabledInputTextOpacity",
+          "DisabledLabelTextColor",
+          "DisabledLabelTextOpacity",
+          "DisabledLeadingIconColor",
+          "DisabledLeadingIconOpacity",
+          "DisabledOutlineColor",
+          "DisabledOutlineOpacity",
+          "DisabledOutlineWidth",
+          "DisabledSupportingTextColor",
+          "DisabledSupportingTextOpacity",
+          "DisabledTrailingIconColor",
+          "DisabledTrailingIconOpacity",
+          "ErrorFocusCaretColor",
+          "ErrorFocusInputTextColor",
+          "ErrorFocusLabelTextColor",
+          "ErrorFocusLeadingIconColor",
+          "ErrorFocusOutlineColor",
+          "ErrorFocusSupportingTextColor",
+          "ErrorFocusTrailingIconColor",
+          "ErrorHoverInputTextColor",
+          "ErrorHoverLabelTextColor",
+          "ErrorHoverLeadingIconColor",
+          "ErrorHoverOutlineColor",
+          "ErrorHoverSupportingTextColor",
+          "ErrorHoverTrailingIconColor",
+          "ErrorInputTextColor",
+          "ErrorLabelTextColor",
+          "ErrorLeadingIconColor",
+          "ErrorOutlineColor",
+          "ErrorSupportingTextColor",
+          "ErrorTrailingIconColor",
+          "FocusInputTextColor",
+          "FocusLabelTextColor",
+          "FocusLeadingIconColor",
+          "FocusOutlineColor",
+          "FocusOutlineWidth",
+          "FocusSupportingTextColor",
+          "FocusTrailingIconColor",
+          "HoverInputTextColor",
+          "HoverLabelTextColor",
+          "HoverLeadingIconColor",
+          "HoverOutlineColor",
+          "HoverOutlineWidth",
+          "HoverSupportingTextColor",
+          "HoverTrailingIconColor",
+          "InputTextColor",
+          "InputTextFont",
+          "LabelTextColor",
+          "LabelTextFont",
+          "LeadingIconColor",
+          "LeadingIconSize",
+          "OutlineColor",
+          "OutlineWidth",
+          "SupportingTextColor",
+          "SupportingTextFont",
+          "TrailingIconColor",
+          "TrailingIconSize"
+        ],
+        "removed": [
+          "FieldDisabledInputTextColor",
+          "FieldDisabledInputTextOpacity",
+          "FieldDisabledLabelTextColor",
+          "FieldDisabledLabelTextOpacity",
+          "FieldDisabledSupportingTextColor",
+          "FieldDisabledSupportingTextOpacity",
+          "FieldErrorFocusInputTextColor",
+          "FieldErrorFocusLabelTextColor",
+          "FieldErrorFocusSupportingTextColor",
+          "FieldErrorHoverInputTextColor",
+          "FieldErrorHoverLabelTextColor",
+          "FieldErrorHoverSupportingTextColor",
+          "FieldErrorInputTextColor",
+          "FieldErrorLabelTextColor",
+          "FieldErrorSupportingTextColor",
+          "FieldFocusInputTextColor",
+          "FieldFocusLabelTextColor",
+          "FieldFocusSupportingTextColor",
+          "FieldHoverInputTextColor",
+          "FieldHoverLabelTextColor",
+          "FieldHoverSupportingTextColor",
+          "FieldInputTextColor",
+          "FieldInputTextFont",
+          "FieldLabelTextColor",
+          "FieldLabelTextFont",
+          "FieldSupportingTextColor",
+          "FieldSupportingTextFont",
+          "TextFieldCaretColor",
+          "TextFieldContainerColor",
+          "TextFieldContainerShape",
+          "TextFieldDisabledLeadingIconColor",
+          "TextFieldDisabledLeadingIconOpacity",
+          "TextFieldDisabledOutlineColor",
+          "TextFieldDisabledOutlineOpacity",
+          "TextFieldDisabledOutlineWidth",
+          "TextFieldDisabledTrailingIconColor",
+          "TextFieldDisabledTrailingIconOpacity",
+          "TextFieldErrorFocusCaretColor",
+          "TextFieldErrorFocusLeadingIconColor",
+          "TextFieldErrorFocusOutlineColor",
+          "TextFieldErrorFocusTrailingIconColor",
+          "TextFieldErrorHoverLeadingIconColor",
+          "TextFieldErrorHoverOutlineColor",
+          "TextFieldErrorHoverTrailingIconColor",
+          "TextFieldErrorLeadingIconColor",
+          "TextFieldErrorOutlineColor",
+          "TextFieldErrorTrailingIconColor",
+          "TextFieldFocusLeadingIconColor",
+          "TextFieldFocusOutlineColor",
+          "TextFieldFocusOutlineWidth",
+          "TextFieldFocusTrailingIconColor",
+          "TextFieldHoverLeadingIconColor",
+          "TextFieldHoverOutlineColor",
+          "TextFieldHoverOutlineWidth",
+          "TextFieldHoverTrailingIconColor",
+          "TextFieldLeadingIconColor",
+          "TextFieldLeadingIconSize",
+          "TextFieldOutlineColor",
+          "TextFieldOutlineWidth",
+          "TextFieldTrailingIconColor",
+          "TextFieldTrailingIconSize"
+        ],
+        "changed": []
+      }
+    },
+    {
+      "file": "OutlinedButtonTokens.kt",
+      "change": "modified",
+      "previousFile": "OutlinedButtonTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "e1a1f93cc94a15a8b2593d3929648bf18680705c4dab6c65b4d7436983dc578f",
+      "coverageFamily": "button",
+      "coverageStatus": "reconciled",
+      "disposition": "generated-convergence-runtime-preserved",
+      "reason": "The source retains an explicit b/588071802 visual compatibility TODO. Existing canonical/web runtime choices remain reviewed independently of unconsumed generator values.",
+      "declarationChanges": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "DisabledIconColor"
+        ]
+      }
+    },
+    {
+      "file": "OutlinedCardTokens.kt",
+      "change": "modified",
+      "previousFile": "OutlinedCardTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "83d7376a4f3bef106db7ad207785603b3db422d67c5069aafa18ece3222a8470",
+      "coverageFamily": "card",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "FocusIndicatorColor"
+        ],
+        "removed": [],
+        "changed": []
+      }
+    },
+    {
+      "file": "OutlinedIconButtonTokens.kt",
+      "change": "modified",
+      "previousFile": "OutlinedIconButtonTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "eec31df61370e61b36450b5720459d154a9cec8715be2aec8e75cb7fe25f86c0",
+      "coverageFamily": "icon-button",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "OutlinedSegmentedButtonTokens.kt",
+      "change": "modified",
+      "previousFile": "OutlinedSegmentedButtonTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "aa56e9e2d5534dbe12fd38eda93670a019afdbabc0883d01df929d528d25f3ce",
+      "coverageFamily": "outlined-segmented-button",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "FocusIndicatorColor"
+        ],
+        "removed": [],
+        "changed": []
+      }
+    },
+    {
+      "file": "OutlinedTextFieldTokens.kt",
+      "change": "modified",
+      "previousFile": "OutlinedTextFieldTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "58b0695e06c4be411368a99c5ae6af993ddcd99967a364659a07a5c2bdc12162",
+      "coverageFamily": "text-field",
+      "coverageStatus": "reconciled",
+      "disposition": "generated-convergence-runtime-preserved",
+      "reason": "Generated focus width is now 3dp, matching the existing webCurrent 3px token. Existing legacy 2px source token and runtime policy are preserved; token refresh alone is not authority for changing interaction paint.",
+      "declarationChanges": {
+        "added": [],
+        "removed": [
+          "ContainerHeight"
+        ],
+        "changed": [
+          "FocusOutlineWidth"
+        ]
+      }
+    },
+    {
+      "file": "PaletteTokens.kt",
+      "change": "modified",
+      "previousFile": "PaletteTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "8d4cab3821932d20d4dec19adac671b3fe13db2391fb180d5234d228974308b6",
+      "coverageFamily": "foundation-color",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-vocabulary-extension",
+      "reason": "Existing RGB colors are equivalent to the new hexadecimal notation. New intermediate tones extend the upstream reference palette; current baseline ColorLight/ColorDark role maps are unchanged and runtime dynamic color remains independently generated.",
+      "declarationChanges": {
+        "added": [
+          "Blue0",
+          "Blue10",
+          "Blue100",
+          "Blue20",
+          "Blue30",
+          "Blue40",
+          "Blue50",
+          "Blue60",
+          "Blue70",
+          "Blue80",
+          "Blue90",
+          "Blue95",
+          "Blue98",
+          "BlueVariant0",
+          "BlueVariant10",
+          "BlueVariant100",
+          "BlueVariant20",
+          "BlueVariant30",
+          "BlueVariant40",
+          "BlueVariant50",
+          "BlueVariant60",
+          "BlueVariant70",
+          "BlueVariant80",
+          "BlueVariant90",
+          "BlueVariant95",
+          "BlueVariant98",
+          "Cyan0",
+          "Cyan10",
+          "Cyan100",
+          "Cyan20",
+          "Cyan30",
+          "Cyan40",
+          "Cyan50",
+          "Cyan60",
+          "Cyan70",
+          "Cyan80",
+          "Cyan90",
+          "Cyan95",
+          "Cyan98",
+          "Error98",
+          "Green0",
+          "Green10",
+          "Green100",
+          "Green20",
+          "Green30",
+          "Green40",
+          "Green50",
+          "Green60",
+          "Green70",
+          "Green80",
+          "Green90",
+          "Green95",
+          "Green98",
+          "Grey0",
+          "Grey10",
+          "Grey100",
+          "Grey20",
+          "Grey30",
+          "Grey40",
+          "Grey50",
+          "Grey60",
+          "Grey70",
+          "Grey80",
+          "Grey90",
+          "Grey95",
+          "Grey98",
+          "GreyVariant0",
+          "GreyVariant10",
+          "GreyVariant100",
+          "GreyVariant20",
+          "GreyVariant30",
+          "GreyVariant40",
+          "GreyVariant50",
+          "GreyVariant60",
+          "GreyVariant70",
+          "GreyVariant80",
+          "GreyVariant90",
+          "GreyVariant95",
+          "GreyVariant98",
+          "NeutralVariant98",
+          "Orange0",
+          "Orange10",
+          "Orange100",
+          "Orange20",
+          "Orange30",
+          "Orange40",
+          "Orange50",
+          "Orange60",
+          "Orange70",
+          "Orange80",
+          "Orange90",
+          "Orange95",
+          "Orange98",
+          "Pink0",
+          "Pink10",
+          "Pink100",
+          "Pink20",
+          "Pink30",
+          "Pink40",
+          "Pink50",
+          "Pink60",
+          "Pink70",
+          "Pink80",
+          "Pink90",
+          "Pink95",
+          "Pink98",
+          "Primary98",
+          "Purple0",
+          "Purple10",
+          "Purple100",
+          "Purple20",
+          "Purple30",
+          "Purple40",
+          "Purple50",
+          "Purple60",
+          "Purple70",
+          "Purple80",
+          "Purple90",
+          "Purple95",
+          "Purple98",
+          "Red0",
+          "Red10",
+          "Red100",
+          "Red20",
+          "Red30",
+          "Red40",
+          "Red50",
+          "Red60",
+          "Red70",
+          "Red80",
+          "Red90",
+          "Red95",
+          "Red98",
+          "Secondary98",
+          "Tertiary98",
+          "Yellow0",
+          "Yellow10",
+          "Yellow100",
+          "Yellow20",
+          "Yellow30",
+          "Yellow40",
+          "Yellow50",
+          "Yellow60",
+          "Yellow70",
+          "Yellow80",
+          "Yellow90",
+          "Yellow95",
+          "Yellow98"
+        ],
+        "removed": [],
+        "changed": [
+          "Black",
+          "Error0",
+          "Error10",
+          "Error100",
+          "Error20",
+          "Error30",
+          "Error40",
+          "Error50",
+          "Error60",
+          "Error70",
+          "Error80",
+          "Error90",
+          "Error95",
+          "Error99",
+          "Neutral0",
+          "Neutral10",
+          "Neutral100",
+          "Neutral12",
+          "Neutral17",
+          "Neutral20",
+          "Neutral22",
+          "Neutral24",
+          "Neutral30",
+          "Neutral4",
+          "Neutral40",
+          "Neutral50",
+          "Neutral6",
+          "Neutral60",
+          "Neutral70",
+          "Neutral80",
+          "Neutral87",
+          "Neutral90",
+          "Neutral92",
+          "Neutral94",
+          "Neutral95",
+          "Neutral96",
+          "Neutral98",
+          "Neutral99",
+          "NeutralVariant0",
+          "NeutralVariant10",
+          "NeutralVariant100",
+          "NeutralVariant20",
+          "NeutralVariant30",
+          "NeutralVariant40",
+          "NeutralVariant50",
+          "NeutralVariant60",
+          "NeutralVariant70",
+          "NeutralVariant80",
+          "NeutralVariant90",
+          "NeutralVariant95",
+          "NeutralVariant99",
+          "Primary0",
+          "Primary10",
+          "Primary100",
+          "Primary20",
+          "Primary30",
+          "Primary40",
+          "Primary50",
+          "Primary60",
+          "Primary70",
+          "Primary80",
+          "Primary90",
+          "Primary95",
+          "Primary99",
+          "Secondary0",
+          "Secondary10",
+          "Secondary100",
+          "Secondary20",
+          "Secondary30",
+          "Secondary40",
+          "Secondary50",
+          "Secondary60",
+          "Secondary70",
+          "Secondary80",
+          "Secondary90",
+          "Secondary95",
+          "Secondary99",
+          "Tertiary0",
+          "Tertiary10",
+          "Tertiary100",
+          "Tertiary20",
+          "Tertiary30",
+          "Tertiary40",
+          "Tertiary50",
+          "Tertiary60",
+          "Tertiary70",
+          "Tertiary80",
+          "Tertiary90",
+          "Tertiary95",
+          "Tertiary99",
+          "White"
+        ]
+      }
+    },
+    {
+      "file": "PlainTooltipTokens.kt",
+      "change": "modified",
+      "previousFile": "PlainTooltipTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "f232add270e6024246d778d586891840e6d23ebd16098c0074c954fb39af6f59",
+      "coverageFamily": "tooltip",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "GapTrigger",
+          "MaxHeight",
+          "MaxWidth",
+          "MinHeight",
+          "MinWidth",
+          "PaddingHorizontal",
+          "PaddingVertical",
+          "SupportingTextType"
+        ],
+        "removed": [
+          "SupportingTextFont"
+        ],
+        "changed": []
+      }
+    },
+    {
+      "file": "PrimaryNavigationTabTokens.kt",
+      "change": "modified",
+      "previousFile": "PrimaryNavigationTabTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "f20eccd3bafae13833614249220a67fabc24be0052ea5e8f26719fabd66ada6a",
+      "coverageFamily": "navigation",
+      "coverageStatus": "reconciled",
+      "disposition": "generated-convergence-runtime-preserved",
+      "reason": "The source retains an explicit b/588071802 visual compatibility TODO. Existing canonical/web runtime choices remain reviewed independently of unconsumed generator values.",
+      "declarationChanges": {
+        "added": [
+          "FocusIndicatorColor",
+          "LargeContainerHeight"
+        ],
+        "removed": [
+          "IconAndLabelTextContainerHeight"
+        ],
+        "changed": []
+      }
+    },
+    {
+      "file": "ProgressIndicatorTokens.kt",
+      "change": "modified",
+      "previousFile": "ProgressIndicatorTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "577d3d03a629c711c3c96d8abe8b1aad22b10438227455ebf96c7e1d0684eb2d",
+      "coverageFamily": "progress-indicator",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "RadioButtonTokens.kt",
+      "change": "modified",
+      "previousFile": "RadioButtonTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "b9ac63ab1078e17916a425f3fba10c3c6d6adbfc96b836345c865682e32e4fa1",
+      "coverageFamily": "radio-button",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "ReorderListTokens.kt",
+      "change": "modified",
+      "previousFile": "ReorderListTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "7eee3ee25956554afd5110b3dbbf0c80c066323245e3bfb981c1fceb75d2f494",
+      "coverageFamily": "list",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "RevealListTokens.kt",
+      "change": "modified",
+      "previousFile": "RevealListTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "cf20e384ca995fc3d3d2b6a11f95f8bcf31c0699cffc9e3eb2dd4e2d0c66078a",
+      "coverageFamily": "list",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "RichTooltipTokens.kt",
+      "change": "modified",
+      "previousFile": "RichTooltipTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "108770410a1fb7ede8e7b252d0a2ba456b9b1df9df24473866042b80834fd1a2",
+      "coverageFamily": "tooltip",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "ScrimTokens.kt",
+      "change": "modified",
+      "previousFile": "ScrimTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "6af6ae53613d4d51e80552345f015b70ae51ea205a9562990cd77c8717eebb2f",
+      "coverageFamily": "foundation-scrim",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "SearchBarTokens.kt",
+      "change": "modified",
+      "previousFile": "SearchBarTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "5e504a527a7ee5ccbc65483ee2a813ba236b478b29e556bf5742ffae32b33cab",
+      "coverageFamily": "autocomplete-search",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "ContainedActionsTrailingTrailingSpace",
+          "ContainedAvatarTargetSize",
+          "ContainedIconLabelGap",
+          "ContainedLeadingMargin",
+          "ContainedLeadingSpace",
+          "ContainedMotionSpring",
+          "ContainedNoActionsLeadingSpace",
+          "ContainedNoActionsTrailingSpace",
+          "ContainedTrailingActionsGap",
+          "ContainedTrailingActionsLeadingSpace",
+          "ContainedTrailingMargin",
+          "ContainedTrailingSpace",
+          "IconSize",
+          "LabelTrailingTrailingIconIconSpace",
+          "LeadingLeadingIconIconLabelSpace",
+          "LeadingSpace",
+          "TrailingSpace"
+        ],
+        "removed": [],
+        "changed": []
+      }
+    },
+    {
+      "file": "SearchViewTokens.kt",
+      "change": "modified",
+      "previousFile": "SearchViewTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "1428b65af006650ddff752ee1aa8c5e5407c5efc4d69533c34c1a1a701e5d761",
+      "coverageFamily": "autocomplete-search",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "ContainedBackgroundColor",
+          "ContainedDockedBarResultsGap",
+          "ContainedDockedBarShape",
+          "ContainedDockedResultsShape",
+          "ContainedFullScreenBarContainerHeight",
+          "ContainedIconLabelGap",
+          "ContainedLeadingMargin",
+          "ContainedTrailingMargin",
+          "LabelTrailingTrailingIconIconSpace",
+          "LeadingLeadingIconIconLabelSpace",
+          "LeadingSpace",
+          "TrailingSpace"
+        ],
+        "removed": [],
+        "changed": []
+      }
+    },
+    {
+      "file": "SecondaryNavigationTabTokens.kt",
+      "change": "modified",
+      "previousFile": "SecondaryNavigationTabTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "50ea1903161509fae7cbe20ae2b7a2ded7bdc3f613f4595d9c8f305187199be9",
+      "coverageFamily": "navigation",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "ActiveIndicatorColor",
+          "ActiveIndicatorHeight",
+          "FocusIndicatorColor"
+        ],
+        "removed": [
+          "DividerColor",
+          "DividerHeight"
+        ],
+        "changed": []
+      }
+    },
+    {
+      "file": "SegmentedMenuTokens.kt",
+      "change": "unchanged",
+      "previousFile": "SegmentedMenuTokens.kt",
+      "generatedVersion": "24.1.2",
+      "sha256": "847777c2729e0b753e1be3dd2c4b2b085b25df6c9062ccc858902f768860cdbb",
+      "coverageFamily": "menu",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "ShapeKeyTokens.kt",
+      "change": "modified",
+      "previousFile": "ShapeKeyTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "8a6ea3d6a1563c13c237c67af5f1fa43e4d95b386290b070288272ed956e4031",
+      "coverageFamily": "foundation-shape",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "ShapeTokens.kt",
+      "change": "modified",
+      "previousFile": "ShapeTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "a17a55c86343625e988c75caed994d6b8ab78047f6555f64c82ec52a48db4831",
+      "coverageFamily": "foundation-shape",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "SheetBottomTokens.kt",
+      "change": "modified",
+      "previousFile": "SheetBottomTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "a90da63b4ed2ab24d6f0bd15c31ddb2c4769ab7ae8560edd5e234bd143140c57",
+      "coverageFamily": "sheet-bottom",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "SliderTokens.kt",
+      "change": "modified",
+      "previousFile": "SliderTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "9e14ae1f06ec89ad8927fe32e40a048d384a9176ebf2b1a5808bbbb348e4694d",
+      "coverageFamily": "slider",
+      "coverageStatus": "reconciled",
+      "disposition": "generated-convergence-runtime-preserved",
+      "reason": "Stop colors now match onSecondaryContainer/onPrimary and trailing spacing resolves to 4. These already exist in webCurrent. New shape/disabled-stop vocabulary does not overwrite the reviewed web adapter or historical source tokens.",
+      "declarationChanges": {
+        "added": [
+          "ActiveHandleColor",
+          "ActiveStopIndicatorContainerColor",
+          "ActiveStopIndicatorContainerOpacity",
+          "ActiveTrackOuterCornerCornerSize",
+          "DisabledActiveStopIndicatorContainerColor",
+          "DisabledInactiveStopIndicatorContainerColor",
+          "InactiveStopIndicatorContainerColor",
+          "InactiveStopIndicatorContainerOpacity",
+          "ValueIndicatorLabelLabelTextColor",
+          "ValueIndicatorLabelLabelTextFont"
+        ],
+        "removed": [
+          "ActiveContainerOpacity",
+          "ActiveTrackShapeLeading",
+          "DisabledStopColor",
+          "FocusStopColor",
+          "HoverHandleColor",
+          "HoverStopColor",
+          "InactiveContainerOpacity",
+          "LabelContainerColor",
+          "LabelTextColor",
+          "PressedStopColor",
+          "SliderActiveHandleColor",
+          "ValueIndicatorLabelTextColor",
+          "ValueIndicatorLabelTextFont"
+        ],
+        "changed": [
+          "ActiveHandleLeadingSpace",
+          "ActiveHandlePadding",
+          "ActiveHandleTrailingSpace",
+          "StopIndicatorColor",
+          "StopIndicatorColorSelected",
+          "StopIndicatorTrailingSpace",
+          "ValueIndicatorActiveBottomSpace"
+        ]
+      }
+    },
+    {
+      "file": "SnackbarTokens.kt",
+      "change": "modified",
+      "previousFile": "SnackbarTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "262458c9af6fa12ce3c55cf6d605e087864eb862155f8eccd58f2442b9ab3c6b",
+      "coverageFamily": "snackbar",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [
+          "ContainerHeight",
+          "FocusIconIconColor",
+          "HoverIconIconColor",
+          "LargeContainerHeight",
+          "PressedIconIconColor"
+        ],
+        "removed": [
+          "FocusIconColor",
+          "HoverIconColor",
+          "PressedIconColor",
+          "SingleLineContainerHeight",
+          "TwoLinesContainerHeight"
+        ],
+        "changed": []
+      }
+    },
+    {
+      "file": "SplitButtonLargeTokens.kt",
+      "change": "modified",
+      "previousFile": "SplitButtonLargeTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "219e4db60316b06ac1d9123644ebb0b6b8cfa4cb29a270408d318763c0db791e",
+      "coverageFamily": "split-button",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "BetweenSpace",
+          "LeadingButtonLeadingSpace",
+          "LeadingButtonTrailingSpace"
+        ]
+      }
+    },
+    {
+      "file": "SplitButtonMediumTokens.kt",
+      "change": "modified",
+      "previousFile": "SplitButtonMediumTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "1c4773533b7e72bb382cdf15d576dbe433ee30ac7b1149d5905ad416d7ab5dc1",
+      "coverageFamily": "split-button",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "BetweenSpace",
+          "LeadingButtonLeadingSpace",
+          "LeadingButtonTrailingSpace"
+        ]
+      }
+    },
+    {
+      "file": "SplitButtonSmallTokens.kt",
+      "change": "modified",
+      "previousFile": "SplitButtonSmallTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "df15dfa438f8b9fad973d12a2b5f0d33ae2733d599f333a1c706f305d3ca656f",
+      "coverageFamily": "split-button",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "BetweenSpace",
+          "LeadingButtonLeadingSpace",
+          "LeadingButtonTrailingSpace"
+        ]
+      }
+    },
+    {
+      "file": "SplitButtonXLargeTokens.kt",
+      "change": "modified",
+      "previousFile": "SplitButtonXLargeTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "0de149292e50bd28f0288dcbd842d2a9ab0aacbdec811928eca08f106f3e556b",
+      "coverageFamily": "split-button",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "BetweenSpace",
+          "LeadingButtonLeadingSpace",
+          "LeadingButtonTrailingSpace"
+        ]
+      }
+    },
+    {
+      "file": "SplitButtonXSmallTokens.kt",
+      "change": "modified",
+      "previousFile": "SplitButtonXSmallTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "ed1052786912e7b20af2651e0bfce9d781d8c7c0ef2413e39295c4fc3bc31891",
+      "coverageFamily": "split-button",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-refactor-runtime-preserved",
+      "reason": "Reviewed declaration additions/removals and spacing aliases against the refresh runtime call-site changes. Existing semantic web partitions and independently audited Material Web values remain valid; no blanket copy of generated source is applied.",
+      "declarationChanges": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "BetweenSpace",
+          "LeadingButtonLeadingSpace",
+          "LeadingButtonTrailingSpace"
+        ]
+      }
+    },
+    {
+      "file": "StandardButtonGroupSmallTokens.kt",
+      "change": "renamed",
+      "previousFile": "ButtonGroupSmallTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "2a368a8e2751c236246a27b0f99ca87a6f8525bd5f3275e75231055278c7eb6d",
+      "coverageFamily": "button-group",
+      "coverageStatus": "reconciled",
+      "disposition": "renamed-reference",
+      "reason": "Update source ownership and links. The semantic web family remains stable; measurement aliases resolve to the reviewed dimensions.",
+      "declarationChanges": {
+        "added": [
+          "PressedItemWidthMultiplierPercent"
+        ],
+        "removed": [],
+        "changed": [
+          "BetweenSpace"
+        ]
+      }
+    },
+    {
+      "file": "StandardIconButtonTokens.kt",
+      "change": "added",
+      "previousFile": null,
+      "generatedVersion": "41.1.19",
+      "sha256": "b576b4a305259b705f2b38aae4b4c2db96c205e8b0bd857ed91be8eeef6194a4",
+      "coverageFamily": "icon-button",
+      "coverageStatus": "reconciled",
+      "disposition": "source-repartition-already-represented",
+      "reason": "The 14 declarations preserve the former IconButtonTokens standard color/opacity semantics already canonicalized.",
+      "declarationChanges": {
+        "added": [
+          "Color",
+          "DisabledColor",
+          "DisabledOpacity",
+          "FocusedColor",
+          "HoveredColor",
+          "PressedColor",
+          "SelectedColor",
+          "SelectedFocusedColor",
+          "SelectedHoveredColor",
+          "SelectedPressedColor",
+          "UnselectedColor",
+          "UnselectedFocusedColor",
+          "UnselectedHoveredColor",
+          "UnselectedPressedColor"
+        ],
+        "removed": [],
+        "changed": []
+      }
+    },
+    {
+      "file": "StandardMenuTokens.kt",
+      "change": "unchanged",
+      "previousFile": "StandardMenuTokens.kt",
+      "generatedVersion": "24.1.2",
+      "sha256": "2842b052921ba2a4bfae374f9650d4b47b9b71a76be9f7ca79cad6c140fd514e",
+      "coverageFamily": "menu",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "StandardMotionTokens.kt",
+      "change": "modified",
+      "previousFile": "StandardMotionTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "4124e14213437f8f81d28331a485cace359310e05ad7311e033c3642f67f13c6",
+      "coverageFamily": "foundation-motion",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "StandardToolbarTokens.kt",
+      "change": "added",
+      "previousFile": null,
+      "generatedVersion": "41.1.19",
+      "sha256": "4b4f83a801e776aa78aa659b479b29bf4dfc240ebe27ef509f956cf96102d97d",
+      "coverageFamily": "toolbar",
+      "coverageStatus": "reconciled",
+      "disposition": "source-repartition-already-represented",
+      "reason": "The 24 geometry/color/state declarations already exist in canonical toolbar.standard.",
+      "declarationChanges": {
+        "added": [
+          "ButtonContainerColor",
+          "ContainerColor",
+          "ContainerShape",
+          "DisabledIconColor",
+          "DisabledIconOpacity",
+          "DisabledLabelTextColor",
+          "DisabledLabelTextOpacity",
+          "FocusedIconColor",
+          "FocusedLabelTextColor",
+          "HoveredIconColor",
+          "HoveredLabelTextColor",
+          "IconColor",
+          "LabelTextColor",
+          "PressedIconColor",
+          "PressedLabelTextColor",
+          "SelectedButtonContainerColor",
+          "SelectedFocusedIconColor",
+          "SelectedFocusedLabelTextColor",
+          "SelectedHoveredIconColor",
+          "SelectedHoveredLabelTextColor",
+          "SelectedIconColor",
+          "SelectedLabelTextColor",
+          "SelectedPressedIconColor",
+          "SelectedPressedLabelTextColor"
+        ],
+        "removed": [],
+        "changed": []
+      }
+    },
+    {
+      "file": "StateLayerTokens.kt",
+      "change": "renamed",
+      "previousFile": "StateTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "4ad63297f95008b0d88e1e6cd9a27df409befcdda4cfad086277bb2a6acde863",
+      "coverageFamily": "foundation-state",
+      "coverageStatus": "reconciled",
+      "disposition": "renamed-reference",
+      "reason": "Update source ownership and links. The semantic web family remains stable; measurement aliases resolve to the reviewed dimensions.",
+      "declarationChanges": {
+        "added": [
+          "DisabledOpacity",
+          "DraggedOpacity",
+          "FocusOpacity",
+          "HoverOpacity",
+          "PressedOpacity"
+        ],
+        "removed": [
+          "DraggedStateLayerOpacity",
+          "FocusStateLayerOpacity",
+          "HoverStateLayerOpacity",
+          "PressedStateLayerOpacity"
+        ],
+        "changed": []
+      }
+    },
+    {
+      "file": "SuggestionChipTokens.kt",
+      "change": "modified",
+      "previousFile": "SuggestionChipTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "83ca09ff0a4085175d5b315be689552701059fd028e4950d0f021ea35e636974",
+      "coverageFamily": "chip",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "SwitchTokens.kt",
+      "change": "modified",
+      "previousFile": "SwitchTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "14c9bf81d83657ecf1e6789f92bbdd9b1c20a79123ffc4a637043d743ac0bcaf",
+      "coverageFamily": "switch",
+      "coverageStatus": "reconciled",
+      "disposition": "runtime-change-owned-by-companion",
+      "reason": "Handle aliases and selected interaction icon colors changed; base selected icon color explicitly retains an old visual TODO. Preserve current color policy; drag and press motion are implemented in companion #481.",
+      "declarationChanges": {
+        "added": [
+          "HandleHeight",
+          "HandleWidth"
+        ],
+        "removed": [
+          "IconHandleHeight",
+          "IconHandleWidth"
+        ],
+        "changed": [
+          "SelectedFocusIconColor",
+          "SelectedHoverIconColor",
+          "SelectedPressedIconColor"
+        ]
+      }
+    },
+    {
+      "file": "TextButtonTokens.kt",
+      "change": "modified",
+      "previousFile": "TextButtonTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "69f3050858a887240ecb9ded4e6a2749c084ddca6c24d50fc998f1fe9e72fedf",
+      "coverageFamily": "button",
+      "coverageStatus": "reconciled",
+      "disposition": "generated-convergence-runtime-preserved",
+      "reason": "The source retains an explicit b/588071802 visual compatibility TODO. Existing canonical/web runtime choices remain reviewed independently of unconsumed generator values.",
+      "declarationChanges": {
+        "added": [
+          "DisabledLabelTextColor",
+          "DisabledLabelTextOpacity",
+          "FocusedLabelTextColor",
+          "HoveredLabelTextColor",
+          "LabelTextColor",
+          "PressedLabelTextColor"
+        ],
+        "removed": [
+          "DisabledLabelColor",
+          "DisabledLabelOpacity",
+          "FocusedLabelColor",
+          "HoveredLabelColor",
+          "LabelColor",
+          "PressedLabelColor"
+        ],
+        "changed": [
+          "DisabledIconColor",
+          "FocusedIconColor",
+          "HoveredIconColor",
+          "IconColor",
+          "PressedIconColor"
+        ]
+      }
+    },
+    {
+      "file": "TimeInputTokens.kt",
+      "change": "unchanged",
+      "previousFile": "TimeInputTokens.kt",
+      "generatedVersion": "v0_210",
+      "sha256": "bd6e73db781faa7d684bdef699d7bde2ba6212730c08eb11a46132f7dbcfe269",
+      "coverageFamily": "pickers",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "TimePickerTokens.kt",
+      "change": "modified",
+      "previousFile": "TimePickerTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "baa0140f325f836f940a03bee9955b24cdd1d8e08f141d7617bd99ad22d88ff1",
+      "coverageFamily": "pickers",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "TypeScaleTokens.kt",
+      "change": "modified",
+      "previousFile": "TypeScaleTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "770499a78124d258d250348411bb6de6b6d70fdcfd6e83605d1a96648ca67a2c",
+      "coverageFamily": "foundation-typography",
+      "coverageStatus": "reconciled",
+      "disposition": "corrected-canonical-tracking",
+      "reason": "Adopt the separately reviewed official rounding fix for exactly three baseline roles. Emphasized tracking already matches; five 600/700 weight differences remain explicit.",
+      "declarationChanges": {
+        "added": [],
+        "removed": [],
+        "changed": [
+          "BodyLargeEmphasizedTracking",
+          "BodyMediumTracking",
+          "DisplayLargeEmphasizedTracking",
+          "DisplayLargeTracking",
+          "TitleMediumTracking"
+        ]
+      }
+    },
+    {
+      "file": "TypefaceTokens.kt",
+      "change": "modified",
+      "previousFile": "TypefaceTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "e4e5bd495d2a39b0e2d89b1add8ace8757f4b4292abd4e47cb239230a012420c",
+      "coverageFamily": "foundation-typography",
+      "coverageStatus": "reconciled",
+      "disposition": "reference-vocabulary-extension",
+      "reason": "VariableBrand/VariablePlain Roboto Flex names and WeightSemibold are newly declared. Existing canonical typeface aliases and 600 weight remain valid; adding a variable font default is not implied.",
+      "declarationChanges": {
+        "added": [
+          "VariableBrand",
+          "VariablePlain",
+          "WeightSemibold"
+        ],
+        "removed": [],
+        "changed": []
+      }
+    },
+    {
+      "file": "TypographyKeyTokens.kt",
+      "change": "modified",
+      "previousFile": "TypographyKeyTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "1d574833b2536319a9b4cbe92b53beb39dd97d1d6ddd62ca1ea59291ada7e439",
+      "coverageFamily": "foundation-typography",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "TypographyTokens.kt",
+      "change": "modified",
+      "previousFile": "TypographyTokens.kt",
+      "generatedVersion": "41.1.19",
+      "sha256": "82091a329c2ddfe27c2d65bd9fa60625956e57c9995ff41ef266486d8293d452",
+      "coverageFamily": "foundation-typography",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "VibrantMenuTokens.kt",
+      "change": "unchanged",
+      "previousFile": "VibrantMenuTokens.kt",
+      "generatedVersion": "24.1.2",
+      "sha256": "aeac45794cfc759148405370522e125c544e99329c2bf0c7825c2c5d60eaaab5",
+      "coverageFamily": "menu",
+      "coverageStatus": "reconciled",
+      "disposition": "no-semantic-token-change",
+      "reason": "Declaration values are unchanged across the reviewed pins; generated version/type annotations alone do not change web paint."
+    },
+    {
+      "file": "VibrantToolbarTokens.kt",
+      "change": "added",
+      "previousFile": null,
+      "generatedVersion": "41.1.19",
+      "sha256": "bafa06534760c5a1d85d04a9e87e4c93d2c334d63248b80ccfd66f453945490d",
+      "coverageFamily": "toolbar",
+      "coverageStatus": "reconciled",
+      "disposition": "source-repartition-already-represented",
+      "reason": "The 24 geometry/color/state declarations already exist in canonical toolbar.vibrant.",
+      "declarationChanges": {
+        "added": [
+          "ButtonContainerColor",
+          "ContainerColor",
+          "ContainerShape",
+          "DisabledIconColor",
+          "DisabledIconOpacity",
+          "DisabledLabelTextColor",
+          "DisabledLabelTextOpacity",
+          "FocusedIconColor",
+          "FocusedLabelTextColor",
+          "HoveredIconColor",
+          "HoveredLabelTextColor",
+          "IconColor",
+          "LabelTextColor",
+          "PressedIconColor",
+          "PressedLabelTextColor",
+          "SelectedButtonContainerColor",
+          "SelectedFocusedIconColor",
+          "SelectedFocusedLabelTextColor",
+          "SelectedHoveredIconColor",
+          "SelectedHoveredLabelTextColor",
+          "SelectedIconColor",
+          "SelectedLabelTextColor",
+          "SelectedPressedIconColor",
+          "SelectedPressedLabelTextColor"
+        ],
+        "removed": [],
+        "changed": []
+      }
+    }
+  ]
+}

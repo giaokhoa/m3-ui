@@ -58,6 +58,15 @@ describe('Material type scale', () => {
     });
   });
 
+  it.each([
+    ['displayLarge', '-0.25px'],
+    ['titleMedium', '0.15px'],
+    ['bodyMedium', '0.25px'],
+  ] as const)('exposes the corrected %s tracking through the public typography helpers', (role, expected) => {
+    expect(getMaterialTypeStyle(role).letterSpacing).toBe(expected);
+    expect(getMaterialTypeCssProperties(role).letterSpacing).toBe(expected);
+  });
+
   it('returns CSSProperties-compatible values for app-level prose mapping', () => {
     expect(getMaterialTypeCssProperties('titleMedium')).toEqual(
       getMaterialTypeStyle('titleMedium'),

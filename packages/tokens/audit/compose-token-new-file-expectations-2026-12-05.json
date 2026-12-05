@@ -1,0 +1,1170 @@
+{
+  "schemaVersion": 1,
+  "revision": "b31421bc22fc24b2f987f9858e397c2d426ee1b8",
+  "buildInput": false,
+  "scope": "Every declaration in the 12 new component source files; MeasurementTokens is explicitly excluded as a generator alias scale.",
+  "comparisons": [
+    {
+      "file": "ExtendedFabPrimaryContainerTokens.kt",
+      "token": "ContainerColor",
+      "expression": "ColorSchemeKeyTokens.PrimaryContainer",
+      "expected": "primaryContainer",
+      "canonical": "component.fab.extended.container.primary.containerColor"
+    },
+    {
+      "file": "ExtendedFabPrimaryContainerTokens.kt",
+      "token": "FocusedIconColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimaryContainer",
+      "expected": "onPrimaryContainer",
+      "canonical": "component.fab.extended.container.primary.focusedIconColor"
+    },
+    {
+      "file": "ExtendedFabPrimaryContainerTokens.kt",
+      "token": "FocusedLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimaryContainer",
+      "expected": "onPrimaryContainer",
+      "canonical": "component.fab.extended.container.primary.focusedLabelTextColor"
+    },
+    {
+      "file": "ExtendedFabPrimaryContainerTokens.kt",
+      "token": "HoveredIconColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimaryContainer",
+      "expected": "onPrimaryContainer",
+      "canonical": "component.fab.extended.container.primary.hoveredIconColor"
+    },
+    {
+      "file": "ExtendedFabPrimaryContainerTokens.kt",
+      "token": "HoveredLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimaryContainer",
+      "expected": "onPrimaryContainer",
+      "canonical": "component.fab.extended.container.primary.hoveredLabelTextColor"
+    },
+    {
+      "file": "ExtendedFabPrimaryContainerTokens.kt",
+      "token": "IconColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimaryContainer",
+      "expected": "onPrimaryContainer",
+      "canonical": "component.fab.extended.container.primary.iconColor"
+    },
+    {
+      "file": "ExtendedFabPrimaryContainerTokens.kt",
+      "token": "LabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimaryContainer",
+      "expected": "onPrimaryContainer",
+      "canonical": "component.fab.extended.container.primary.labelTextColor"
+    },
+    {
+      "file": "ExtendedFabPrimaryContainerTokens.kt",
+      "token": "PressedIconColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimaryContainer",
+      "expected": "onPrimaryContainer",
+      "canonical": "component.fab.extended.container.primary.pressedIconColor"
+    },
+    {
+      "file": "ExtendedFabPrimaryContainerTokens.kt",
+      "token": "PressedLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimaryContainer",
+      "expected": "onPrimaryContainer",
+      "canonical": "component.fab.extended.container.primary.pressedLabelTextColor"
+    },
+    {
+      "file": "ExtendedFabPrimaryContainerTokens.kt",
+      "token": "ContainerElevation",
+      "expression": "ElevationTokens.Level3",
+      "expected": "level3",
+      "canonical": "component.fab.extended.container.primary.containerElevation"
+    },
+    {
+      "file": "ExtendedFabPrimaryContainerTokens.kt",
+      "token": "FocusedContainerElevation",
+      "expression": "ElevationTokens.Level3",
+      "expected": "level3",
+      "canonical": "component.fab.extended.container.primary.focusedContainerElevation"
+    },
+    {
+      "file": "ExtendedFabPrimaryContainerTokens.kt",
+      "token": "HoveredContainerElevation",
+      "expression": "ElevationTokens.Level4",
+      "expected": "level4",
+      "canonical": "component.fab.extended.container.primary.hoveredContainerElevation"
+    },
+    {
+      "file": "ExtendedFabPrimaryContainerTokens.kt",
+      "token": "PressedContainerElevation",
+      "expression": "ElevationTokens.Level3",
+      "expected": "level3",
+      "canonical": "component.fab.extended.container.primary.pressedContainerElevation"
+    },
+    {
+      "file": "ExtendedFabSecondaryContainerTokens.kt",
+      "token": "ContainerColor",
+      "expression": "ColorSchemeKeyTokens.SecondaryContainer",
+      "expected": "secondaryContainer",
+      "canonical": "component.fab.extended.container.secondary.containerColor"
+    },
+    {
+      "file": "ExtendedFabSecondaryContainerTokens.kt",
+      "token": "FocusedIconColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondaryContainer",
+      "expected": "onSecondaryContainer",
+      "canonical": "component.fab.extended.container.secondary.focusedIconColor"
+    },
+    {
+      "file": "ExtendedFabSecondaryContainerTokens.kt",
+      "token": "FocusedLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondaryContainer",
+      "expected": "onSecondaryContainer",
+      "canonical": "component.fab.extended.container.secondary.focusedLabelTextColor"
+    },
+    {
+      "file": "ExtendedFabSecondaryContainerTokens.kt",
+      "token": "HoveredIconColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondaryContainer",
+      "expected": "onSecondaryContainer",
+      "canonical": "component.fab.extended.container.secondary.hoveredIconColor"
+    },
+    {
+      "file": "ExtendedFabSecondaryContainerTokens.kt",
+      "token": "HoveredLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondaryContainer",
+      "expected": "onSecondaryContainer",
+      "canonical": "component.fab.extended.container.secondary.hoveredLabelTextColor"
+    },
+    {
+      "file": "ExtendedFabSecondaryContainerTokens.kt",
+      "token": "IconColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondaryContainer",
+      "expected": "onSecondaryContainer",
+      "canonical": "component.fab.extended.container.secondary.iconColor"
+    },
+    {
+      "file": "ExtendedFabSecondaryContainerTokens.kt",
+      "token": "LabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondaryContainer",
+      "expected": "onSecondaryContainer",
+      "canonical": "component.fab.extended.container.secondary.labelTextColor"
+    },
+    {
+      "file": "ExtendedFabSecondaryContainerTokens.kt",
+      "token": "PressedIconColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondaryContainer",
+      "expected": "onSecondaryContainer",
+      "canonical": "component.fab.extended.container.secondary.pressedIconColor"
+    },
+    {
+      "file": "ExtendedFabSecondaryContainerTokens.kt",
+      "token": "PressedLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondaryContainer",
+      "expected": "onSecondaryContainer",
+      "canonical": "component.fab.extended.container.secondary.pressedLabelTextColor"
+    },
+    {
+      "file": "ExtendedFabSecondaryContainerTokens.kt",
+      "token": "ContainerElevation",
+      "expression": "ElevationTokens.Level3",
+      "expected": "level3",
+      "canonical": "component.fab.extended.container.secondary.containerElevation"
+    },
+    {
+      "file": "ExtendedFabSecondaryContainerTokens.kt",
+      "token": "FocusedContainerElevation",
+      "expression": "ElevationTokens.Level3",
+      "expected": "level3",
+      "canonical": "component.fab.extended.container.secondary.focusedContainerElevation"
+    },
+    {
+      "file": "ExtendedFabSecondaryContainerTokens.kt",
+      "token": "HoveredContainerElevation",
+      "expression": "ElevationTokens.Level4",
+      "expected": "level4",
+      "canonical": "component.fab.extended.container.secondary.hoveredContainerElevation"
+    },
+    {
+      "file": "ExtendedFabSecondaryContainerTokens.kt",
+      "token": "PressedContainerElevation",
+      "expression": "ElevationTokens.Level3",
+      "expected": "level3",
+      "canonical": "component.fab.extended.container.secondary.pressedContainerElevation"
+    },
+    {
+      "file": "FabPrimaryTokens.kt",
+      "token": "ContainerColor",
+      "expression": "ColorSchemeKeyTokens.Primary",
+      "expected": "primary",
+      "canonical": "component.fab.variant.primary.containerColor"
+    },
+    {
+      "file": "FabPrimaryTokens.kt",
+      "token": "FocusedIconColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimary",
+      "expected": "onPrimary",
+      "canonical": "component.fab.variant.primary.focusedIconColor"
+    },
+    {
+      "file": "FabPrimaryTokens.kt",
+      "token": "HoveredIconColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimary",
+      "expected": "onPrimary",
+      "canonical": "component.fab.variant.primary.hoveredIconColor"
+    },
+    {
+      "file": "FabPrimaryTokens.kt",
+      "token": "IconColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimary",
+      "expected": "onPrimary",
+      "canonical": "component.fab.variant.primary.iconColor"
+    },
+    {
+      "file": "FabPrimaryTokens.kt",
+      "token": "PressedIconColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimary",
+      "expected": "onPrimary",
+      "canonical": "component.fab.variant.primary.pressedIconColor"
+    },
+    {
+      "file": "FabPrimaryTokens.kt",
+      "token": "ContainerElevation",
+      "expression": "ElevationTokens.Level3",
+      "expected": "level3",
+      "canonical": "component.fab.variant.primary.containerElevation"
+    },
+    {
+      "file": "FabPrimaryTokens.kt",
+      "token": "FocusedContainerElevation",
+      "expression": "ElevationTokens.Level3",
+      "expected": "level3",
+      "canonical": "component.fab.variant.primary.focusedContainerElevation"
+    },
+    {
+      "file": "FabPrimaryTokens.kt",
+      "token": "HoveredContainerElevation",
+      "expression": "ElevationTokens.Level4",
+      "expected": "level4",
+      "canonical": "component.fab.variant.primary.hoveredContainerElevation"
+    },
+    {
+      "file": "FabPrimaryTokens.kt",
+      "token": "PressedContainerElevation",
+      "expression": "ElevationTokens.Level3",
+      "expected": "level3",
+      "canonical": "component.fab.variant.primary.pressedContainerElevation"
+    },
+    {
+      "file": "FabSecondaryTokens.kt",
+      "token": "ContainerColor",
+      "expression": "ColorSchemeKeyTokens.Secondary",
+      "expected": "secondary",
+      "canonical": "component.fab.variant.secondary.containerColor"
+    },
+    {
+      "file": "FabSecondaryTokens.kt",
+      "token": "FocusedIconColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondary",
+      "expected": "onSecondary",
+      "canonical": "component.fab.variant.secondary.focusedIconColor"
+    },
+    {
+      "file": "FabSecondaryTokens.kt",
+      "token": "HoveredIconColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondary",
+      "expected": "onSecondary",
+      "canonical": "component.fab.variant.secondary.hoveredIconColor"
+    },
+    {
+      "file": "FabSecondaryTokens.kt",
+      "token": "IconColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondary",
+      "expected": "onSecondary",
+      "canonical": "component.fab.variant.secondary.iconColor"
+    },
+    {
+      "file": "FabSecondaryTokens.kt",
+      "token": "PressedIconColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondary",
+      "expected": "onSecondary",
+      "canonical": "component.fab.variant.secondary.pressedIconColor"
+    },
+    {
+      "file": "FabSecondaryTokens.kt",
+      "token": "ContainerElevation",
+      "expression": "ElevationTokens.Level3",
+      "expected": "level3",
+      "canonical": "component.fab.variant.secondary.containerElevation"
+    },
+    {
+      "file": "FabSecondaryTokens.kt",
+      "token": "FocusedContainerElevation",
+      "expression": "ElevationTokens.Level3",
+      "expected": "level3",
+      "canonical": "component.fab.variant.secondary.focusedContainerElevation"
+    },
+    {
+      "file": "FabSecondaryTokens.kt",
+      "token": "HoveredContainerElevation",
+      "expression": "ElevationTokens.Level4",
+      "expected": "level4",
+      "canonical": "component.fab.variant.secondary.hoveredContainerElevation"
+    },
+    {
+      "file": "FabSecondaryTokens.kt",
+      "token": "PressedContainerElevation",
+      "expression": "ElevationTokens.Level3",
+      "expected": "level3",
+      "canonical": "component.fab.variant.secondary.pressedContainerElevation"
+    },
+    {
+      "file": "FabTertiaryTokens.kt",
+      "token": "ContainerColor",
+      "expression": "ColorSchemeKeyTokens.Tertiary",
+      "expected": "tertiary",
+      "canonical": "component.fab.variant.tertiary.containerColor"
+    },
+    {
+      "file": "FabTertiaryTokens.kt",
+      "token": "FocusedIconColor",
+      "expression": "ColorSchemeKeyTokens.OnTertiary",
+      "expected": "onTertiary",
+      "canonical": "component.fab.variant.tertiary.focusedIconColor"
+    },
+    {
+      "file": "FabTertiaryTokens.kt",
+      "token": "HoveredIconColor",
+      "expression": "ColorSchemeKeyTokens.OnTertiary",
+      "expected": "onTertiary",
+      "canonical": "component.fab.variant.tertiary.hoveredIconColor"
+    },
+    {
+      "file": "FabTertiaryTokens.kt",
+      "token": "IconColor",
+      "expression": "ColorSchemeKeyTokens.OnTertiary",
+      "expected": "onTertiary",
+      "canonical": "component.fab.variant.tertiary.iconColor"
+    },
+    {
+      "file": "FabTertiaryTokens.kt",
+      "token": "PressedIconColor",
+      "expression": "ColorSchemeKeyTokens.OnTertiary",
+      "expected": "onTertiary",
+      "canonical": "component.fab.variant.tertiary.pressedIconColor"
+    },
+    {
+      "file": "FabTertiaryTokens.kt",
+      "token": "ContainerElevation",
+      "expression": "ElevationTokens.Level3",
+      "expected": "level3",
+      "canonical": "component.fab.variant.tertiary.containerElevation"
+    },
+    {
+      "file": "FabTertiaryTokens.kt",
+      "token": "FocusedContainerElevation",
+      "expression": "ElevationTokens.Level3",
+      "expected": "level3",
+      "canonical": "component.fab.variant.tertiary.focusedContainerElevation"
+    },
+    {
+      "file": "FabTertiaryTokens.kt",
+      "token": "HoveredContainerElevation",
+      "expression": "ElevationTokens.Level4",
+      "expected": "level4",
+      "canonical": "component.fab.variant.tertiary.hoveredContainerElevation"
+    },
+    {
+      "file": "FabTertiaryTokens.kt",
+      "token": "PressedContainerElevation",
+      "expression": "ElevationTokens.Level3",
+      "expected": "level3",
+      "canonical": "component.fab.variant.tertiary.pressedContainerElevation"
+    },
+    {
+      "file": "FabMenuPrimaryContainerTokens.kt",
+      "token": "ListItemContainerColor",
+      "expression": "ColorSchemeKeyTokens.PrimaryContainer",
+      "expected": "primaryContainer",
+      "canonical": "component.fabMenu.listItem.role.primaryContainer.containerColor"
+    },
+    {
+      "file": "FabMenuPrimaryContainerTokens.kt",
+      "token": "ListItemFocusedIconColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimaryContainer",
+      "expected": "onPrimaryContainer",
+      "canonical": "component.fabMenu.listItem.role.primaryContainer.contentColor"
+    },
+    {
+      "file": "FabMenuPrimaryContainerTokens.kt",
+      "token": "ListItemFocusedLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimaryContainer",
+      "expected": "onPrimaryContainer",
+      "canonical": "component.fabMenu.listItem.role.primaryContainer.contentColor"
+    },
+    {
+      "file": "FabMenuPrimaryContainerTokens.kt",
+      "token": "ListItemHoveredIconColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimaryContainer",
+      "expected": "onPrimaryContainer",
+      "canonical": "component.fabMenu.listItem.role.primaryContainer.contentColor"
+    },
+    {
+      "file": "FabMenuPrimaryContainerTokens.kt",
+      "token": "ListItemHoveredLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimaryContainer",
+      "expected": "onPrimaryContainer",
+      "canonical": "component.fabMenu.listItem.role.primaryContainer.contentColor"
+    },
+    {
+      "file": "FabMenuPrimaryContainerTokens.kt",
+      "token": "ListItemIconColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimaryContainer",
+      "expected": "onPrimaryContainer",
+      "canonical": "component.fabMenu.listItem.role.primaryContainer.contentColor"
+    },
+    {
+      "file": "FabMenuPrimaryContainerTokens.kt",
+      "token": "ListItemLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimaryContainer",
+      "expected": "onPrimaryContainer",
+      "canonical": "component.fabMenu.listItem.role.primaryContainer.contentColor"
+    },
+    {
+      "file": "FabMenuPrimaryContainerTokens.kt",
+      "token": "ListItemPressedIconColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimaryContainer",
+      "expected": "onPrimaryContainer",
+      "canonical": "component.fabMenu.listItem.role.primaryContainer.contentColor"
+    },
+    {
+      "file": "FabMenuPrimaryContainerTokens.kt",
+      "token": "ListItemPressedLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimaryContainer",
+      "expected": "onPrimaryContainer",
+      "canonical": "component.fabMenu.listItem.role.primaryContainer.contentColor"
+    },
+    {
+      "file": "FabMenuPrimaryContainerTokens.kt",
+      "token": "ListItemFocusedContainerElevation",
+      "expression": "ElevationTokens.Level3",
+      "expected": "level3",
+      "canonical": "component.fabMenu.listItem.role.primaryContainer.focusedElevation"
+    },
+    {
+      "file": "FabMenuPrimaryContainerTokens.kt",
+      "token": "ListItemHoveredContainerElevation",
+      "expression": "ElevationTokens.Level4",
+      "expected": "level4",
+      "canonical": "component.fabMenu.listItem.role.primaryContainer.hoveredElevation"
+    },
+    {
+      "file": "FabMenuPrimaryContainerTokens.kt",
+      "token": "ListItemPressedContainerElevation",
+      "expression": "ElevationTokens.Level3",
+      "expected": "level3",
+      "canonical": "component.fabMenu.listItem.role.primaryContainer.pressedElevation"
+    },
+    {
+      "file": "FabMenuSecondaryContainerTokens.kt",
+      "token": "ListItemContainerColor",
+      "expression": "ColorSchemeKeyTokens.SecondaryContainer",
+      "expected": "secondaryContainer",
+      "canonical": "component.fabMenu.listItem.role.secondaryContainer.containerColor"
+    },
+    {
+      "file": "FabMenuSecondaryContainerTokens.kt",
+      "token": "ListItemFocusedIconColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondaryContainer",
+      "expected": "onSecondaryContainer",
+      "canonical": "component.fabMenu.listItem.role.secondaryContainer.contentColor"
+    },
+    {
+      "file": "FabMenuSecondaryContainerTokens.kt",
+      "token": "ListItemFocusedLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondaryContainer",
+      "expected": "onSecondaryContainer",
+      "canonical": "component.fabMenu.listItem.role.secondaryContainer.contentColor"
+    },
+    {
+      "file": "FabMenuSecondaryContainerTokens.kt",
+      "token": "ListItemHoveredIconColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondaryContainer",
+      "expected": "onSecondaryContainer",
+      "canonical": "component.fabMenu.listItem.role.secondaryContainer.contentColor"
+    },
+    {
+      "file": "FabMenuSecondaryContainerTokens.kt",
+      "token": "ListItemHoveredLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondaryContainer",
+      "expected": "onSecondaryContainer",
+      "canonical": "component.fabMenu.listItem.role.secondaryContainer.contentColor"
+    },
+    {
+      "file": "FabMenuSecondaryContainerTokens.kt",
+      "token": "ListItemIconColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondaryContainer",
+      "expected": "onSecondaryContainer",
+      "canonical": "component.fabMenu.listItem.role.secondaryContainer.contentColor"
+    },
+    {
+      "file": "FabMenuSecondaryContainerTokens.kt",
+      "token": "ListItemLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondaryContainer",
+      "expected": "onSecondaryContainer",
+      "canonical": "component.fabMenu.listItem.role.secondaryContainer.contentColor"
+    },
+    {
+      "file": "FabMenuSecondaryContainerTokens.kt",
+      "token": "ListItemPressedIconColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondaryContainer",
+      "expected": "onSecondaryContainer",
+      "canonical": "component.fabMenu.listItem.role.secondaryContainer.contentColor"
+    },
+    {
+      "file": "FabMenuSecondaryContainerTokens.kt",
+      "token": "ListItemPressedLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondaryContainer",
+      "expected": "onSecondaryContainer",
+      "canonical": "component.fabMenu.listItem.role.secondaryContainer.contentColor"
+    },
+    {
+      "file": "FabMenuSecondaryContainerTokens.kt",
+      "token": "ListItemFocusedContainerElevation",
+      "expression": "ElevationTokens.Level3",
+      "expected": "level3",
+      "canonical": "component.fabMenu.listItem.role.secondaryContainer.focusedElevation"
+    },
+    {
+      "file": "FabMenuSecondaryContainerTokens.kt",
+      "token": "ListItemHoveredContainerElevation",
+      "expression": "ElevationTokens.Level4",
+      "expected": "level4",
+      "canonical": "component.fabMenu.listItem.role.secondaryContainer.hoveredElevation"
+    },
+    {
+      "file": "FabMenuSecondaryContainerTokens.kt",
+      "token": "ListItemPressedContainerElevation",
+      "expression": "ElevationTokens.Level3",
+      "expected": "level3",
+      "canonical": "component.fabMenu.listItem.role.secondaryContainer.pressedElevation"
+    },
+    {
+      "file": "FabMenuTertiaryContainerTokens.kt",
+      "token": "ListItemContainerColor",
+      "expression": "ColorSchemeKeyTokens.TertiaryContainer",
+      "expected": "tertiaryContainer",
+      "canonical": "component.fabMenu.listItem.role.tertiaryContainer.containerColor"
+    },
+    {
+      "file": "FabMenuTertiaryContainerTokens.kt",
+      "token": "ListItemFocusedIconColor",
+      "expression": "ColorSchemeKeyTokens.OnTertiaryContainer",
+      "expected": "onTertiaryContainer",
+      "canonical": "component.fabMenu.listItem.role.tertiaryContainer.contentColor"
+    },
+    {
+      "file": "FabMenuTertiaryContainerTokens.kt",
+      "token": "ListItemFocusedLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnTertiaryContainer",
+      "expected": "onTertiaryContainer",
+      "canonical": "component.fabMenu.listItem.role.tertiaryContainer.contentColor"
+    },
+    {
+      "file": "FabMenuTertiaryContainerTokens.kt",
+      "token": "ListItemHoveredIconColor",
+      "expression": "ColorSchemeKeyTokens.OnTertiaryContainer",
+      "expected": "onTertiaryContainer",
+      "canonical": "component.fabMenu.listItem.role.tertiaryContainer.contentColor"
+    },
+    {
+      "file": "FabMenuTertiaryContainerTokens.kt",
+      "token": "ListItemHoveredLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnTertiaryContainer",
+      "expected": "onTertiaryContainer",
+      "canonical": "component.fabMenu.listItem.role.tertiaryContainer.contentColor"
+    },
+    {
+      "file": "FabMenuTertiaryContainerTokens.kt",
+      "token": "ListItemIconColor",
+      "expression": "ColorSchemeKeyTokens.OnTertiaryContainer",
+      "expected": "onTertiaryContainer",
+      "canonical": "component.fabMenu.listItem.role.tertiaryContainer.contentColor"
+    },
+    {
+      "file": "FabMenuTertiaryContainerTokens.kt",
+      "token": "ListItemLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnTertiaryContainer",
+      "expected": "onTertiaryContainer",
+      "canonical": "component.fabMenu.listItem.role.tertiaryContainer.contentColor"
+    },
+    {
+      "file": "FabMenuTertiaryContainerTokens.kt",
+      "token": "ListItemPressedIconColor",
+      "expression": "ColorSchemeKeyTokens.OnTertiaryContainer",
+      "expected": "onTertiaryContainer",
+      "canonical": "component.fabMenu.listItem.role.tertiaryContainer.contentColor"
+    },
+    {
+      "file": "FabMenuTertiaryContainerTokens.kt",
+      "token": "ListItemPressedLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnTertiaryContainer",
+      "expected": "onTertiaryContainer",
+      "canonical": "component.fabMenu.listItem.role.tertiaryContainer.contentColor"
+    },
+    {
+      "file": "FabMenuTertiaryContainerTokens.kt",
+      "token": "ListItemFocusedContainerElevation",
+      "expression": "ElevationTokens.Level3",
+      "expected": "level3",
+      "canonical": "component.fabMenu.listItem.role.tertiaryContainer.focusedElevation"
+    },
+    {
+      "file": "FabMenuTertiaryContainerTokens.kt",
+      "token": "ListItemHoveredContainerElevation",
+      "expression": "ElevationTokens.Level4",
+      "expected": "level4",
+      "canonical": "component.fabMenu.listItem.role.tertiaryContainer.hoveredElevation"
+    },
+    {
+      "file": "FabMenuTertiaryContainerTokens.kt",
+      "token": "ListItemPressedContainerElevation",
+      "expression": "ElevationTokens.Level3",
+      "expected": "level3",
+      "canonical": "component.fabMenu.listItem.role.tertiaryContainer.pressedElevation"
+    },
+    {
+      "file": "FloatingToolbarFabTokens.kt",
+      "token": "ContainerShape",
+      "expression": "ShapeKeyTokens.CornerLarge",
+      "expected": "large",
+      "canonical": "component.toolbar.floatingFab.containerShape"
+    },
+    {
+      "file": "FloatingToolbarFabTokens.kt",
+      "token": "MediumContainerShape",
+      "expression": "ShapeKeyTokens.CornerLargeIncreased",
+      "expected": "largeIncreased",
+      "canonical": "component.toolbar.floatingFab.mediumContainerShape"
+    },
+    {
+      "file": "FloatingToolbarFabTokens.kt",
+      "token": "StandardContainerColor",
+      "expression": "ColorSchemeKeyTokens.SecondaryContainer",
+      "expected": "secondaryContainer",
+      "canonical": "component.toolbar.floatingFab.standardContainerColor"
+    },
+    {
+      "file": "FloatingToolbarFabTokens.kt",
+      "token": "StandardIconColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondaryContainer",
+      "expected": "onSecondaryContainer",
+      "canonical": "component.toolbar.floatingFab.standardIconColor"
+    },
+    {
+      "file": "FloatingToolbarFabTokens.kt",
+      "token": "VibrantContainerColor",
+      "expression": "ColorSchemeKeyTokens.TertiaryContainer",
+      "expected": "tertiaryContainer",
+      "canonical": "component.toolbar.floatingFab.vibrantContainerColor"
+    },
+    {
+      "file": "FloatingToolbarFabTokens.kt",
+      "token": "VibrantIconColor",
+      "expression": "ColorSchemeKeyTokens.OnTertiaryContainer",
+      "expected": "onTertiaryContainer",
+      "canonical": "component.toolbar.floatingFab.vibrantIconColor"
+    },
+    {
+      "file": "FloatingToolbarFabTokens.kt",
+      "token": "BetweenSpace",
+      "expression": "MeasurementTokens.Space100",
+      "expected": 8.0,
+      "canonical": "component.toolbar.floatingFab.betweenSpace"
+    },
+    {
+      "file": "FloatingToolbarFabTokens.kt",
+      "token": "ContainerElevation",
+      "expression": "ElevationTokens.Level1",
+      "expected": "level1",
+      "canonical": "component.toolbar.floatingFab.containerElevation"
+    },
+    {
+      "file": "FloatingToolbarFabTokens.kt",
+      "token": "ContainerHeight",
+      "expression": "56.0.dp",
+      "expected": 56.0,
+      "canonical": "component.toolbar.floatingFab.containerHeight"
+    },
+    {
+      "file": "FloatingToolbarFabTokens.kt",
+      "token": "ContainerWidth",
+      "expression": "56.0.dp",
+      "expected": 56.0,
+      "canonical": "component.toolbar.floatingFab.containerWidth"
+    },
+    {
+      "file": "FloatingToolbarFabTokens.kt",
+      "token": "IconSize",
+      "expression": "24.0.dp",
+      "expected": 24.0,
+      "canonical": "component.toolbar.floatingFab.iconSize"
+    },
+    {
+      "file": "FloatingToolbarFabTokens.kt",
+      "token": "MediumContainerElevation",
+      "expression": "ElevationTokens.Level2",
+      "expected": "level2",
+      "canonical": "component.toolbar.floatingFab.mediumContainerElevation"
+    },
+    {
+      "file": "FloatingToolbarFabTokens.kt",
+      "token": "MediumContainerHeight",
+      "expression": "80.0.dp",
+      "expected": 80.0,
+      "canonical": "component.toolbar.floatingFab.mediumContainerHeight"
+    },
+    {
+      "file": "FloatingToolbarFabTokens.kt",
+      "token": "MediumContainerWidth",
+      "expression": "80.0.dp",
+      "expected": 80.0,
+      "canonical": "component.toolbar.floatingFab.mediumContainerWidth"
+    },
+    {
+      "file": "FloatingToolbarFabTokens.kt",
+      "token": "MediumIconSize",
+      "expression": "28.0.dp",
+      "expected": 28.0,
+      "canonical": "component.toolbar.floatingFab.mediumIconSize"
+    },
+    {
+      "file": "StandardToolbarTokens.kt",
+      "token": "ButtonContainerColor",
+      "expression": "ColorSchemeKeyTokens.SurfaceContainer",
+      "expected": "surfaceContainer",
+      "canonical": "component.toolbar.standard.buttonContainerColor"
+    },
+    {
+      "file": "StandardToolbarTokens.kt",
+      "token": "ContainerColor",
+      "expression": "ColorSchemeKeyTokens.SurfaceContainer",
+      "expected": "surfaceContainer",
+      "canonical": "component.toolbar.standard.containerColor"
+    },
+    {
+      "file": "StandardToolbarTokens.kt",
+      "token": "ContainerShape",
+      "expression": "ShapeKeyTokens.CornerFull",
+      "expected": "full",
+      "canonical": "component.toolbar.standard.containerShape"
+    },
+    {
+      "file": "StandardToolbarTokens.kt",
+      "token": "DisabledIconColor",
+      "expression": "ColorSchemeKeyTokens.OnSurface",
+      "expected": "onSurface",
+      "canonical": "component.toolbar.standard.disabledIconColor"
+    },
+    {
+      "file": "StandardToolbarTokens.kt",
+      "token": "DisabledLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnSurface",
+      "expected": "onSurface",
+      "canonical": "component.toolbar.standard.disabledLabelTextColor"
+    },
+    {
+      "file": "StandardToolbarTokens.kt",
+      "token": "FocusedIconColor",
+      "expression": "ColorSchemeKeyTokens.OnSurfaceVariant",
+      "expected": "onSurfaceVariant",
+      "canonical": "component.toolbar.standard.focusedIconColor"
+    },
+    {
+      "file": "StandardToolbarTokens.kt",
+      "token": "FocusedLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnSurfaceVariant",
+      "expected": "onSurfaceVariant",
+      "canonical": "component.toolbar.standard.focusedLabelTextColor"
+    },
+    {
+      "file": "StandardToolbarTokens.kt",
+      "token": "HoveredIconColor",
+      "expression": "ColorSchemeKeyTokens.OnSurfaceVariant",
+      "expected": "onSurfaceVariant",
+      "canonical": "component.toolbar.standard.hoveredIconColor"
+    },
+    {
+      "file": "StandardToolbarTokens.kt",
+      "token": "HoveredLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnSurfaceVariant",
+      "expected": "onSurfaceVariant",
+      "canonical": "component.toolbar.standard.hoveredLabelTextColor"
+    },
+    {
+      "file": "StandardToolbarTokens.kt",
+      "token": "IconColor",
+      "expression": "ColorSchemeKeyTokens.OnSurfaceVariant",
+      "expected": "onSurfaceVariant",
+      "canonical": "component.toolbar.standard.iconColor"
+    },
+    {
+      "file": "StandardToolbarTokens.kt",
+      "token": "LabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnSurfaceVariant",
+      "expected": "onSurfaceVariant",
+      "canonical": "component.toolbar.standard.labelTextColor"
+    },
+    {
+      "file": "StandardToolbarTokens.kt",
+      "token": "PressedIconColor",
+      "expression": "ColorSchemeKeyTokens.OnSurfaceVariant",
+      "expected": "onSurfaceVariant",
+      "canonical": "component.toolbar.standard.pressedIconColor"
+    },
+    {
+      "file": "StandardToolbarTokens.kt",
+      "token": "PressedLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnSurfaceVariant",
+      "expected": "onSurfaceVariant",
+      "canonical": "component.toolbar.standard.pressedLabelTextColor"
+    },
+    {
+      "file": "StandardToolbarTokens.kt",
+      "token": "SelectedButtonContainerColor",
+      "expression": "ColorSchemeKeyTokens.SecondaryContainer",
+      "expected": "secondaryContainer",
+      "canonical": "component.toolbar.standard.selectedButtonContainerColor"
+    },
+    {
+      "file": "StandardToolbarTokens.kt",
+      "token": "SelectedFocusedIconColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondaryContainer",
+      "expected": "onSecondaryContainer",
+      "canonical": "component.toolbar.standard.selectedFocusedIconColor"
+    },
+    {
+      "file": "StandardToolbarTokens.kt",
+      "token": "SelectedFocusedLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondaryContainer",
+      "expected": "onSecondaryContainer",
+      "canonical": "component.toolbar.standard.selectedFocusedLabelTextColor"
+    },
+    {
+      "file": "StandardToolbarTokens.kt",
+      "token": "SelectedHoveredIconColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondaryContainer",
+      "expected": "onSecondaryContainer",
+      "canonical": "component.toolbar.standard.selectedHoveredIconColor"
+    },
+    {
+      "file": "StandardToolbarTokens.kt",
+      "token": "SelectedHoveredLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondaryContainer",
+      "expected": "onSecondaryContainer",
+      "canonical": "component.toolbar.standard.selectedHoveredLabelTextColor"
+    },
+    {
+      "file": "StandardToolbarTokens.kt",
+      "token": "SelectedIconColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondaryContainer",
+      "expected": "onSecondaryContainer",
+      "canonical": "component.toolbar.standard.selectedIconColor"
+    },
+    {
+      "file": "StandardToolbarTokens.kt",
+      "token": "SelectedLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondaryContainer",
+      "expected": "onSecondaryContainer",
+      "canonical": "component.toolbar.standard.selectedLabelTextColor"
+    },
+    {
+      "file": "StandardToolbarTokens.kt",
+      "token": "SelectedPressedIconColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondaryContainer",
+      "expected": "onSecondaryContainer",
+      "canonical": "component.toolbar.standard.selectedPressedIconColor"
+    },
+    {
+      "file": "StandardToolbarTokens.kt",
+      "token": "SelectedPressedLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnSecondaryContainer",
+      "expected": "onSecondaryContainer",
+      "canonical": "component.toolbar.standard.selectedPressedLabelTextColor"
+    },
+    {
+      "file": "StandardToolbarTokens.kt",
+      "token": "DisabledIconOpacity",
+      "expression": "0.38f",
+      "expected": 0.38,
+      "canonical": "component.toolbar.standard.disabledIconOpacity"
+    },
+    {
+      "file": "StandardToolbarTokens.kt",
+      "token": "DisabledLabelTextOpacity",
+      "expression": "0.38f",
+      "expected": 0.38,
+      "canonical": "component.toolbar.standard.disabledLabelTextOpacity"
+    },
+    {
+      "file": "VibrantToolbarTokens.kt",
+      "token": "ButtonContainerColor",
+      "expression": "ColorSchemeKeyTokens.PrimaryContainer",
+      "expected": "primaryContainer",
+      "canonical": "component.toolbar.vibrant.buttonContainerColor"
+    },
+    {
+      "file": "VibrantToolbarTokens.kt",
+      "token": "ContainerColor",
+      "expression": "ColorSchemeKeyTokens.PrimaryContainer",
+      "expected": "primaryContainer",
+      "canonical": "component.toolbar.vibrant.containerColor"
+    },
+    {
+      "file": "VibrantToolbarTokens.kt",
+      "token": "ContainerShape",
+      "expression": "ShapeKeyTokens.CornerFull",
+      "expected": "full",
+      "canonical": "component.toolbar.vibrant.containerShape"
+    },
+    {
+      "file": "VibrantToolbarTokens.kt",
+      "token": "DisabledIconColor",
+      "expression": "ColorSchemeKeyTokens.OnSurface",
+      "expected": "onSurface",
+      "canonical": "component.toolbar.vibrant.disabledIconColor"
+    },
+    {
+      "file": "VibrantToolbarTokens.kt",
+      "token": "DisabledLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnSurface",
+      "expected": "onSurface",
+      "canonical": "component.toolbar.vibrant.disabledLabelTextColor"
+    },
+    {
+      "file": "VibrantToolbarTokens.kt",
+      "token": "FocusedIconColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimaryContainer",
+      "expected": "onPrimaryContainer",
+      "canonical": "component.toolbar.vibrant.focusedIconColor"
+    },
+    {
+      "file": "VibrantToolbarTokens.kt",
+      "token": "FocusedLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimaryContainer",
+      "expected": "onPrimaryContainer",
+      "canonical": "component.toolbar.vibrant.focusedLabelTextColor"
+    },
+    {
+      "file": "VibrantToolbarTokens.kt",
+      "token": "HoveredIconColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimaryContainer",
+      "expected": "onPrimaryContainer",
+      "canonical": "component.toolbar.vibrant.hoveredIconColor"
+    },
+    {
+      "file": "VibrantToolbarTokens.kt",
+      "token": "HoveredLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimaryContainer",
+      "expected": "onPrimaryContainer",
+      "canonical": "component.toolbar.vibrant.hoveredLabelTextColor"
+    },
+    {
+      "file": "VibrantToolbarTokens.kt",
+      "token": "IconColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimaryContainer",
+      "expected": "onPrimaryContainer",
+      "canonical": "component.toolbar.vibrant.iconColor"
+    },
+    {
+      "file": "VibrantToolbarTokens.kt",
+      "token": "LabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimaryContainer",
+      "expected": "onPrimaryContainer",
+      "canonical": "component.toolbar.vibrant.labelTextColor"
+    },
+    {
+      "file": "VibrantToolbarTokens.kt",
+      "token": "PressedIconColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimaryContainer",
+      "expected": "onPrimaryContainer",
+      "canonical": "component.toolbar.vibrant.pressedIconColor"
+    },
+    {
+      "file": "VibrantToolbarTokens.kt",
+      "token": "PressedLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnPrimaryContainer",
+      "expected": "onPrimaryContainer",
+      "canonical": "component.toolbar.vibrant.pressedLabelTextColor"
+    },
+    {
+      "file": "VibrantToolbarTokens.kt",
+      "token": "SelectedButtonContainerColor",
+      "expression": "ColorSchemeKeyTokens.SurfaceContainer",
+      "expected": "surfaceContainer",
+      "canonical": "component.toolbar.vibrant.selectedButtonContainerColor"
+    },
+    {
+      "file": "VibrantToolbarTokens.kt",
+      "token": "SelectedFocusedIconColor",
+      "expression": "ColorSchemeKeyTokens.OnSurface",
+      "expected": "onSurface",
+      "canonical": "component.toolbar.vibrant.selectedFocusedIconColor"
+    },
+    {
+      "file": "VibrantToolbarTokens.kt",
+      "token": "SelectedFocusedLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnSurface",
+      "expected": "onSurface",
+      "canonical": "component.toolbar.vibrant.selectedFocusedLabelTextColor"
+    },
+    {
+      "file": "VibrantToolbarTokens.kt",
+      "token": "SelectedHoveredIconColor",
+      "expression": "ColorSchemeKeyTokens.OnSurface",
+      "expected": "onSurface",
+      "canonical": "component.toolbar.vibrant.selectedHoveredIconColor"
+    },
+    {
+      "file": "VibrantToolbarTokens.kt",
+      "token": "SelectedHoveredLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnSurface",
+      "expected": "onSurface",
+      "canonical": "component.toolbar.vibrant.selectedHoveredLabelTextColor"
+    },
+    {
+      "file": "VibrantToolbarTokens.kt",
+      "token": "SelectedIconColor",
+      "expression": "ColorSchemeKeyTokens.OnSurface",
+      "expected": "onSurface",
+      "canonical": "component.toolbar.vibrant.selectedIconColor"
+    },
+    {
+      "file": "VibrantToolbarTokens.kt",
+      "token": "SelectedLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnSurface",
+      "expected": "onSurface",
+      "canonical": "component.toolbar.vibrant.selectedLabelTextColor"
+    },
+    {
+      "file": "VibrantToolbarTokens.kt",
+      "token": "SelectedPressedIconColor",
+      "expression": "ColorSchemeKeyTokens.OnSurface",
+      "expected": "onSurface",
+      "canonical": "component.toolbar.vibrant.selectedPressedIconColor"
+    },
+    {
+      "file": "VibrantToolbarTokens.kt",
+      "token": "SelectedPressedLabelTextColor",
+      "expression": "ColorSchemeKeyTokens.OnSurface",
+      "expected": "onSurface",
+      "canonical": "component.toolbar.vibrant.selectedPressedLabelTextColor"
+    },
+    {
+      "file": "VibrantToolbarTokens.kt",
+      "token": "DisabledIconOpacity",
+      "expression": "0.38f",
+      "expected": 0.38,
+      "canonical": "component.toolbar.vibrant.disabledIconOpacity"
+    },
+    {
+      "file": "VibrantToolbarTokens.kt",
+      "token": "DisabledLabelTextOpacity",
+      "expression": "0.38f",
+      "expected": 0.38,
+      "canonical": "component.toolbar.vibrant.disabledLabelTextOpacity"
+    },
+    {
+      "file": "StandardIconButtonTokens.kt",
+      "token": "Color",
+      "expression": "ColorSchemeKeyTokens.OnSurfaceVariant",
+      "expected": "onSurfaceVariant",
+      "canonical": "component.iconButton.standard.color"
+    },
+    {
+      "file": "StandardIconButtonTokens.kt",
+      "token": "DisabledColor",
+      "expression": "ColorSchemeKeyTokens.OnSurface",
+      "expected": "onSurface",
+      "canonical": "component.iconButton.standard.disabledColor"
+    },
+    {
+      "file": "StandardIconButtonTokens.kt",
+      "token": "FocusedColor",
+      "expression": "ColorSchemeKeyTokens.OnSurfaceVariant",
+      "expected": "onSurfaceVariant",
+      "canonical": "component.iconButton.standard.focusedColor"
+    },
+    {
+      "file": "StandardIconButtonTokens.kt",
+      "token": "HoveredColor",
+      "expression": "ColorSchemeKeyTokens.OnSurfaceVariant",
+      "expected": "onSurfaceVariant",
+      "canonical": "component.iconButton.standard.hoveredColor"
+    },
+    {
+      "file": "StandardIconButtonTokens.kt",
+      "token": "PressedColor",
+      "expression": "ColorSchemeKeyTokens.OnSurfaceVariant",
+      "expected": "onSurfaceVariant",
+      "canonical": "component.iconButton.standard.pressedColor"
+    },
+    {
+      "file": "StandardIconButtonTokens.kt",
+      "token": "SelectedColor",
+      "expression": "ColorSchemeKeyTokens.Primary",
+      "expected": "primary",
+      "canonical": "component.iconButton.standard.selectedColor"
+    },
+    {
+      "file": "StandardIconButtonTokens.kt",
+      "token": "SelectedFocusedColor",
+      "expression": "ColorSchemeKeyTokens.Primary",
+      "expected": "primary",
+      "canonical": "component.iconButton.standard.selectedFocusedColor"
+    },
+    {
+      "file": "StandardIconButtonTokens.kt",
+      "token": "SelectedHoveredColor",
+      "expression": "ColorSchemeKeyTokens.Primary",
+      "expected": "primary",
+      "canonical": "component.iconButton.standard.selectedHoveredColor"
+    },
+    {
+      "file": "StandardIconButtonTokens.kt",
+      "token": "SelectedPressedColor",
+      "expression": "ColorSchemeKeyTokens.Primary",
+      "expected": "primary",
+      "canonical": "component.iconButton.standard.selectedPressedColor"
+    },
+    {
+      "file": "StandardIconButtonTokens.kt",
+      "token": "UnselectedColor",
+      "expression": "ColorSchemeKeyTokens.OnSurfaceVariant",
+      "expected": "onSurfaceVariant",
+      "canonical": "component.iconButton.standard.unselectedColor"
+    },
+    {
+      "file": "StandardIconButtonTokens.kt",
+      "token": "UnselectedFocusedColor",
+      "expression": "ColorSchemeKeyTokens.OnSurfaceVariant",
+      "expected": "onSurfaceVariant",
+      "canonical": "component.iconButton.standard.unselectedFocusedColor"
+    },
+    {
+      "file": "StandardIconButtonTokens.kt",
+      "token": "UnselectedHoveredColor",
+      "expression": "ColorSchemeKeyTokens.OnSurfaceVariant",
+      "expected": "onSurfaceVariant",
+      "canonical": "component.iconButton.standard.unselectedHoveredColor"
+    },
+    {
+      "file": "StandardIconButtonTokens.kt",
+      "token": "UnselectedPressedColor",
+      "expression": "ColorSchemeKeyTokens.OnSurfaceVariant",
+      "expected": "onSurfaceVariant",
+      "canonical": "component.iconButton.standard.unselectedPressedColor"
+    },
+    {
+      "file": "StandardIconButtonTokens.kt",
+      "token": "DisabledOpacity",
+      "expression": "0.38f",
+      "expected": 0.38,
+      "canonical": "component.iconButton.standard.disabledOpacity"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # ToggleButton parity notes
 
-Pinned AndroidX revision: `059f5aff7b57aa6dc164065e53c55934bec4ee22`.
+Pinned AndroidX revision: `b31421bc22fc24b2f987f9858e397c2d426ee1b8`.
 Material Web reference/audit pin: `cac97678831d48d4eb4a606ca50f92673a1dc20c`.
 
 ## Upstream sources

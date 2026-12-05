@@ -123,7 +123,8 @@
     "coverage:compose:complete": "node scripts/coverage-compose.mjs --require-complete",
     "coverage:material-web": "node scripts/coverage-material-web.mjs",
     "coverage:material-web:complete": "node scripts/coverage-material-web.mjs --require-complete",
-    "coverage:union:complete": "node scripts/coverage-union.mjs --require-complete"
+    "coverage:union:complete": "node scripts/coverage-union.mjs --require-complete",
+    "audit:compose-refresh": "node scripts/audit-compose-refresh.mjs"
   },
   "devDependencies": {
     "style-dictionary": "5.5.3"
