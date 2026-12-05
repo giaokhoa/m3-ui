@@ -81,3 +81,7 @@ Integrated CI also caught an incorrect LTR override introduced with the hour/min
 - Follow-up label/browser verification: all 34 affected TimePicker browser tests passed, including four new label-fitting contracts. All nine existing direction hydration tests passed. Focused unit tests remain 9/9, and UI/Storybook typechecks and builds passed again.
 
 Root coordinates the global source revision and typography changes, integrated CI, and independent mattpocock Standards/Spec review. This child PR closes #482 only; it does not close parent #479 or merge itself.
+
+## Standards review correction
+
+The independent final Standards review found three newly introduced uncontained period color mappings in handwritten CSS. These now live as canonical `component.timePicker.uncontainedPeriod*Color` aliases in `pickers-web-current.json`; the TimePicker adapter emits private variables consumed by CSS. The surface/selected container/selected text still resolve to `surfaceContainerLowest`, `primaryContainer`, and `onPrimaryContainer`. This changes ownership without changing paint or ThemeProvider behavior.
