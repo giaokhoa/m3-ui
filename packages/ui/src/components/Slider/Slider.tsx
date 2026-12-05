@@ -1,4 +1,11 @@
-import { useMemo, type CSSProperties, type ReactNode } from 'react';
+import {
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from 'react';
 import {
   Label as AriaLabel,
   Slider as AriaSlider,
@@ -30,7 +37,10 @@ interface MaterialSliderProps {
 
 export interface SliderProps
   extends Omit<AriaSliderProps<number>, 'children'>,
-    MaterialSliderProps {}
+    MaterialSliderProps {
+  /** Decorative icon for horizontal medium, large and xLarge single sliders. */
+  trackIcon?: ReactNode;
+}
 
 export interface RangeSliderProps
   extends Omit<
@@ -58,10 +68,9 @@ function thumbLabel(
   rootAriaLabel: string | undefined,
 ): string | undefined {
   if (thumbLabels?.[index]) return thumbLabels[index];
-  if (count === 1) {
-    if (typeof label === 'string') return label;
-    return rootAriaLabel;
-  }
+  // RAC already associates the group label with each native input. Repeating
+  // it on a single thumb would announce the same accessible name twice.
+  if (count === 1) return undefined;
   const base = typeof label === 'string' ? label : rootAriaLabel;
   if (!base) return undefined;
   if (count === 2) return `${base} ${index === 0 ? 'start' : 'end'}`;
@@ -124,6 +133,65 @@ function TrackSegments({ renderProps }: { renderProps: SliderTrackRenderProps })
         data-selected={activeEnd >= 100 || undefined}
       />
     </span>
+  );
+}
+
+function TrackIcon({
+  renderProps,
+  children,
+}: {
+  renderProps: SliderTrackRenderProps;
+  children: ReactNode;
+}) {
+  const availableSpaceRef = useRef<HTMLSpanElement>(null);
+  const iconRef = useRef<HTMLSpanElement>(null);
+  const [overActive, setOverActive] = useState(false);
+  const percent = renderProps.state.getThumbPercent(0) * 100;
+
+  useLayoutEffect(() => {
+    const space = availableSpaceRef.current;
+    const icon = iconRef.current;
+    if (!space || !icon) return;
+
+    // Measure the painted active length and the icon with both insets. The
+    // generated CSS owns all dimensions, including the live focused thumb gap.
+    const measure = () => {
+      const spaceStyle = getComputedStyle(space);
+      const available =
+        Number.parseFloat(spaceStyle.width) -
+        Number.parseFloat(spaceStyle.paddingInlineEnd);
+      const required = Number.parseFloat(getComputedStyle(icon).width);
+      setOverActive(available >= required);
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(space);
+    observer.observe(icon);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <>
+      <span
+        ref={availableSpaceRef}
+        aria-hidden="true"
+        className="slider__track-icon-space"
+        style={{ width: `${percent}%` }}
+      />
+      <span
+        ref={iconRef}
+        aria-hidden="true"
+        inert
+        className="slider__track-icon"
+        data-over-active={overActive || undefined}
+        style={{
+          insetInlineStart: overActive ? 0 : `calc(${percent}% + var(--_slider-end-track-gap))`,
+        }}
+      >
+        {children}
+      </span>
+    </>
   );
 }
 
@@ -205,6 +273,7 @@ function ThumbVisual({
 }
 
 interface MaterialSliderBodyProps extends MaterialSliderProps {
+  trackIcon?: ReactNode;
   minValue: number;
   maxValue: number;
   step: number;
@@ -221,6 +290,7 @@ function MaterialSliderBody({
   maxValue,
   step,
   rootAriaLabel,
+  trackIcon,
 }: MaterialSliderBodyProps) {
   return (
     <>
@@ -231,6 +301,9 @@ function MaterialSliderBody({
           return (
             <>
               <TrackSegments renderProps={trackProps} />
+              {trackIcon != null ? (
+                <TrackIcon renderProps={trackProps}>{trackIcon}</TrackIcon>
+              ) : null}
               {showTicks ? (
                 <TickMarks
                   maxValue={maxValue}
@@ -266,6 +339,7 @@ function MaterialSliderBody({
 
 export function Slider({
   label,
+  trackIcon,
   size = 'xSmall',
   showTicks,
   showValueIndicator,
@@ -297,6 +371,11 @@ export function Slider({
         maxValue={maxValue}
         minValue={minValue}
         rootAriaLabel={props['aria-label']}
+        trackIcon={
+          props.orientation !== 'vertical' && ['medium', 'large', 'xLarge'].includes(size)
+            ? trackIcon
+            : undefined
+        }
         showTicks={showTicks}
         showValueIndicator={showValueIndicator}
         step={step}

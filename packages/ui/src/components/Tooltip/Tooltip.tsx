@@ -4,6 +4,7 @@ import {
   useCallback,
   useContext,
   useId,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -61,8 +62,81 @@ function resolvedTooltipPlacement(
   return placement;
 }
 
-function TooltipCaret() {
-  return <AriaOverlayArrow className="tooltip-caret" aria-hidden="true" />;
+function TooltipCaret({
+  onBoundaryOffsetChange,
+}: {
+  onBoundaryOffsetChange?: (offset: number) => void;
+}) {
+  const arrowRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const arrow = arrowRef.current;
+    const overlay = arrow?.parentElement;
+    if (!arrow || !overlay || !onBoundaryOffsetChange) return;
+
+    // RAC owns arrow coordinates and collision handling. Supply only the
+    // measured rounded-edge exclusion that its arrowBoundaryOffset expects.
+    const measure = () => {
+      const style = getComputedStyle(overlay);
+      const width = overlay.offsetWidth;
+      const height = overlay.offsetHeight;
+      const placement = arrow.getAttribute('data-placement');
+      const horizontalEdge = placement === 'top' || placement === 'bottom';
+      const crossSize = horizontalEdge ? width : height;
+      const arrowSize = horizontalEdge ? arrow.offsetWidth : arrow.offsetHeight;
+      const limit = Math.max(0, (crossSize - arrowSize) / 2);
+      // RAC measures physical arrow width on both axes. The Material side
+      // triangle is taller than wide, so include its remaining half extent.
+      const boundaryOffset = (inset: number) =>
+        Math.max(0, inset + (arrowSize - arrow.offsetWidth) / 2);
+      const length = (value: string, size: number) =>
+        value.endsWith('%') ? Number.parseFloat(value) * size / 100 : Number.parseFloat(value);
+      const radius = (value: string) => {
+        const [x, y = x] = value.split(/\s+/);
+        return { x: length(x, width), y: length(y, height) };
+      };
+      const topLeft = radius(style.borderTopLeftRadius);
+      const topRight = radius(style.borderTopRightRadius);
+      const bottomLeft = radius(style.borderBottomLeftRadius);
+      const bottomRight = radius(style.borderBottomRightRadius);
+      const corners = [topLeft, topRight, bottomLeft, bottomRight];
+      if (corners.some((corner) => !Number.isFinite(corner.x) || !Number.isFinite(corner.y))) {
+        // Complex unresolved CSS lengths can safely center the arrow. Callers
+        // can still choose an explicit RAC boundary offset for custom shapes.
+        onBoundaryOffsetChange(boundaryOffset(limit));
+        return;
+      }
+      // CSS scales oversized/percentage corner radii so adjacent arcs fit.
+      const scale = Math.min(
+        1,
+        width / (topLeft.x + topRight.x || 1),
+        width / (bottomLeft.x + bottomRight.x || 1),
+        height / (topLeft.y + bottomLeft.y || 1),
+        height / (topRight.y + bottomRight.y || 1),
+      );
+      const edgeRadius = placement === 'top'
+        ? Math.max(bottomLeft.x, bottomRight.x)
+        : placement === 'bottom'
+          ? Math.max(topLeft.x, topRight.x)
+          : placement === 'left'
+            ? Math.max(topRight.y, bottomRight.y)
+            : Math.max(topLeft.y, bottomLeft.y);
+      onBoundaryOffsetChange(boundaryOffset(Math.min(limit, edgeRadius * scale)));
+    };
+    measure();
+    const resizeObserver = new ResizeObserver(measure);
+    resizeObserver.observe(overlay);
+    resizeObserver.observe(arrow);
+    const mutationObserver = new MutationObserver(measure);
+    mutationObserver.observe(overlay, { attributes: true, attributeFilter: ['class', 'style'] });
+    mutationObserver.observe(arrow, { attributes: true, attributeFilter: ['data-placement'] });
+    return () => {
+      resizeObserver.disconnect();
+      mutationObserver.disconnect();
+    };
+  }, [onBoundaryOffsetChange]);
+
+  return <AriaOverlayArrow ref={arrowRef} className="tooltip-caret" aria-hidden="true" />;
 }
 
 interface RichTooltipPersistenceContextValue {
@@ -122,6 +196,7 @@ export function TooltipTrigger(props: TooltipTriggerProps) {
 
 export function PlainTooltip({
   caret = false,
+  arrowBoundaryOffset,
   children,
   containerColor,
   contentColor,
@@ -135,6 +210,7 @@ export function PlainTooltip({
   UNSTABLE_portalContainer,
   ...props
 }: PlainTooltipProps) {
+  const [automaticArrowBoundaryOffset, setArrowBoundaryOffset] = useState(0);
 
   return (
     <AriaTooltip
@@ -143,6 +219,7 @@ export function PlainTooltip({
       dir={dir}
       placement={resolvedTooltipPlacement(placement, dir)}
       offset={offset}
+      arrowBoundaryOffset={arrowBoundaryOffset ?? (caret ? automaticArrowBoundaryOffset : 0)}
       UNSTABLE_portalContainer={UNSTABLE_portalContainer}
       className={(renderProps) => {
         const userClassName =
@@ -165,7 +242,11 @@ export function PlainTooltip({
     >
       {(renderProps) => (
         <>
-          {caret ? <TooltipCaret /> : null}
+          {caret ? (
+            <TooltipCaret
+              onBoundaryOffsetChange={arrowBoundaryOffset === undefined ? setArrowBoundaryOffset : undefined}
+            />
+          ) : null}
           {typeof children === 'function' ? children(renderProps) : children}
         </>
       )}
@@ -300,6 +381,7 @@ export function RichTooltipTrigger({
 
 export function RichTooltip({
   caret = false,
+  arrowBoundaryOffset,
   title,
   action,
   children,
@@ -321,6 +403,7 @@ export function RichTooltip({
   UNSTABLE_portalContainer,
   ...props
 }: RichTooltipProps) {
+  const [automaticArrowBoundaryOffset, setArrowBoundaryOffset] = useState(0);
   const persistence = useContext(RichTooltipPersistenceContext);
   const overlayState = useContext(OverlayTriggerStateContext);
   const popoverRef = useRef<HTMLDivElement>(null);
@@ -361,6 +444,7 @@ export function RichTooltip({
       dir={dir}
       placement={resolvedTooltipPlacement(placement, dir)}
       offset={offset}
+      arrowBoundaryOffset={arrowBoundaryOffset ?? (caret ? automaticArrowBoundaryOffset : 0)}
       ref={popoverRef}
       render={(domProps, renderProps) => {
         const popoverProps = {
@@ -400,7 +484,11 @@ export function RichTooltip({
         };
       }}
     >
-      {caret ? <TooltipCaret /> : null}
+      {caret ? (
+        <TooltipCaret
+          onBoundaryOffsetChange={arrowBoundaryOffset === undefined ? setArrowBoundaryOffset : undefined}
+        />
+      ) : null}
       <Elevation
         level={richTooltipTokens.containerElevation}
         shadowColor={shadowColor ?? richTooltipTokens.containerShadowColor}
