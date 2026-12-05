@@ -8,7 +8,7 @@ const fixture = {
     spec: { name: 'Material Design 3', retrievedAt: '2026-12-05' },
     figma: { name: 'Material 3 Design Kit', version: '1.25' },
   },
-  figmaEvidence: { source: { verifiedAt: '2026-08-23' } },
+  figmaEvidence: { source: { version: '1.25', verifiedAt: '2026-08-23' } },
   review: {
     reviewedAt: '2026-12-05',
     normative: { status: 'reviewed', reason: 'Published textual guidance retrieved and reviewed.' },
@@ -59,4 +59,16 @@ test('missing, impossible and future review dates cannot produce a current refer
   const input = structuredClone(fixture);
   delete input.review;
   assert.equal(evaluateReferenceFreshness(input).references[0].status, 'invalid');
+});
+
+test('changing a pinned kit version cannot reuse verification of a different snapshot', () => {
+  const input = structuredClone(fixture);
+  input.figmaEvidence.source.verifiedAt = '2026-12-05';
+  input.review.figma = { status: 'reviewed', reason: 'The previous kit was verified.' };
+  input.sources.figma.version = '1.26';
+  const result = evaluateReferenceFreshness(input);
+  assert.equal(result.status, 'attention-required');
+  assert.equal(result.references[1].status, 'unverified');
+  assert.equal(result.references[1].verifiedVersion, '1.25');
+  assert.match(result.references[1].reason, /1\.26.*1\.25/);
 });

@@ -21,6 +21,7 @@ export function evaluateReferenceFreshness({ observedAt, sources, figmaEvidence,
       id: 'figma',
       name: sources.figma.name,
       pinnedVersion: sources.figma.version,
+      verifiedVersion: figmaEvidence?.source?.version ?? null,
       lastVerifiedAt: figmaEvidence?.source?.verifiedAt,
       attempt: review?.figma,
     },
@@ -31,8 +32,9 @@ export function evaluateReferenceFreshness({ observedAt, sources, figmaEvidence,
       && verifiedDay <= observedDay && attemptDay <= observedDay && attemptDay >= verifiedDay;
     const ageDays = validDates ? Math.floor((observedDay - verifiedDay) / millisecondsPerDay) : null;
     const overdue = ageDays === null ? null : ageDays > maximumAgeDays;
+    const versionMatches = reference.id !== 'figma' || reference.verifiedVersion === reference.pinnedVersion;
     const status = !validDates ? 'invalid'
-      : attempt?.status !== 'reviewed' ? 'unverified'
+      : !versionMatches || attempt?.status !== 'reviewed' ? 'unverified'
         : overdue ? 'overdue' : 'reviewed';
     return {
       ...reference,
@@ -43,7 +45,9 @@ export function evaluateReferenceFreshness({ observedAt, sources, figmaEvidence,
       status,
       reason: !validDates
         ? 'Review dates are missing, invalid, in the future, or precede verified evidence.'
-        : attempt?.reason ?? 'No completed source review is recorded.',
+        : !versionMatches
+          ? `Pinned kit ${reference.pinnedVersion} does not match verified snapshot ${reference.verifiedVersion ?? 'unknown'}.`
+          : attempt?.reason ?? 'No completed source review is recorded.',
     };
   });
   return {
