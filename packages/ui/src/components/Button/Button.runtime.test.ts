@@ -72,7 +72,7 @@ describe('Button runtime integration', () => {
     expect(idle['--_button-container-radius']).toBe(token.ShapeFull);
     expect(pressed['--_button-container-radius']).toBe(token.ShapeMedium);
     expect(pressed.transition).toBe(
-      `border-radius ${token.MotionSpringDefaultEffectsDuration} ${token.MotionSpringDefaultEffectsEasing}`,
+      `var(--m3-motion-transition, border-radius ${token.MotionSpringDefaultEffectsDuration} ${token.MotionSpringDefaultEffectsEasing})`,
     );
     expect(pressed.transition).not.toContain('box-shadow');
   });
