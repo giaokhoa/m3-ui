@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { TimeInput, TimePicker, TimeScroll, TextButton, UIProvider, type TimeInputDraftValue, type TimeOfDay } from '@m3-ui/ui';
 
@@ -223,3 +223,39 @@ export const LocalizedSelection: Story = {
     </UIProvider>
   ),
 };
+
+function PeriodLabelSizingDemo() {
+  const [locale, setLocale] = useState('en-US');
+  const [scale, setScale] = useState<number | 'inherit'>(1);
+  const [disabled, setDisabled] = useState(false);
+  const style = {
+    '--_tp-period-font-size': scale === 'inherit' ? 'initial' : `${16 * scale}px`,
+  } as CSSProperties;
+  const common = { disabled, defaultValue: { hour: 10, minute: 30 }, style };
+  return (
+    <div style={{ display: 'grid', gap: 24 }}>
+      <div>
+        <button type="button" onClick={() => setScale(3)}>Enlarge text only</button>
+        <button type="button" onClick={() => setScale(1)}>Reset text size</button>
+        <button type="button" onClick={() => setScale('inherit')}>Inherit text size</button>
+        <button type="button" onClick={() => setLocale('ne-NP')}>Nepali</button>
+        <button type="button" onClick={() => setLocale('lo-LA')}>Lao</button>
+        <button type="button" onClick={() => setLocale('as-IN')}>Assamese</button>
+        <button type="button" onClick={() => setLocale('he-IL')}>Hebrew</button>
+        <button type="button" onClick={() => setDisabled((value) => !value)}>Toggle disabled</button>
+      </div>
+      <UIProvider locale={locale}>
+        <div data-testid="period-label-examples" style={{ display: 'flex', flexWrap: 'wrap', gap: 24 }}>
+          <TimePicker {...common} data-testid="period-standard-picker" layout="vertical" />
+          <TimePicker {...common} data-testid="period-horizontal-picker" layout="horizontal" />
+          <TimePicker {...common} data-testid="period-vibrant-picker" layout="vertical" variant="vibrant" />
+          <TimeInput {...common} data-testid="period-standard-input" />
+          <TimeInput {...common} data-testid="period-vibrant-input" variant="vibrant" />
+          <TimeScroll {...common} data-testid="period-contained-scroll" />
+          <TimeScroll {...common} data-testid="period-uncontained-scroll" toggle={<TextButton>Input</TextButton>} />
+        </div>
+      </UIProvider>
+    </div>
+  );
+}
+export const PeriodLabelSizing: Story = { render: () => <PeriodLabelSizingDemo /> };
