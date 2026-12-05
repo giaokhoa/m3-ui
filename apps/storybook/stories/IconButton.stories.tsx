@@ -9,9 +9,11 @@ import {
   OutlinedIconButton,
   OutlinedIconToggleButton,
   ThemeProvider,
+} from '@m3-ui/ui';
+import {
   iconButtonShapesForSize,
   iconToggleButtonShapesForSize,
-} from '@m3-ui/ui';
+} from '@m3-ui/ui/advanced';
 
 const meta = {
   title: 'Components/IconButton',

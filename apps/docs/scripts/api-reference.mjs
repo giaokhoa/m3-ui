@@ -1,6 +1,7 @@
 import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from '@typescript/typescript6';
+import { canonicalPublicImport, publicSurfaces, publicSymbols } from '../../../packages/ui/scripts/public-surfaces.mjs';
 
 const TYPE_FORMAT_FLAGS =
   ts.TypeFormatFlags.NoTruncation |
@@ -330,7 +331,7 @@ export function defaultRepositoryRoot() {
 export function buildApiReferenceModel({
   repoRoot = defaultRepositoryRoot(),
   packageName = '@m3-ui/ui',
-  entrypoint = 'packages/ui/src/index.ts',
+  entrypoint,
   tsconfig = 'packages/ui/tsconfig.json',
 } = {}) {
   const absoluteRepoRoot = resolve(repoRoot);
@@ -342,30 +343,86 @@ export function buildApiReferenceModel({
     projectReferences: parsed.projectReferences,
   });
   const syntacticDiagnostics = program.getSyntacticDiagnostics();
-  if (syntacticDiagnostics.length > 0) throw new Error(formatDiagnostics(syntacticDiagnostics));
+  if (syntacticDiagnostics.length > 0)
+    throw new Error(formatDiagnostics(syntacticDiagnostics));
 
   const checker = program.getTypeChecker();
-  const sourceFile = program.getSourceFile(resolve(absoluteRepoRoot, entrypoint));
-  if (!sourceFile) {
-    throw new Error(`API reference entrypoint not found in TypeScript program: ${entrypoint}`);
-  }
-  const moduleSymbol = checker.getSymbolAtLocation(sourceFile);
-  if (!moduleSymbol) throw new Error(`Unable to resolve TypeScript module symbol for ${entrypoint}`);
-
+  const surfaces = entrypoint
+    ? [{ source: entrypoint, subpath: '.', tier: 'stable', server: false }]
+    : publicSurfaces.map((surface) => ({
+        ...surface,
+        source: 'packages/ui/' + surface.source,
+      }));
+  const symbolMetadata = new Map(
+    publicSymbols.map((symbol) => [symbol.name, symbol]),
+  );
   const exports = {};
-  for (const exportedSymbol of checker
-    .getExportsOfModule(moduleSymbol)
-    .filter((symbol) => symbol.getName() !== 'default')
-    .sort((left, right) => left.getName().localeCompare(right.getName()))) {
-    const serialized = serializeExport(exportedSymbol, checker, absoluteRepoRoot, uiRoot);
-    exports[serialized.name] = serialized;
+  for (const surface of surfaces) {
+    const sourceFile = program.getSourceFile(
+      resolve(absoluteRepoRoot, surface.source),
+    );
+    if (!sourceFile) {
+      throw new Error(
+        'API reference entrypoint not found in TypeScript program: ' +
+          surface.source,
+      );
+    }
+    const moduleSymbol = checker.getSymbolAtLocation(sourceFile);
+    if (!moduleSymbol)
+      throw new Error(
+        'Unable to resolve TypeScript module symbol for ' + surface.source,
+      );
+    const importPath =
+      packageName + (surface.subpath === '.' ? '' : surface.subpath.slice(1));
+    const exportedSymbols = checker
+      .getExportsOfModule(moduleSymbol)
+      .filter((symbol) => symbol.getName() !== 'default')
+      .sort((left, right) => left.getName().localeCompare(right.getName()));
+    if (!entrypoint) {
+      const actual = exportedSymbols.map((symbol) => symbol.getName());
+      const allowed = surface.symbols.map((symbol) => symbol.name);
+      if (JSON.stringify(actual) !== JSON.stringify(allowed)) {
+        throw new Error(
+          'API allowlist disagrees with ' +
+            surface.source +
+            '. Run exports:generate.',
+        );
+      }
+    }
+    for (const exportedSymbol of exportedSymbols) {
+      const name = exportedSymbol.getName();
+      if (!exports[name]) {
+        const metadata = symbolMetadata.get(name);
+        exports[name] = {
+          ...serializeExport(exportedSymbol, checker, absoluteRepoRoot, uiRoot),
+          tier: entrypoint ? 'stable' : metadata.tier,
+          typeOnly: entrypoint
+            ? (resolveAlias(exportedSymbol, checker).flags &
+                ts.SymbolFlags.Value) ===
+              0
+            : metadata.typeOnly,
+          importPath: entrypoint
+            ? packageName
+            : canonicalPublicImport(metadata),
+          importPaths: [],
+        };
+      }
+      exports[name].importPaths.push(importPath);
+    }
   }
-
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     packageName,
-    entrypoint: normalizePath(entrypoint),
-    exports,
+    entrypoint: normalizePath(entrypoint ?? 'packages/ui/src/index.ts'),
+    entrypoints: surfaces.map(({ source, subpath, tier, server }) => ({
+      source: normalizePath(source),
+      importPath: packageName + (subpath === '.' ? '' : subpath.slice(1)),
+      tier,
+      server,
+    })),
+    exports: Object.fromEntries(
+      Object.entries(exports).sort(([a], [b]) => a.localeCompare(b)),
+    ),
   };
 }
 
@@ -374,7 +431,7 @@ export function requirePublicApiExport(model, name) {
   if (!entry) {
     throw new Error(
       `Unknown public ${model.packageName} export "${name}". ` +
-        'Regenerate the docs API reference and use a symbol exported by the public package entrypoint.',
+        'Regenerate the docs API reference and use a symbol from an intentional public entrypoint.',
     );
   }
   return entry;

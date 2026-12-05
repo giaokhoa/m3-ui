@@ -3,9 +3,11 @@ import {
   FloatingActionButton,
   NavigationSuiteScaffold,
   NavigationSuiteType,
+} from '@m3-ui/ui';
+import {
   calculateWindowAdaptiveInfo,
   defaultWindowPosture,
-} from '@m3-ui/ui';
+} from '@m3-ui/ui/layout/core';
 
 const items = [
   { selected: true, icon: <span aria-hidden="true">⌂</span>, label: 'Home' },

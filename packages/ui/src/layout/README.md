@@ -1,5 +1,15 @@
 # Material 3 layout foundation
 
+## Application selection and public API tiers
+
+Use `useListDetail()` from `@m3-ui/ui/layout` with `ListDetailPaneScaffold` for the common list/detail flow. It returns `selectedKey`, `open(key)`, `back()`, `canGoBack`, and `scaffoldProps`. Spread the latter on the scaffold so it owns transition timing and subscriptions. `back()` clears selection to `null`; it does not walk detail history or change the URL.
+
+`defaultSelectedKey` initializes uncontrolled selection. Controlled callers provide `selectedKey` and `onSelectionChange`; rejected requests never move the visible pane optimistically. Mounting, external values, and adaptive-window changes produce no selection callbacks. The optional `adaptiveInfo` accepts an application-owned window source; `serverSize` is a shared server/first-client viewport hint.
+
+Stable application components/hooks are named exports from `/layout`. Explicit navigable scaffolds, renderer control, and resize/predictive-back hooks live at `/layout/advanced`. Pure state controllers/calculators remain server-callable at `/layout/core`. `useContainerAdaptiveInfo` is explicitly experimental at `/experimental`. Existing parity calculators and navigator capabilities are retained at those intentional entrypoints.
+
+The complete per-name migration map is rendered in `apps/docs/content/docs/develop/public-api.mdx` from the verified public catalog; do not maintain a second handwritten symbol list here. See `packages/ui/scripts/README.md` for adding an export.
+
 This directory owns Material 3 layout contracts and layout components for the web. It is not a generic CSS utility framework and it does not translate the Compose layout runtime.
 
 ## Source ownership

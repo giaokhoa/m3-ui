@@ -408,7 +408,7 @@ export async function validateDocsConformance({
         diagnostics.push(violation(
           RULES.API_EXPORT,
           file,
-          `<ApiReference name="${name}" /> is not exported by the public @m3-ui/ui entrypoint.`,
+          `<ApiReference name="${name}" /> is not exported by an intentional @m3-ui/ui entrypoint.`,
           name,
         ));
       }

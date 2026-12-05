@@ -3,17 +3,21 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Surface } from '@m3-ui/ui';
 import {
   AnimatedPane,
+} from '@m3-ui/ui/layout';
+import {
   BackNavigationBehavior,
   ListDetailPaneScaffoldRole,
-  NavigableListDetailPaneScaffold,
-  NavigableSupportingPaneScaffold,
   SupportingPaneScaffoldRole,
   calculatePaneScaffoldDirective,
   calculateWindowAdaptiveInfo,
   createListDetailPaneScaffoldNavigator,
   createSupportingPaneScaffoldNavigator,
   type ThreePaneScaffoldNavigator,
-} from '@m3-ui/ui/layout';
+} from '@m3-ui/ui/layout/core';
+import {
+  NavigableListDetailPaneScaffold,
+  NavigableSupportingPaneScaffold,
+} from '@m3-ui/ui/layout/advanced';
 
 const meta = {
   title: 'Layout/NavigablePaneScaffolds',

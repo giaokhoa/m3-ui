@@ -1,0 +1,60 @@
+---
+title: Public API tiers and migration
+description: Choose common application APIs, explicit advanced controls, or experimental web adaptations, with a complete import migration map.
+---
+
+The public package uses named allowlists. A new export in an implementation file does not become public until its name, tier, and entrypoints are explicitly added to the catalog. Generated JavaScript entries, TypeScript declarations, and this API reference are checked against that same catalog.
+
+## Choose the interface for the job
+
+| Interface | Intended callers | Import |
+| --- | --- | --- |
+| Stable | Common application components, selection hooks, theme integration, and canonical scaffolds | `@m3-ui/ui`, `@m3-ui/ui/layout`, `@m3-ui/ui/theme`, or a component entry such as `@m3-ui/ui/button` |
+| Advanced | Explicit state controllers, geometry, component defaults, motion, pane history, and renderer adapters | `@m3-ui/ui/advanced` or `@m3-ui/ui/layout/advanced` |
+| Advanced server utilities | Framework-neutral theme generation and layout/state calculations | `@m3-ui/ui/core` or `@m3-ui/ui/layout/core` |
+| Stable server typography | Material type scales and CSS property helpers | `@m3-ui/ui/typography` |
+| Experimental | Container-scoped web adaptation whose policy may evolve | `@m3-ui/ui/experimental` |
+
+“Stable” identifies the preferred application interface during development. The package is still private and pre-release; this designation does not turn it into a published compatibility promise. Advanced APIs are intentional, documented capabilities for callers that need their extra control. Experimental APIs require an explicit import so applications can identify that dependency.
+
+The root, layout, theme, advanced, experimental, and component JavaScript entries have a client boundary for React Server Components. Render their components from a Server Component as usual; call their hooks only inside a Client Component. The core and typography utility entries remain server-callable.
+
+## Migrate existing imports
+
+Common components remain at the root and have selective component entries. Lower-level helpers that previously arrived through export-star barrels now have explicit advanced or experimental imports. Their implementations and capabilities remain available.
+
+```tsx
+// Common application flow.
+import { ListDetailPaneScaffold, useListDetail } from '@m3-ui/ui/layout';
+
+// Explicit history/renderer integration when that flow needs more control.
+import { NavigableListDetailPaneScaffold } from '@m3-ui/ui/layout/advanced';
+import { createListDetailPaneScaffoldNavigator } from '@m3-ui/ui/layout/core';
+
+// Component customization helpers.
+import { buttonShapesForSize } from '@m3-ui/ui/advanced';
+
+// Opt-in container adaptation.
+import { useContainerAdaptiveInfo } from '@m3-ui/ui/experimental';
+```
+
+The migration table lists every export moved out of the common root or layout interface. Types keep the same names; use `import type` for rows marked “type”. The API reference next to a component or function also displays its tier and current import.
+
+<ApiMigration />
+
+## Selective imports and styles
+
+A selective component entry includes the component family and its public companion components/types. For example, `@m3-ui/ui/navigation-bar` includes `NavigationBar`, `NavigationBarItem`, `NavigationBarLink`, and `NavigationPanel`. Use the root when composing several families, or selective entries to make the application's dependencies explicit.
+
+```tsx
+import { Button } from '@m3-ui/ui/button';
+import '@m3-ui/ui/styles/button.css';
+```
+
+JavaScript does not implicitly import CSS. Load the matching modular stylesheet or `@m3-ui/ui/styles.css` once at the application boundary. Advanced pane renderers use `styles/three-pane-scaffold.css`; the aggregate stylesheet also includes them.
+
+## Common list/detail versus a navigator
+
+`useListDetail` owns a selected key, an open action, and a back-to-list action. Controlled selection stays with the parent; uncontrolled selection stays with the hook. The scaffold owns transition lifetime. See the [working list/detail example](/docs/develop/layout#listdetail-selection).
+
+Use the advanced navigator when the application needs a destination stack, an extra pane, predictive back, or custom transition ownership. Router URLs and browser history remain application-owned with both interfaces.

@@ -5,7 +5,6 @@ import {
   AppBarColumn,
   AppBarRow,
   BottomAppBar,
-  DrawerState,
   DrawerValue,
   FlexibleBottomAppBar,
   HorizontalFloatingToolbar,
@@ -26,10 +25,13 @@ import {
   TopAppBar,
   WideNavigationRail,
   WideNavigationRailItem,
-  WideNavigationRailState,
   WideNavigationRailValue,
   type AppBarAction,
 } from './index';
+import {
+  DrawerState,
+  WideNavigationRailState,
+} from './advanced';
 
 function renderLane8(element: ReactElement) {
   return renderToString(

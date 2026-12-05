@@ -2,12 +2,14 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Surface } from '@m3-ui/ui';
 import {
   SupportingPaneScaffold,
+} from '@m3-ui/ui/layout';
+import {
   SupportingPaneScaffoldRole,
   calculatePaneScaffoldDirective,
   calculateThreePaneScaffoldValueFromDirective,
   calculateWindowAdaptiveInfo,
   supportingPaneScaffoldAdaptStrategies,
-} from '@m3-ui/ui/layout';
+} from '@m3-ui/ui/layout/core';
 
 const meta = {
   title: 'Layout/SupportingPaneScaffold',

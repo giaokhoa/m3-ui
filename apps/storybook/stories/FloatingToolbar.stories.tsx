@@ -5,9 +5,11 @@ import {
   HorizontalFloatingToolbar,
   IconButton,
   VerticalFloatingToolbar,
-  createFloatingToolbarState,
   type FloatingToolbarState,
 } from '@m3-ui/ui';
+import {
+  createFloatingToolbarState,
+} from '@m3-ui/ui/advanced';
 
 const meta = {
   title: 'Components/FloatingToolbar',

@@ -5,7 +5,7 @@ description: Use m3-ui's public Material 3 window, scaffold, pane, and navigatio
 
 Material adaptive layout changes an application's screen composition in response to available **window** space and posture. In `m3-ui`, the public adaptive layout APIs live under `@m3-ui/ui/layout`; component-local measurement and overflow behavior are separate concerns.
 
-This page describes the stable public application contract. It does not invent product breakpoints or navigation policies outside the Material/adaptive APIs exported by the library.
+The common application interface is stable. Lower-level controllers and calculators have explicit advanced entrypoints; container-scoped adaptation is experimental.
 
 ## Window adaptive information
 
@@ -55,50 +55,65 @@ function AppScreen() {
 
 `Scaffold` is about composition and safe-area/inset ownership. It is not itself a breakpoint system, router, or automatic pane allocator. Nested scaffolds should consume only the edges already occupied by their parent composition instead of duplicating safe-area padding.
 
-## Adaptive pane scaffolds
+## List/detail selection
 
-For applications that need list-detail or supporting-pane layouts, use the canonical pane scaffolds rather than hand-writing a second window-class-to-column algorithm.
+Use `useListDetail()` with `ListDetailPaneScaffold` for the common flow: choose an item, show its detail, and return to the list. The hook combines selection with the canonical window directive; the scaffold owns transition timing, subscriptions, and hidden-pane lifetime.
 
-Public layout primitives include:
+<LiveExample example="list-detail" title="Adaptive message list and detail" sourceInitiallyOpen />
 
-- `ListDetailPaneScaffold` for list/detail flows;
-- `SupportingPaneScaffold` for main content plus contextual/supporting content;
-- `ThreePaneScaffold` for lower-level explicit pane composition;
-- navigable pane scaffold/navigator APIs for application-owned destination history and back behavior;
-- pane expansion and motion APIs when a product intentionally exposes resize or custom transition behavior.
+`open(key)` selects a string or number key. `back()` requests `null` and returns to the list destination; `canGoBack` is true while a detail is selected. Opening another detail replaces the selection. A back action does not revisit previously selected details or change browser history.
+
+With no options, selection is uncontrolled. `defaultSelectedKey` initializes it once. A string or number default infers that key category, so a default of `'first'` still permits `open('second')`. Use an explicit type such as `useListDetail<'inbox' | 'sent'>()` to constrain the allowed keys.
+
+Uncontrolled actions are processed in call order, including when React batches updates or a concurrent render is pending. Calling `open(key)` and then `back()` in one event ends at the list; opening the same pending key twice emits one selection change.
+
+A controlled application passes `selectedKey` and `onSelectionChange`:
 
 ```tsx
-import {
-  ListDetailPaneScaffold,
-  ListDetailPaneScaffoldRole,
-  calculatePaneScaffoldDirective,
-  calculateThreePaneScaffoldValueFromDirective,
-  listDetailPaneScaffoldAdaptStrategies,
-  useWindowAdaptiveInfo,
-} from '@m3-ui/ui/layout';
+import { useState } from 'react';
+import { ListDetailPaneScaffold, useListDetail } from '@m3-ui/ui/layout';
 
 function MailLayout() {
-  const adaptiveInfo = useWindowAdaptiveInfo();
-  const directive = calculatePaneScaffoldDirective(adaptiveInfo);
-  const value = calculateThreePaneScaffoldValueFromDirective(directive, {
-    adaptStrategies: listDetailPaneScaffoldAdaptStrategies,
-    destinationHistory: [{ pane: ListDetailPaneScaffoldRole.Detail }],
-  });
+  const [selectedKey, setSelectedKey] = useState<string | null>(null);
+  const detail = useListDetail({ selectedKey, onSelectionChange: setSelectedKey });
 
   return (
     <ListDetailPaneScaffold
-      directive={directive}
-      value={value}
-      listPane={<MessageList />}
-      detailPane={<MessageDetail />}
+      {...detail.scaffoldProps}
+      listPane={<MessageList onOpen={detail.open} />}
+      detailPane={<MessageDetail id={detail.selectedKey} onBack={detail.back} />}
     />
   );
 }
 ```
 
-Use the canonical scaffold directive and adapt strategies exposed by the library. Do not infer future pane behavior from a raw width value when the public adaptive contract already represents the Material decision.
+In controlled mode, the parent value stays authoritative. If the parent rejects or delays a request, selection and visible panes stay at the current value until that prop changes. Mounting, resizing, and external prop updates do not call `onSelectionChange`. A back request calls it with `null`; selecting the current key or going back while already at the list has no effect.
 
-Pane allocation and pane navigation are related but separate. Layout decides which panes can be shown in the available space; a navigator can preserve logical destination history while compact and multi-pane presentations change around it. Browser URL ownership still belongs to the application or an explicit router adapter.
+The default source is the browser layout viewport through `useWindowAdaptiveInfo`. Pass `serverSize` when the application has a stable SSR size hint; the server and first client render must receive the same hint. Applications already owning window information can pass `adaptiveInfo`. Resizing changes pane allocation without clearing the selected key.
+
+URL state, routing, deep links, and browser history belong to the application. A router can supply the controlled key and handle selection requests. The hook does not register a browser back handler.
+
+<ApiReference name="useListDetail" />
+
+## Advanced adaptive pane composition
+
+`SupportingPaneScaffold` remains available from `@m3-ui/ui/layout` for main content plus contextual content. Explicit pane state, destination history, expansion, predictive back, and custom transition adapters are available from the advanced entrypoints:
+
+```tsx
+import { ThreePaneScaffold, NavigableListDetailPaneScaffold } from '@m3-ui/ui/layout/advanced';
+import {
+  calculatePaneScaffoldDirective,
+  calculateThreePaneScaffoldValueFromDirective,
+  ListDetailPaneScaffoldRole,
+  listDetailPaneScaffoldAdaptStrategies,
+} from '@m3-ui/ui/layout/core';
+```
+
+The framework-neutral calculators and state controllers in `/layout/core` are server-callable. Hooks and renderers in `/layout/advanced` are client entrypoints. The lower-level navigator retains multi-destination history, extra panes, predictive back, and explicit attachment capabilities; use it when the common selection contract does not represent the product flow.
+
+Use the canonical directive and adapt strategies instead of duplicating width thresholds. Pane allocation decides which panes fit; application navigation decides which destination is current.
+
+See [Public API tiers and migration](/docs/develop/public-api) for the complete import mapping.
 
 ## Adaptive navigation surfaces
 
@@ -148,11 +163,13 @@ A local component may react to the space available to **it** without claiming to
 
 ## Container-scoped helper for web compositions
 
-`useContainerAdaptiveInfo(ref)` is an opt-in web helper for reusable regions that genuinely need Material-style size classification based on a local element rather than the browser window.
+`useContainerAdaptiveInfo(ref)` is an experimental opt-in web helper for reusable regions that need Material-style size classification based on a local element rather than the browser window.
 
 ```tsx
 import { useRef } from 'react';
-import { useContainerAdaptiveInfo } from '@m3-ui/ui/layout';
+import {
+  useContainerAdaptiveInfo,
+} from '@m3-ui/ui/experimental';
 
 function EmbeddedWorkspace() {
   const ref = useRef<HTMLDivElement>(null);

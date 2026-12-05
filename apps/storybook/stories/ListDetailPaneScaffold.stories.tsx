@@ -3,10 +3,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Surface, VerticalDragHandle } from '@m3-ui/ui';
 import {
   AnimatedPane,
+  ListDetailPaneScaffold,
+} from '@m3-ui/ui/layout';
+import {
   DockedEdge,
   DragToResizeState,
-  LevitatedPaneScrim,
-  ListDetailPaneScaffold,
   ListDetailPaneScaffoldRole,
   MutableThreePaneScaffoldState,
   PaneAdaptStrategy,
@@ -17,7 +18,10 @@ import {
   calculateThreePaneScaffoldValueFromDirective,
   calculateWindowAdaptiveInfo,
   listDetailPaneScaffoldAdaptStrategies,
-} from '@m3-ui/ui/layout';
+} from '@m3-ui/ui/layout/core';
+import {
+  LevitatedPaneScrim,
+} from '@m3-ui/ui/layout/advanced';
 
 const meta = {
   title: 'Layout/ListDetailPaneScaffold',

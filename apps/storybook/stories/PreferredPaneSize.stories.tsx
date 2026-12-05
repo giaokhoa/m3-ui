@@ -1,13 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   PaneAdaptedValue,
-  ThreePaneScaffold,
   ThreePaneScaffoldRole,
-  preferredPaneSizeProportion,
   supportingPaneScaffoldOrder,
   type PaneScaffoldDirective,
   type ThreePaneScaffoldValue,
-} from '@m3-ui/ui/layout';
+} from '@m3-ui/ui/layout/core';
+import {
+  ThreePaneScaffold,
+  preferredPaneSizeProportion,
+} from '@m3-ui/ui/layout/advanced';
 
 const meta = {
   title: 'Layout/PreferredPaneSize',
