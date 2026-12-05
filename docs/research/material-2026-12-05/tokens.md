@@ -131,3 +131,7 @@ The full 596-case browser run passed 594 cases and exposed two stale Body Medium
 Generated CSS comparison against the baseline build showed only propagation of the three accepted tracking corrections. Of 25 PNGs that differed byte-for-byte during capture, 24 remained within the existing pinned Playwright comparator tolerance and were restored. The single accepted baseline update is the pressed Medium button: its content-driven width changes from 188px to 186px. Before/after/diff images were visually reviewed; no tolerance was widened.
 
 The complete integrated CI and independent Standards/Spec review remain tracked by parent #479.
+
+## Integrated drift gate correction
+
+The first integrated CI run exposed seven historical component drift manifests that the audit incorrectly compared with the new Compose revision. The manifests are unchanged from baseline `279a9c6`. The new historical manifest registry binds each to its original revision and exact SHA-256; current and unregistered observations still fail on stale revisions. Five regression cases cover acceptance, byte tampering, unregistered stale evidence, stale active foundation evidence, and deleted history. All 243 token tests pass after this correction.

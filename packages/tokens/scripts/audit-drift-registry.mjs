@@ -1,4 +1,5 @@
 import { readdir, readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { collectTokens, readCanonicalDirectory } from './dtcg.mjs';
@@ -11,6 +12,10 @@ const typographyTrackingEvidenceFile = 'typography-tracking-reference-evidence.j
 const typographyTrackingEvidence = JSON.parse(
   await readFile(resolve(auditDir, typographyTrackingEvidenceFile), 'utf8'),
 );
+
+const historicalManifests = JSON.parse(
+  await readFile(resolve(auditDir, 'historical-drift-manifests.json'), 'utf8'),
+).manifests;
 
 const driftFiles = (await readdir(auditDir))
   .filter((name) => name.endsWith('-drift.json') || name === 'foundation-drift.json')
@@ -75,8 +80,27 @@ const semanticRemaps = [];
 const revisionMismatches = [];
 const malformed = [];
 
+for (const file of Object.keys(historicalManifests)) {
+  if (!driftFiles.includes(file)) {
+    malformed.push({ file, reason: 'registered historical manifest is missing' });
+  }
+}
+
 for (const file of driftFiles) {
-  const document = JSON.parse(await readFile(resolve(auditDir, file), 'utf8'));
+  const content = await readFile(resolve(auditDir, file), 'utf8');
+  const document = JSON.parse(content);
+  const historical = historicalManifests[file];
+  const checks = revisionChecks(document);
+  if (historical) {
+    if (createHash('sha256').update(content).digest('hex') !== historical.sha256) {
+      malformed.push({ file, reason: 'historical manifest checksum differs from the reviewed bytes' });
+    }
+    for (const path of Object.keys(historical.revisions)) {
+      if (!checks.some((check) => check.path === path)) {
+        malformed.push({ file, path, reason: 'historical revision override has no corresponding source field' });
+      }
+    }
+  }
   const entries = [
     ...collectNamedArrays(document, 'drift'),
     ...collectNamedArrays(document, 'records'),
@@ -112,8 +136,9 @@ for (const file of driftFiles) {
     }
   }
 
-  for (const check of revisionChecks(document)) {
-    if (check.actual !== check.expected) revisionMismatches.push({ file, ...check });
+  for (const check of checks) {
+    const expected = historical?.revisions[check.path] ?? check.expected;
+    if (check.actual !== expected) revisionMismatches.push({ file, ...check, expected });
   }
 }
 
@@ -180,6 +205,8 @@ const summary = {
   },
   counts: {
     manifests: driftFiles.length,
+    historicalManifests: driftFiles.filter((file) => historicalManifests[file]).length,
+    activeManifests: driftFiles.filter((file) => !historicalManifests[file]).length,
     manifestsWithDrift: filesWithDrift.length,
     driftRecords: drifts.length,
     semanticRemaps: semanticRemaps.length,
