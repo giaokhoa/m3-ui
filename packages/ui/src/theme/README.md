@@ -56,7 +56,7 @@ interface ThemeContextValue {
 }
 ```
 
-`useTheme()` returns that context. The baseline `ColorScheme` object is assembled from generated `@m3-ui/tokens` constants; it is a JavaScript view of canonical data rather than a second handwritten color table.
+`useTheme()` returns that context. Its implementation and shared types live in `ThemeContext.ts`, separate from provider/portal orchestration and dynamic color generation; effects such as Ripple import this lightweight reader directly. The public `useTheme`, `ThemeContextValue` and `RippleFocusIndication` exports remain unchanged. The baseline `ColorScheme` object is assembled from generated `@m3-ui/tokens` constants; it is a JavaScript view of canonical data rather than a second handwritten color table.
 
 ## Portal theming
 
@@ -66,13 +66,14 @@ The provider scope and portal scope receive the same `data-m3-theme`, `data-them
 
 The RAC API is intentionally marked `UNSAFE`. m3-ui limits it to the existing root-level themed host under `document.body` (or the explicit application-owned `portalContainer`) rather than allowing arbitrary component-local portal targets. This preserves the existing stacking/accessibility boundary while removing duplicate routing plumbing. React Aria still owns grouped popover behavior such as Menu submenus, so nested submenu popovers are not given their own container override.
 
-During SSR, the provider getter resolves to `null`; an internally owned portal host is created only in the browser. Applications that own a stable external host can continue passing `portalContainer`, including `null` during SSR when that matches the first client render.
+During SSR and the first hydration render, the provider getter resolves to `null` and no internally owned portal host is rendered. React Aria's `useIsSSR()` enables the owned host only after hydration, preserving the server tree and user input entered before JavaScript loads. React owns the portal host and removes it on provider unmount. Applications that own a stable external host can continue passing `portalContainer`, including `null` during SSR when that matches the first client render.
 
 ## Current files
 
 ```text
 theme/
-├── ThemeProvider.tsx          provider, context and themed portal scope
+├── ThemeProvider.tsx          provider and themed portal scope
+├── ThemeContext.ts            lightweight context, public reader and shared types
 ├── baseline.ts                generated-token ColorScheme JavaScript view
 ├── dynamic.ts                 Material Color Utilities dynamic scheme generation
 ├── cssVariables.ts            runtime ColorScheme -> scoped CSS role variables
@@ -133,7 +134,7 @@ pnpm --filter @m3-ui/ui typecheck
 pnpm --filter @m3-ui/ui build
 ```
 
-Visual behavior of theme-sensitive components is additionally covered through Storybook/Playwright visual regression.
+Visual behavior of theme-sensitive components is additionally covered through Storybook/Playwright visual regression. `pnpm --filter @m3-ui/storybook test:hydration-browser` runs the built public package through real server rendering and browser hydration, including owned/nested/external portal ownership, theme changes and cleanup. Build the UI and token packages before running that suite.
 
 ## Related docs
 
