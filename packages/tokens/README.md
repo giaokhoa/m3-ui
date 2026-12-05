@@ -238,6 +238,8 @@ The current reviewed corpus contains 132 token files (18 foundation and 114 comp
 
 The separate official typography rounding correction changes three canonical baseline tracking values. `audit/typography-resolution-2026-12-05.json` records the new evidence and the remaining emphasized weight discrepancy; the earlier September review remains immutable. Current provenance uses the new pin, while dated source-drift and reconciliation records retain the revision they actually reviewed.
 
+The strict cross-source drift audit distinguishes current observations from the seven immutable September component manifests in `audit/historical-drift-manifests.json`. Each historical exception records its original source revision and SHA-256; changed or missing historical files fail the gate. Unregistered files and current foundation evidence still require the active source pin. This preserves evidence without hiding newly stale observations.
+
 ## Related implementation docs
 
 - Theme runtime: `packages/ui/src/theme/README.md`
