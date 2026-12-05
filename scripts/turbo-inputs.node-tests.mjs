@@ -19,7 +19,7 @@ async function createWorkspace(t) {
   const root = await mkdtemp(join(tmpdir(), 'm3-ui-turbo-inputs-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const files = [
-    'package.json', 'pnpm-workspace.yaml', 'pnpm-lock.yaml', 'turbo.json', '.gitignore',
+    'package.json', 'pnpm-workspace.yaml', 'pnpm-lock.yaml', 'turbo.json', '.gitignore', 'tsconfig.base.json',
     'packages/tokens/package.json', 'packages/tokens/turbo.json',
     'packages/ui/package.json', 'packages/ui/turbo.json',
     'apps/docs/package.json', 'apps/docs/turbo.json',
@@ -101,5 +101,17 @@ test('generated Storybook artifacts do not become cross-package test inputs', as
   const after = taskGraph(root);
   for (const task of ['@m3-ui/tokens#test', '@m3-ui/ui#test', '@m3-ui/docs#test']) {
     assert.equal(after.get(task).hash, before.get(task).hash, task + ' must ignore generated artifacts');
+  }
+});
+
+
+test('shared TypeScript configuration invalidates builds and API contract consumers', async (t) => {
+  const root = await createWorkspace(t);
+  const before = taskGraph(root);
+  await write(root, 'tsconfig.base.json', '{"compilerOptions":{"strict":false}}\n');
+  const after = taskGraph(root);
+  for (const task of ['@m3-ui/ui#build', '@m3-ui/ui#test', '@m3-ui/docs#generate', '@m3-ui/docs#test']) {
+    assert.ok(before.has(task), `${task} is present in the real graph`);
+    assert.notEqual(after.get(task).hash, before.get(task).hash, `${task} must observe the root tsconfig`);
   }
 });
