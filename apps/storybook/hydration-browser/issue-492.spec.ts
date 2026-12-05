@@ -150,18 +150,21 @@ test('SnackbarHost enforces FIFO, promises and per-request queued cancellation i
 
 test('SnackbarHost short and long durations settle with exact dismissed outcome', async ({ page }) => {
   const runtime = await openFixture(page);
-  await page.clock.install();
+  // Keep the clock frozen *before* scheduling the snackbar timeout. With an
+  // installed but running clock, CI/browser scheduling between click() and
+  // fastForward(3999) can consume the last millisecond and expire the toast.
+  await page.clock.pauseAt(new Date('2026-08-26T12:00:00.000Z'));
   await page.getByRole('button', { name: 'Show short snackbar' }).click();
   await expect(page.getByText('Short timeout')).toBeVisible();
-  await page.clock.fastForward(3999);
+  await page.clock.runFor(3999);
   await expect(page.getByTestId('timed-snackbar-outcome')).toHaveText('pending');
-  await page.clock.fastForward(1);
+  await page.clock.runFor(1);
   await expect(page.getByTestId('timed-snackbar-outcome')).toHaveText('dismissed');
   await page.getByRole('button', { name: 'Show long snackbar' }).click();
   await expect(page.getByText('Long timeout')).toBeVisible();
-  await page.clock.fastForward(9999);
+  await page.clock.runFor(9999);
   await expect(page.getByTestId('timed-snackbar-outcome')).toHaveText('pending');
-  await page.clock.fastForward(1);
+  await page.clock.runFor(1);
   await expect(page.getByTestId('timed-snackbar-outcome')).toHaveText('dismissed');
   runtime.assertClean();
 });
