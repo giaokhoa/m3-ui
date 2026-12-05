@@ -141,15 +141,23 @@ export function Tabs({
     const track = trackRef.current;
     if (!viewport || !track) return;
 
+    let observedSource: HTMLElement | null = null;
     const updateIndicator = () => {
       const selected = track.querySelector<HTMLElement>(
         '.tabs__tab[data-selected]',
       );
-      if (!selected) return;
-      const source =
+      const source = selected && (
         variant === 'primary'
           ? selected.querySelector<HTMLElement>('.tabs__content') ?? selected
-          : selected;
+          : selected
+      );
+      if (source !== observedSource) {
+        if (observedSource) resizeObserver.unobserve(observedSource);
+        observedSource = source;
+        // Fonts and caller labels can resize content while the track stays fixed.
+        if (source) resizeObserver.observe(source, { box: 'border-box' });
+      }
+      if (!selected || !source) return;
       const trackRect = track.getBoundingClientRect();
       const sourceRect = source.getBoundingClientRect();
 
@@ -171,16 +179,20 @@ export function Tabs({
       }
     };
 
-    updateIndicator();
     const resizeObserver = new ResizeObserver(updateIndicator);
     resizeObserver.observe(viewport);
     resizeObserver.observe(track);
+    updateIndicator();
     const mutationObserver = new MutationObserver(updateIndicator);
     mutationObserver.observe(track, {
       attributes: true,
       subtree: true,
       attributeFilter: ['data-selected'],
     });
+    // Reordering tabs can move the selected content without resizing it.
+    // Do not observe nested child lists such as Ripple's transient paint nodes.
+    const tabList = track.querySelector('.tabs__list');
+    if (tabList) mutationObserver.observe(tabList, { childList: true });
     return () => {
       resizeObserver.disconnect();
       mutationObserver.disconnect();
