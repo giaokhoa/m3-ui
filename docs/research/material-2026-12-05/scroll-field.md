@@ -1,6 +1,6 @@
 # ScrollField and TimePicker synchronization
 
-Parent: #479. Implementation: #482 / PR #488. Original baseline: `279a9c6930de5b9cd52365d4a417a556ee207a0e`. The follow-up below includes the reviewed token/Switch stack through `a7868bf7aca697287b59d20fb103a5cccb8d6a27`.
+Parent: #479. Implementation: #482 / PR #488. Original baseline: `279a9c6930de5b9cd52365d4a417a556ee207a0e`. The follow-up below includes the reviewed token/Switch stack and its strict drift-registry fix through merge `e65c2b998bd11faac8e25209c6aa9ffecf658c92`.
 
 ## Source contract
 
@@ -77,7 +77,7 @@ Integrated CI also caught an incorrect LTR override introduced with the hour/min
 - Uncontained consumer tests: 8 passed.
 - Zoom, wheel-container, line-mode wheel, controlled selector and provider-locale cases: 5 passed.
 - Final combined affected browser run: 49 passed. After final native-click correction, 7 targeted click/drag/cancellation/custom-height/zoom cases passed. Default ScrollField, standard TimePicker, and uncontained LTR/RTL screenshots were visually inspected.
-- Token tests after merging the reviewed token/Switch baseline: 238 passed. The earlier isolated-branch provenance failure is resolved by the shared b31421bc pin; the gate remains unchanged.
+- Token tests after merging the reviewed token/Switch baseline and strict drift-registry fix: 243 passed. The earlier isolated-branch provenance failure is resolved by the shared b31421bc pin; the gate remains unchanged. Strict drift-registry, Material Web picker, Compose coverage, union coverage and AndroidX audits all passed; canonical token generation and UI typecheck passed again on the merged head.
 - Follow-up label/browser verification: all 34 affected TimePicker browser tests passed, including four new label-fitting contracts. All nine existing direction hydration tests passed. Focused unit tests remain 9/9, and UI/Storybook typechecks and builds passed again.
 
 Root coordinates the global source revision and typography changes, integrated CI, and independent mattpocock Standards/Spec review. This child PR closes #482 only; it does not close parent #479 or merge itself.
