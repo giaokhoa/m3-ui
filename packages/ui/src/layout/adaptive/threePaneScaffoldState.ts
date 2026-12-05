@@ -14,6 +14,38 @@ export interface ThreePaneScaffoldState {
   readonly isPredictiveBackInProgress: boolean;
   readonly subscribe: (listener: () => void) => () => void;
   readonly getSnapshot: () => number;
+  /** Optional precise transition adapter. Legacy progress-only stores remain valid. */
+  readonly transition?: ThreePaneScaffoldTransitionSource;
+}
+
+/** One published state/clock observation, stable until the next subscriber notification. */
+export interface ThreePaneScaffoldStateSnapshot {
+  readonly currentState: ThreePaneScaffoldValue;
+  readonly targetState: ThreePaneScaffoldValue;
+  readonly progressFraction: number;
+  readonly isPredictiveBackInProgress: boolean;
+  readonly animationPlayTimeMs: number;
+  readonly runningTimeline: ThreePaneScaffoldRunningTimeline | undefined;
+  readonly initialValueAnimationsClearRevision: number;
+}
+
+/**
+ * Renderer capability independent of any controller class. Subscribe through the
+ * owning ThreePaneScaffoldState; getSnapshot must return the same immutable object
+ * between notifications. A renderer attaches its geometry-dependent duration
+ * resolver only after commit and releases ownership during cleanup.
+ */
+export interface ThreePaneScaffoldTransitionSource {
+  readonly getSnapshot: () => ThreePaneScaffoldStateSnapshot;
+  readonly attach: (
+    owner: object,
+    resolver: (
+      currentState: ThreePaneScaffoldValue,
+      targetState: ThreePaneScaffoldValue,
+      /** Atomic operation state, which may precede its next published notification. */
+      operation: ThreePaneScaffoldStateSnapshot,
+    ) => number,
+  ) => () => void;
 }
 
 export interface ThreePaneScaffoldProgressAnimationContext {
@@ -247,6 +279,7 @@ export class MutableThreePaneScaffoldState implements ThreePaneScaffoldState {
   private progressFractionValue = 0;
   private predictiveBack = false;
   private revision = 0;
+  private publishedSnapshot: ThreePaneScaffoldStateSnapshot;
   private readonly listeners = new Set<() => void>();
   private animationController: AbortController | null = null;
   private activeAnimation:
@@ -286,6 +319,7 @@ export class MutableThreePaneScaffoldState implements ThreePaneScaffoldState {
     this.defaultAnimation = animation;
     this.transitionOwner = transitionDurationResolver === undefined ? null : this;
     this.transitionDurationResolver = transitionDurationResolver ?? null;
+    this.publishedSnapshot = this.captureSnapshot();
   }
 
   readonly subscribe = (listener: () => void) => {
@@ -295,8 +329,30 @@ export class MutableThreePaneScaffoldState implements ThreePaneScaffoldState {
 
   readonly getSnapshot = () => this.revision;
 
+  readonly transition: ThreePaneScaffoldTransitionSource = {
+    getSnapshot: () => this.publishedSnapshot,
+    attach: (owner, resolver) => this.setTransitionDurationResolver(
+      owner,
+      (from, to) => resolver(from, to, this.captureSnapshot()),
+    ),
+  };
+
+  private captureSnapshot(): ThreePaneScaffoldStateSnapshot {
+    const timeline = this.defaultAnimationTimeline;
+    return Object.freeze({
+      currentState: this.currentState,
+      targetState: this.targetState,
+      progressFraction: this.progressFraction,
+      isPredictiveBackInProgress: this.isPredictiveBackInProgress,
+      animationPlayTimeMs: this.animationPlayTimeMs,
+      runningTimeline: timeline === undefined ? undefined : Object.freeze(timeline),
+      initialValueAnimationsClearRevision: this.initialValueAnimationsClearRevision,
+    });
+  }
+
   private notify() {
     this.revision += 1;
+    this.publishedSnapshot = this.captureSnapshot();
     this.listeners.forEach((listener) => listener());
   }
 
@@ -565,6 +621,7 @@ export class MutableThreePaneScaffoldState implements ThreePaneScaffoldState {
           // AndroidX keeps the current fraction parked until runAnimations
           // advances again; only the null-spec duration cache changes here.
           this.activeDefaultAnimationDurationMs = currentDurationMs;
+          this.notify();
         }
       }
     }
@@ -642,12 +699,11 @@ export class MutableThreePaneScaffoldState implements ThreePaneScaffoldState {
     )
       ? 0
       : resolvedFraction;
-    this.notify();
-
     this.startSeekInitialValueClock(
       targetChanged ? 0 : oldPlayTimeMs,
       retainedRemainingMs,
     );
+    this.notify();
   }
 
   async animateTo(
@@ -717,9 +773,10 @@ export class MutableThreePaneScaffoldState implements ThreePaneScaffoldState {
     try {
       durationMs = this.resolveTransitionDurationMs(resolvedCurrent, resolvedTarget);
     } catch (error) {
-      const predictiveBackChanged = this.predictiveBack;
       this.predictiveBack = false;
-      if (predictiveBackChanged) this.notify();
+      // Retargeting may already have changed the operation before its duration
+      // rejected. Publish that state atomically even without a flag change.
+      this.notify();
       throw error;
     }
 

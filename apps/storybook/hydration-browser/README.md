@@ -1,6 +1,6 @@
 # Public hydration contracts
 
-These fixtures server-render the built `@m3-ui/ui` package with React DOM, then hydrate the same tree in Chromium. They cover behavior that the client-only Storybook cannot exercise: retaining server content, portal ownership, nested theme scopes and cleanup. Tests use the shared browser runtime guard and public component interfaces.
+These fixtures server-render the built `@m3-ui/ui` package with React DOM, then hydrate the same tree in Chromium. Theme fixtures cover retaining server content, portal ownership, nested theme scopes and cleanup. Layout fixtures cover seeking through both a legacy progress store and a structural transition adapter, then abandoning a concurrent resize after the scaffold renders but before its Suspense boundary can commit. The visible pane/handle frame and input state must survive unchanged. Tests use the shared browser runtime guard and public component interfaces.
 
 Build the UI and its token dependency first, then run:
 
@@ -8,4 +8,4 @@ Build the UI and its token dependency first, then run:
 pnpm --filter @m3-ui/storybook test:hydration-browser
 ```
 
-`M3_HYDRATION_PORT` overrides the isolated fixture server port (default `4252`). The server uses the installed Vite and Playwright tools; it is a test fixture, not a public application. External font requests are fulfilled locally because these contracts do not depend on font geometry.
+`M3_HYDRATION_PORT` overrides the isolated fixture server port (default `4252`). The server uses the installed Vite and Playwright tools; it is a test fixture, not a public application. Theme tests fulfill external font requests locally because those contracts do not depend on font geometry. The layout fixture uses native controls and does not load external fonts.
