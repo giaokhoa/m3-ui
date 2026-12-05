@@ -1,0 +1,56 @@
+{
+  "component": {
+    "scrollField": {
+      "containerHeight": {
+        "$type": "dimension",
+        "$value": {
+          "value": 120,
+          "unit": "px"
+        }
+      },
+      "itemPitch": {
+        "$type": "dimension",
+        "$value": {
+          "value": 52,
+          "unit": "px"
+        }
+      },
+      "containerShape": {
+        "$type": "string",
+        "$value": "large"
+      },
+      "containerColor": {
+        "$type": "string",
+        "$value": "{color.role.surfaceContainerLowest}"
+      },
+      "contentColor": {
+        "$type": "string",
+        "$value": "{color.role.outline}"
+      },
+      "selectedContentColor": {
+        "$type": "string",
+        "$value": "{color.role.onSurface}"
+      },
+      "disabledContainerColor": {
+        "$type": "string",
+        "$value": "{color.role.surfaceContainerLowest}"
+      },
+      "disabledContentColor": {
+        "$type": "string",
+        "$value": "{color.role.onSurface}"
+      },
+      "disabledOpacity": {
+        "$type": "number",
+        "$value": 0.38
+      },
+      "itemTextFont": {
+        "$type": "string",
+        "$value": "displayMedium"
+      },
+      "selectedItemTextFont": {
+        "$type": "string",
+        "$value": "displayLargeEmphasized"
+      }
+    }
+  }
+}

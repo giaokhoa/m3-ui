@@ -1,8 +1,7 @@
+import '@m3-ui/tokens/scroll-field.css';
 import type { CSSProperties } from 'react';
 
 export const scrollFieldRuntime = {
-  height: 200,
-  visibleItemCount: 3,
   wheelSettleDelay: 80,
   dragThreshold: 4,
 } as const;
@@ -18,7 +17,7 @@ export interface ScrollFieldStyleOptions {
 
 /**
  * Serializes only explicit instance color overrides. Immutable ScrollField
- * role defaults and disabled composites live in `scroll-field.css`.
+ * defaults and disabled composites are generated from canonical tokens.
  */
 export function getScrollFieldStyle(options: ScrollFieldStyleOptions = {}): CSSProperties {
   const style = {} as CSSProperties & Record<`--${string}`, string | number>;

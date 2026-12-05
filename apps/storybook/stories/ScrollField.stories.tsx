@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { ScrollField, ThemeProvider } from '@m3-ui/ui';
 
@@ -14,14 +14,16 @@ export const Uncontrolled: Story = {
 
 export function Controlled() {
   const [selected, setSelected] = useState(1);
+  const [changes, setChanges] = useState<number[]>([]);
   return (
     <div>
       <div data-testid="controlled-value">{selected}</div>
+      <output data-testid="selection-changes">{changes.join(',')}</output>
       <ScrollField
         data-testid="scroll-field"
         items={values}
         selectedIndex={selected}
-        onSelectionChange={setSelected}
+        onSelectionChange={(next) => { setSelected(next); setChanges((previous) => [...previous, next]); }}
         aria-label="Controlled minutes"
       />
     </div>
@@ -82,4 +84,47 @@ export const FocusModes: Story = {
       </ThemeProvider>
     </div>
   ),
+};
+
+/** A controlled consumer can reject a proposal without scheduling a React render. */
+export function ControlledRejection() {
+  const journal = useRef<HTMLOutputElement>(null);
+  return (
+    <div>
+      <ScrollField
+        items={values}
+        selectedIndex={1}
+        aria-label="Locked minutes"
+        onSelectionChange={(next) => {
+          if (journal.current) journal.current.value += `${next},`;
+        }}
+      />
+      <output ref={journal} data-testid="selection-changes" />
+    </div>
+  );
+}
+
+export function DisableDuringInteraction() {
+  const [disabled, setDisabled] = useState(false);
+  return (
+    <div>
+      <button type="button" onClick={() => setDisabled(true)}>Disable picker</button>
+      <ScrollField items={values} defaultSelectedIndex={2} isDisabled={disabled} aria-label="Minutes" />
+    </div>
+  );
+}
+
+export const TallCustomContent: Story = {
+  args: {
+    itemCount: 10000,
+    defaultSelectedIndex: 10,
+    'aria-label': 'Large collection',
+    style: { height: 360, width: 220 },
+    renderItem: (index, { selected }) => (
+      <span data-testid={selected ? 'selected-custom-content' : undefined} style={{ display: 'block', lineHeight: '80px' }}>
+        Option {index}
+      </span>
+    ),
+    getItemText: (index) => `Option ${index}`,
+  },
 };

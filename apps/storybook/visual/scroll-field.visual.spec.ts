@@ -10,6 +10,24 @@ async function field(page: Page) {
 }
 
 test.describe('Material 3 ScrollField browser contract', () => {
+  test('uses a 120px frame and a 52px item pitch independent of custom height', async ({ page }) => {
+    await openStory(page, 'components-scrollfield--uncontrolled');
+    const control = await field(page);
+    await expect(control).toHaveCSS('height', '120px');
+    const pitch = () => control.evaluate((element) => {
+      const center = element.querySelector<HTMLElement>('[data-offset="0"]')!.getBoundingClientRect();
+      const next = element.querySelector<HTMLElement>('[data-offset="1"]')!.getBoundingClientRect();
+      return next.y + next.height / 2 - center.y - center.height / 2;
+    });
+    await expect.poll(pitch).toBe(52);
+    await control.evaluate((element) => { (element as HTMLElement).style.height = '360px'; });
+    await expect.poll(pitch).toBe(52);
+    const third = control.locator('[data-offset="3"]');
+    await expect(third).toHaveCount(1);
+    const [rootBox, thirdBox] = await Promise.all([control.boundingBox(), third.boundingBox()]);
+    expect(thirdBox!.y).toBeLessThan(rootBox!.y + rootBox!.height);
+  });
+
   test('uncontrolled starts centered and exposes current value', async ({ page }) => {
     await openStory(page, 'components-scrollfield--uncontrolled');
     const control = await field(page);
@@ -39,13 +57,14 @@ test.describe('Material 3 ScrollField browser contract', () => {
     const control = page.getByTestId('scroll-field');
     await control.locator('[data-offset="1"]').click();
     await expect(page.getByTestId('controlled-value')).toHaveText('2');
+    await expect(page.getByTestId('selection-changes')).toHaveText('2');
   });
 
   test('wheel settles to nearest item', async ({ page }) => {
     await openStory(page, 'components-scrollfield--controlled');
     const control = page.getByTestId('scroll-field');
     await control.hover();
-    await page.mouse.wheel(0, 80);
+    await page.mouse.wheel(0, 52);
     await expect.poll(async () => page.getByTestId('controlled-value').textContent()).toBe('2');
   });
 
@@ -56,12 +75,14 @@ test.describe('Material 3 ScrollField browser contract', () => {
     if (!box) throw new Error('ScrollField missing');
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await page.mouse.down();
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 - 80, { steps: 5 });
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 - 52, { steps: 5 });
     await page.mouse.up();
     await expect(page.getByTestId('controlled-value')).toHaveText('2');
     const selected = control.locator('[data-selected="true"]');
-    const selectedBox = await selected.boundingBox();
-    expect(Math.abs(((selectedBox?.y ?? 0) + (selectedBox?.height ?? 0) / 2) - (box.y + box.height / 2))).toBeLessThan(1);
+    await expect.poll(async () => {
+      const [currentBox, selectedBox] = await Promise.all([control.boundingBox(), selected.boundingBox()]);
+      return Math.abs(selectedBox!.y + selectedBox!.height / 2 - currentBox!.y - currentBox!.height / 2);
+    }).toBeLessThan(1);
   });
 
   test('disabled control is not focusable or interactive', async ({ page }) => {
@@ -81,7 +102,7 @@ test.describe('Material 3 ScrollField browser contract', () => {
     await expect(control).toHaveAttribute('aria-valuetext', 'Planet Venus');
   });
 
-  test('resize keeps snap center and does not grow DOM with item count', async ({ page }) => {
+  test('resize keeps snap center and renders newly visible neighbors', async ({ page }) => {
     await openStory(page, 'components-scrollfield--long-labels');
     const control = await field(page);
     await control.evaluate((element) => { (element as HTMLElement).style.height = '260px'; });
@@ -90,7 +111,95 @@ test.describe('Material 3 ScrollField browser contract', () => {
       const [a, b] = await Promise.all([control.boundingBox(), selected.boundingBox()]);
       return Math.abs(((b?.y ?? 0) + (b?.height ?? 0) / 2) - ((a?.y ?? 0) + (a?.height ?? 0) / 2));
     }).toBeLessThan(1);
-    await expect(control.locator('[data-scroll-field-item]')).toHaveCount(5);
+    await expect(control.locator('[data-offset="3"]')).toHaveCount(1);
+  });
+
+  test('custom height keeps wheel and drag picking on the fixed slot pitch', async ({ page }) => {
+    await openStory(page, 'components-scrollfield--controlled');
+    const control = page.getByTestId('scroll-field');
+    await control.evaluate((element) => { (element as HTMLElement).style.height = '360px'; });
+    await control.hover();
+    await page.mouse.wheel(0, 52);
+    await expect(page.getByTestId('controlled-value')).toHaveText('2');
+    const box = await control.boundingBox();
+    if (!box) throw new Error('ScrollField missing');
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 - 52, { steps: 4 });
+    await page.mouse.up();
+    await expect(page.getByTestId('controlled-value')).toHaveText('3');
+    await expect(page.getByTestId('selection-changes')).toHaveText('2,3');
+  });
+
+  test('controlled rejection never advances a hidden optimistic value or duplicates click callbacks', async ({ page }) => {
+    await openStory(page, 'components-scrollfield--controlled-rejection');
+    const control = page.getByRole('spinbutton', { name: 'Locked minutes' });
+    await control.focus();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowDown');
+    await expect(control).toHaveAttribute('aria-valuenow', '1');
+    await expect(page.getByTestId('selection-changes')).toHaveText('2,2,');
+    await control.locator('[data-offset="1"]').click();
+    await expect(page.getByTestId('selection-changes')).toHaveText('2,2,2,');
+  });
+
+  test('disabling a field cancels a pending wheel selection', async ({ page }) => {
+    await openStory(page, 'components-scrollfield--disable-during-interaction');
+    const control = page.getByRole('spinbutton', { name: 'Minutes' });
+    await page.evaluate(() => {
+      document.querySelector('.scroll-field')!.dispatchEvent(
+        new WheelEvent('wheel', { deltaY: 52, bubbles: true, cancelable: true }),
+      );
+      document.querySelector<HTMLButtonElement>('#storybook-root button')!.click();
+    });
+    await expect(control).toHaveAttribute('aria-disabled', 'true');
+    await page.waitForTimeout(150);
+    await expect(control).toHaveAttribute('aria-valuenow', '2');
+  });
+
+  test('pointer cancellation restores the selected center without changing the value', async ({ page }) => {
+    await openStory(page, 'components-scrollfield--controlled');
+    const control = page.getByTestId('scroll-field');
+    const box = await control.boundingBox();
+    if (!box) throw new Error('ScrollField missing');
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2 - 45, { steps: 4 });
+    await control.dispatchEvent('pointercancel', { pointerId: 1, isPrimary: true });
+    await page.mouse.up();
+    await expect(page.getByTestId('controlled-value')).toHaveText('1');
+    await expect(page.getByTestId('selection-changes')).toHaveText('');
+    await expect.poll(async () => {
+      const selected = await control.locator('[data-offset="0"]').boundingBox();
+      return Math.abs(selected!.y + selected!.height / 2 - box.y - box.height / 2);
+    }).toBeLessThan(1);
+  });
+
+  test('large custom content overflows its fixed slot while the viewport clips partial neighbors', async ({ page }) => {
+    await openStory(page, 'components-scrollfield--tall-custom-content');
+    const control = page.getByRole('spinbutton', { name: 'Large collection' });
+    const item = control.locator('[data-offset="0"]');
+    await expect(item).toHaveCSS('height', '52px');
+    await expect(page.getByTestId('selected-custom-content')).toHaveCSS('height', '80px');
+    expect(await control.locator('[data-scroll-field-item]').count()).toBeLessThan(20);
+    await control.evaluate((element) => { (element as HTMLElement).style.height = '120px'; });
+    const [rootBox, nextBox] = await Promise.all([
+      control.boundingBox(), control.locator('[data-offset="1"]').boundingBox(),
+    ]);
+    expect(nextBox!.y).toBeLessThan(rootBox!.y + rootBox!.height);
+    expect(nextBox!.y + nextBox!.height).toBeGreaterThan(rootBox!.y + rootBox!.height);
+    await expect(control).toHaveCSS('overflow', 'hidden');
+  });
+
+  test('RTL changes visual direction without reversing vertical keyboard selection', async ({ page }) => {
+    await openStory(page, 'components-scrollfield--rtl');
+    const control = page.getByRole('spinbutton', { name: 'RTL minutes' });
+    await expect(control).toHaveCSS('direction', 'rtl');
+    await control.focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(control).toHaveAttribute('aria-valuenow', '3');
+    await page.keyboard.press('ArrowUp');
+    await expect(control).toHaveAttribute('aria-valuenow', '2');
   });
 
   test('reduced motion still settles without transition dependency', async ({ page }) => {
