@@ -1,5 +1,6 @@
 import '@m3-ui/tokens/theme.css';
 import {
+  useContext,
   useMemo,
   useState,
   type CSSProperties,
@@ -13,7 +14,7 @@ import { schemeToCssVariables } from './cssVariables';
 import { createDynamicColorScheme } from './dynamic';
 import { ThemeContext, type RippleFocusIndication } from './ThemeContext';
 import type { ThemeMode } from './types';
-import { useUI } from '../provider/UIContext';
+import { UIProviderPresenceContext, useUI } from '../provider/UIContext';
 import { getMotionStyle } from '../provider/motion';
 import { usePrefersReducedMotion } from '../internal/motion/usePrefersReducedMotion';
 
@@ -63,6 +64,9 @@ export function ThemeProvider({
   ...props
 }: ThemeProviderProps) {
   const { locale, direction } = useUI();
+  const hasUIProvider = useContext(UIProviderPresenceContext);
+  const scopeLocale = hasUIProvider ? locale : undefined;
+  const scopeDirection = hasUIProvider ? direction : undefined;
   const reducedMotion = usePrefersReducedMotion();
   // Match the server tree during hydration; React Aria unlocks portals after it.
   const isSSR = useIsSSR();
@@ -103,8 +107,8 @@ export function ThemeProvider({
           rel="stylesheet"
         />
         <div
-          lang={locale}
-          dir={direction}
+          lang={scopeLocale}
+          dir={scopeDirection}
           {...props}
           data-m3-theme=""
           data-theme={mode}
@@ -118,8 +122,8 @@ export function ThemeProvider({
           : createPortal(
               <div
                 ref={setInternalPortalContainer}
-                lang={props.lang ?? locale}
-                dir={props.dir ?? direction}
+                lang={props.lang ?? scopeLocale}
+                dir={props.dir ?? scopeDirection}
                 data-m3-motion={reducedMotion ? 'reduced' : 'full'}
                 data-m3-theme=""
                 data-m3-theme-portal=""

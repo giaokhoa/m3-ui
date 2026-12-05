@@ -1,8 +1,31 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import { ThemeProvider, useTheme } from './ThemeProvider';
+import { UIProvider } from '../provider/UIProvider';
 
 describe('ThemeProvider ownership boundary', () => {
+  it('leaves native language and direction inheritance untouched without UIProvider', () => {
+    const markup = renderToStaticMarkup(<div lang="ar-EG" dir="rtl"><ThemeProvider><span>content</span></ThemeProvider></div>);
+    const scope = markup.match(/<div[^>]*data-m3-theme=""[^>]*>/)?.[0];
+    expect(scope).toBeDefined();
+    expect(scope).not.toContain('lang=');
+    expect(scope).not.toContain('dir=');
+  });
+
+  it('retains explicit native theme language and direction attributes', () => {
+    const markup = renderToStaticMarkup(<ThemeProvider lang="he-IL" dir="rtl"><span>content</span></ThemeProvider>);
+    const scope = markup.match(/<div[^>]*data-m3-theme=""[^>]*>/)?.[0];
+    expect(scope).toContain('lang="he-IL"');
+    expect(scope).toContain('dir="rtl"');
+  });
+
+  it('mirrors an actual UIProvider locale and direction during server rendering', () => {
+    const markup = renderToStaticMarkup(<UIProvider locale="ar-EG"><ThemeProvider><span>content</span></ThemeProvider></UIProvider>);
+    const scope = markup.match(/<div[^>]*data-m3-theme=""[^>]*>/)?.[0];
+    expect(scope).toContain('lang="ar-EG"');
+    expect(scope).toContain('dir="rtl"');
+  });
+
   it('supports an externally rendered portal container without creating a body portal', () => {
     const content = (
       <ThemeProvider mode="light" portalContainer={null}>

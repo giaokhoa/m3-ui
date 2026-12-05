@@ -1,7 +1,7 @@
 import { useContext, useMemo, type PropsWithChildren } from 'react';
 import { I18nProvider, useLocale } from 'react-aria';
 import { usePrefersReducedMotion } from '../internal/motion/usePrefersReducedMotion';
-import { UIContext, useUI, type MotionPolicy } from './UIContext';
+import { UIContext, UIProviderPresenceContext, useUI, type MotionPolicy } from './UIContext';
 import { mergeMessages, type UIMessageOverrides } from './messages';
 import { getMotionStyle } from './motion';
 
@@ -45,7 +45,9 @@ export function UIProvider({ locale, messages, motion, children }: UIProviderPro
   return (
     <I18nProvider locale={locale ?? inheritedLocale}>
       <UIContext.Provider value={value}>
-        <UIScope>{children}</UIScope>
+        <UIProviderPresenceContext.Provider value>
+          <UIScope>{children}</UIScope>
+        </UIProviderPresenceContext.Provider>
       </UIContext.Provider>
     </I18nProvider>
   );

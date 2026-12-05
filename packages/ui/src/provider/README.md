@@ -51,7 +51,7 @@ The server and first hydration render use a deterministic reduced snapshot for `
 
 ## Portals and provider order
 
-Place `UIProvider` outside the `ThemeProvider` that owns an overlay host. That theme scope mirrors resolved `lang`, `dir` and motion variables to its owned body portal, while locale/messages also travel through React context. A nested locale/motion scope that opens portals should wrap its own ThemeProvider. External caller-owned portal containers retain their existing contract: the application must apply matching theme and UI scope attributes/styles to that container.
+Place `UIProvider` outside the `ThemeProvider` that owns an overlay host. That theme scope mirrors resolved `lang`, `dir` and motion variables to its owned body portal, while locale/messages also travel through React context. A nested locale/motion scope that opens portals should wrap its own ThemeProvider. Without UIProvider, ThemeProvider preserves native document/wrapper `lang` and `dir` inheritance and does not infer a locale from those attributes. External caller-owned portal containers retain their existing contract: the application must apply matching theme and UI scope attributes/styles to that container.
 
 ## Platform references
 
