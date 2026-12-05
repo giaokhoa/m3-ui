@@ -3,6 +3,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expandStyleSources } from './generated-style-dependencies.mjs';
 import { styleEntries } from './style-entries.mjs';
+import { collectSourceStyles } from './source-style-graph.mjs';
 
 const packageRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const outputRoot = resolve(packageRoot, 'dist/styles');
@@ -19,7 +20,8 @@ function header(name, sources) {
 
 await mkdir(outputRoot, { recursive: true });
 
-for (const [name, sources] of Object.entries(styleEntries)) {
+const entries = { ...styleEntries, full: collectSourceStyles('src/index.ts') };
+for (const [name, sources] of Object.entries(entries)) {
   const expandedSources = expandStyleSources(sources);
   const chunks = [];
   for (const source of expandedSources) {
@@ -28,7 +30,8 @@ for (const [name, sources] of Object.entries(styleEntries)) {
   }
 
   const output = `${header(name, expandedSources)}${chunks.join('\n')}`;
-  await writeFile(resolve(outputRoot, `${name}.css`), output, 'utf8');
+  const target = name === 'full' ? resolve(packageRoot, 'dist/styles.css') : resolve(outputRoot, `${name}.css`);
+  await writeFile(target, output, 'utf8');
 }
 
 console.log(`Built ${Object.keys(styleEntries).length} modular style entries.`);

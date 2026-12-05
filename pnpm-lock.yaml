@@ -217,7 +217,7 @@ importers:
         specifier: 2.1.1
         version: 2.1.1
       react:
-        specifier: ^19.0.0
+        specifier: ^19.2.0
         version: 19.3.0
       react-aria:
         specifier: 3.52.1
@@ -226,7 +226,7 @@ importers:
         specifier: ^1.21.1
         version: 1.21.1(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       react-dom:
-        specifier: ^19.0.0
+        specifier: ^19.2.0
         version: 19.3.0(react@19.3.0)
     devDependencies:
       '@types/react':

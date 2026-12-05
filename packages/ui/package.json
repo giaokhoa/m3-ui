@@ -51,6 +51,230 @@
     "./styles/*.css": {
       "types": "./dist/css.d.ts",
       "default": "./dist/styles/*.css"
+    },
+    "./theme": {
+      "types": "./dist/theme/index.d.ts",
+      "import": "./dist/entries/theme.js"
+    },
+    "./core": {
+      "types": "./dist/core.d.ts",
+      "import": "./dist/core.js"
+    },
+    "./layout/core": {
+      "types": "./dist/layout/core.d.ts",
+      "import": "./dist/layout-core.js"
+    },
+    "./app-bar-column": {
+      "types": "./dist/components/AppBarColumn/AppBarColumn.d.ts",
+      "import": "./dist/entries/app-bar-column.js"
+    },
+    "./app-bar-row": {
+      "types": "./dist/components/AppBarRow/AppBarRow.d.ts",
+      "import": "./dist/entries/app-bar-row.js"
+    },
+    "./badge": {
+      "types": "./dist/components/Badge/Badge.d.ts",
+      "import": "./dist/entries/badge.js"
+    },
+    "./bottom-app-bar": {
+      "types": "./dist/components/BottomAppBar/BottomAppBar.d.ts",
+      "import": "./dist/entries/bottom-app-bar.js"
+    },
+    "./bottom-sheet": {
+      "types": "./dist/components/BottomSheet/BottomSheet.d.ts",
+      "import": "./dist/entries/bottom-sheet.js"
+    },
+    "./bottom-sheet-scaffold": {
+      "types": "./dist/components/BottomSheetScaffold/BottomSheetScaffold.d.ts",
+      "import": "./dist/entries/bottom-sheet-scaffold.js"
+    },
+    "./button": {
+      "types": "./dist/components/Button/Button.d.ts",
+      "import": "./dist/entries/button.js"
+    },
+    "./button-group": {
+      "types": "./dist/components/ButtonGroup/ButtonGroup.d.ts",
+      "import": "./dist/entries/button-group.js"
+    },
+    "./card": {
+      "types": "./dist/components/Card/Card.d.ts",
+      "import": "./dist/entries/card.js"
+    },
+    "./carousel": {
+      "types": "./dist/components/Carousel/Carousel.d.ts",
+      "import": "./dist/entries/carousel.js"
+    },
+    "./checkbox": {
+      "types": "./dist/components/Checkbox/Checkbox.d.ts",
+      "import": "./dist/entries/checkbox.js"
+    },
+    "./chip": {
+      "types": "./dist/components/Chip/Chip.d.ts",
+      "import": "./dist/entries/chip.js"
+    },
+    "./date-picker": {
+      "types": "./dist/components/DatePicker/DatePicker.d.ts",
+      "import": "./dist/entries/date-picker.js"
+    },
+    "./dialog": {
+      "types": "./dist/components/Dialog/Dialog.d.ts",
+      "import": "./dist/entries/dialog.js"
+    },
+    "./divider": {
+      "types": "./dist/components/Divider/Divider.d.ts",
+      "import": "./dist/entries/divider.js"
+    },
+    "./drag-handle": {
+      "types": "./dist/components/DragHandle/DragHandle.d.ts",
+      "import": "./dist/entries/drag-handle.js"
+    },
+    "./exposed-dropdown-menu": {
+      "types": "./dist/components/ExposedDropdownMenu/ExposedDropdownMenu.d.ts",
+      "import": "./dist/entries/exposed-dropdown-menu.js"
+    },
+    "./fab": {
+      "types": "./dist/components/Fab/Fab.d.ts",
+      "import": "./dist/entries/fab.js"
+    },
+    "./fab-menu": {
+      "types": "./dist/components/FabMenu/FabMenu.d.ts",
+      "import": "./dist/entries/fab-menu.js"
+    },
+    "./floating-toolbar": {
+      "types": "./dist/components/FloatingToolbar/FloatingToolbar.d.ts",
+      "import": "./dist/entries/floating-toolbar.js"
+    },
+    "./icon-button": {
+      "types": "./dist/components/IconButton/IconButton.d.ts",
+      "import": "./dist/entries/icon-button.js"
+    },
+    "./list-item": {
+      "types": "./dist/components/ListItem/ListItem.d.ts",
+      "import": "./dist/entries/list-item.js"
+    },
+    "./loading-indicator": {
+      "types": "./dist/components/LoadingIndicator/LoadingIndicator.d.ts",
+      "import": "./dist/entries/loading-indicator.js"
+    },
+    "./menu": {
+      "types": "./dist/components/Menu/Menu.d.ts",
+      "import": "./dist/entries/menu.js"
+    },
+    "./modal-wide-navigation-rail": {
+      "types": "./dist/components/WideNavigationRail/ModalWideNavigationRail.d.ts",
+      "import": "./dist/entries/modal-wide-navigation-rail.js"
+    },
+    "./navigation-bar": {
+      "types": "./dist/components/NavigationBar/NavigationBar.d.ts",
+      "import": "./dist/entries/navigation-bar.js"
+    },
+    "./navigation-drawer": {
+      "types": "./dist/components/NavigationDrawer/NavigationDrawer.d.ts",
+      "import": "./dist/entries/navigation-drawer.js"
+    },
+    "./navigation-rail": {
+      "types": "./dist/components/NavigationRail/NavigationRail.d.ts",
+      "import": "./dist/entries/navigation-rail.js"
+    },
+    "./navigation-suite-scaffold": {
+      "types": "./dist/layout/components/NavigationSuiteScaffold/NavigationSuiteScaffold.d.ts",
+      "import": "./dist/entries/navigation-suite-scaffold.js"
+    },
+    "./non-interactive-scrollbar": {
+      "types": "./dist/components/NonInteractiveScrollbar/NonInteractiveScrollbar.d.ts",
+      "import": "./dist/entries/non-interactive-scrollbar.js"
+    },
+    "./progress-indicator": {
+      "types": "./dist/components/ProgressIndicator/ProgressIndicator.d.ts",
+      "import": "./dist/entries/progress-indicator.js"
+    },
+    "./pull-to-refresh": {
+      "types": "./dist/components/PullToRefresh/PullToRefresh.d.ts",
+      "import": "./dist/entries/pull-to-refresh.js"
+    },
+    "./radio-button": {
+      "types": "./dist/components/RadioButton/RadioButton.d.ts",
+      "import": "./dist/entries/radio-button.js"
+    },
+    "./scaffold": {
+      "types": "./dist/layout/components/Scaffold/Scaffold.d.ts",
+      "import": "./dist/entries/scaffold.js"
+    },
+    "./scrim": {
+      "types": "./dist/components/Scrim/Scrim.d.ts",
+      "import": "./dist/entries/scrim.js"
+    },
+    "./scroll-field": {
+      "types": "./dist/components/ScrollField/ScrollField.d.ts",
+      "import": "./dist/entries/scroll-field.js"
+    },
+    "./search-bar": {
+      "types": "./dist/components/SearchBar/SearchBar.d.ts",
+      "import": "./dist/entries/search-bar.js"
+    },
+    "./segmented-button": {
+      "types": "./dist/components/SegmentedButton/SegmentedButton.d.ts",
+      "import": "./dist/entries/segmented-button.js"
+    },
+    "./short-navigation-bar": {
+      "types": "./dist/components/ShortNavigationBar/ShortNavigationBar.d.ts",
+      "import": "./dist/entries/short-navigation-bar.js"
+    },
+    "./slider": {
+      "types": "./dist/components/Slider/Slider.d.ts",
+      "import": "./dist/entries/slider.js"
+    },
+    "./snackbar": {
+      "types": "./dist/components/Snackbar/Snackbar.d.ts",
+      "import": "./dist/entries/snackbar.js"
+    },
+    "./split-button": {
+      "types": "./dist/components/SplitButton/SplitButton.d.ts",
+      "import": "./dist/entries/split-button.js"
+    },
+    "./surface": {
+      "types": "./dist/components/Surface/Surface.d.ts",
+      "import": "./dist/entries/surface.js"
+    },
+    "./swipe-to-dismiss-box": {
+      "types": "./dist/components/SwipeToDismissBox/SwipeToDismissBox.d.ts",
+      "import": "./dist/entries/swipe-to-dismiss-box.js"
+    },
+    "./switch": {
+      "types": "./dist/components/Switch/Switch.d.ts",
+      "import": "./dist/entries/switch.js"
+    },
+    "./tabs": {
+      "types": "./dist/components/Tabs/Tabs.d.ts",
+      "import": "./dist/entries/tabs.js"
+    },
+    "./text-field": {
+      "types": "./dist/components/TextField/TextField.d.ts",
+      "import": "./dist/entries/text-field.js"
+    },
+    "./three-pane-scaffold": {
+      "types": "./dist/layout/components/ThreePaneScaffold/ThreePaneScaffold.d.ts",
+      "import": "./dist/entries/three-pane-scaffold.js"
+    },
+    "./time-picker": {
+      "types": "./dist/components/TimePicker/TimePicker.d.ts",
+      "import": "./dist/entries/time-picker.js"
+    },
+    "./toggle-button": {
+      "types": "./dist/components/ToggleButton/ToggleButton.d.ts",
+      "import": "./dist/entries/toggle-button.js"
+    },
+    "./tooltip": {
+      "types": "./dist/components/Tooltip/Tooltip.d.ts",
+      "import": "./dist/entries/tooltip.js"
+    },
+    "./top-app-bar": {
+      "types": "./dist/components/TopAppBar/TopAppBar.d.ts",
+      "import": "./dist/entries/top-app-bar.js"
+    },
+    "./wide-navigation-rail": {
+      "types": "./dist/components/WideNavigationRail/WideNavigationRail.d.ts",
+      "import": "./dist/entries/wide-navigation-rail.js"
     }
   },
   "scripts": {
@@ -60,8 +284,8 @@
     "clean": "rm -rf dist"
   },
   "peerDependencies": {
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   },
   "dependencies": {
     "@internationalized/date": "3.12.4",

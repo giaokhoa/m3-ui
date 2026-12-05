@@ -162,6 +162,30 @@ import '@m3-ui/ui/styles/three-pane-scaffold.css';
 
 The UI style build expands required internal/generated adapter dependencies so consumers do not need to know the private CSS dependency graph.
 
+## JavaScript and server-component entrypoints
+
+The package requires React and React DOM 19.2 or newer within major 19. Adaptive pane retention uses `Activity`, so React 19.0 and 19.1 are outside the supported range.
+
+Client entrypoints carry a preserved `use client` directive. An App Router Server Component can render the library directly:
+
+```tsx
+import { ThemeProvider } from '@m3-ui/ui/theme';
+import { Button } from '@m3-ui/ui/button';
+import { getBaselineColorScheme } from '@m3-ui/ui/core';
+import '@m3-ui/ui/styles/button.css';
+
+export default function Page() {
+  const baseline = getBaselineColorScheme('light');
+  return <ThemeProvider loadFonts={false}><Button>{baseline.primary}</Button></ThemeProvider>;
+}
+```
+
+The root, `/theme`, `/layout`, and individual component entrypoints are client boundaries. Use `/core` for server-callable theme/typography utilities and `/layout/core` for adaptive models/calculations. `/typography` also remains server callable. Server components pass serializable props to client entries; event handlers still belong in the application's client code. These are bundler/SSR contracts, not a promise of direct Node ESM loading for every external dependency.
+
+Each CSS-bearing family has matching selective JavaScript and style entrypoints, including `/time-picker`, `/navigation-suite-scaffold`, and `/styles/time-picker.css`. Import CSS explicitly: published JavaScript does not automatically load styles. This keeps a Button import from retaining unrelated token styles. The full stylesheet and modular entries are generated from the same runtime import graph; `component-catalog.mjs` is the one family inventory and is checked against the actual public source graph.
+
+The build emits independent component entries and shared chunks, keeps runtime dependencies external, and preserves client directives on public client entries. Components that only read theme context do not import provider orchestration or Material Color Utilities. See [Next.js server/client library guidance](https://nextjs.org/docs/app/getting-started/server-and-client-components#third-party-components) and [Rolldown directives](https://rolldown.rs/in-depth/directives) for the boundary requirements.
+
 ## Theme runtime
 
 `ThemeProvider` scopes Material system-role CSS variables and exposes JavaScript theme data for runtime consumers. With no `sourceColor`, the current implementation uses the repository baseline light/dark scheme. With `sourceColor`, it generates a Material dynamic scheme through Material Color Utilities.
