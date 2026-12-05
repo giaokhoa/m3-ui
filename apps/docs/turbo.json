@@ -41,6 +41,11 @@
       "dependsOn": [
         "$TURBO_EXTENDS$",
         "generate"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/apps/storybook/stories/**",
+        "$TURBO_ROOT$/apps/storybook/visual/**"
       ]
     },
     "typecheck": {

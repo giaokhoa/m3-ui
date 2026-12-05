@@ -7,6 +7,17 @@
       "dependsOn": [
         "$TURBO_EXTENDS$",
         "build"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/ui/src/**",
+        "$TURBO_ROOT$/packages/ui/package.json",
+        "$TURBO_ROOT$/apps/storybook/package.json",
+        "$TURBO_ROOT$/apps/storybook/visual/**",
+        "$TURBO_ROOT$/apps/docs/content/**",
+        "$TURBO_ROOT$/.github/workflows/**",
+        "$TURBO_ROOT$/scripts/**",
+        "$TURBO_ROOT$/package.json"
       ]
     }
   }
