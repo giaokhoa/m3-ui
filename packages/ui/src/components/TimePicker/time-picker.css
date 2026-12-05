@@ -2,7 +2,7 @@
 .time-picker{display:grid;gap:var(--_tp-standard-display-dial-gap);align-items:center;justify-items:center;inline-size:max-content}
 .time-picker[data-layout="horizontal"]{grid-template-columns:auto auto}.time-picker[data-layout="vertical"]{grid-template-columns:1fr;padding-block-end:var(--_tp-standard-vertical-clock-face-bottom-space)}
 .time-picker__selectors{display:grid;grid-template-columns:auto auto auto auto;align-items:center;gap:12px}
-.time-picker__time-selection{display:grid;grid-column:1 / span 3;grid-template-columns:auto auto auto;align-items:center;gap:inherit;direction:ltr}
+.time-picker__time-selection{display:grid;grid-column:1 / span 3;grid-template-columns:auto auto auto;align-items:center;gap:inherit;direction:inherit}
 .time-picker__time-selector{position:relative;display:grid;place-items:center;overflow:hidden;cursor:pointer;outline:none;box-sizing:border-box;min-inline-size:0;min-block-size:0;padding:0;border:0;border-radius:var(--_tp-standard-field-shape);inline-size:var(--_tp-time-selector-width);block-size:var(--_tp-time-selector-height);background:var(--_tp-time-selector);color:var(--_tp-time-selector-text);font-family:var(--_tp-time-selector-font-family);font-size:var(--_tp-time-selector-font-size);line-height:var(--_tp-time-selector-line-height);font-weight:var(--_tp-time-selector-font-weight);letter-spacing:var(--_tp-time-selector-letter-spacing);--ripple-color:currentColor}
 .time-picker[data-24-hour][data-layout="vertical"] .time-picker__time-selector{inline-size:var(--_tp-time-selector-24-width)}
 .time-picker__time-selector[data-selected]{background:var(--_tp-time-selector-selected);color:var(--_tp-time-selector-selected-text)}
@@ -10,9 +10,12 @@
 .time-picker__separator,.time-input__separator{color:var(--_tp-separator);font-family:var(--_tp-time-selector-font-family);font-size:var(--_tp-time-selector-font-size);line-height:var(--_tp-time-selector-line-height);font-weight:var(--_tp-time-selector-font-weight);letter-spacing:var(--_tp-time-selector-letter-spacing)}
 .time-picker__period{box-sizing:border-box;display:grid;grid-template-rows:1fr 1fr;border:1px solid var(--_tp-period-outline);border-radius:var(--_tp-standard-period-shape);overflow:hidden;inline-size:var(--_tp-period-v-width);block-size:var(--_tp-period-v-height)}
 .time-picker[data-layout="horizontal"] .time-picker__period{grid-column:1/-1;grid-template-columns:1fr 1fr;grid-template-rows:1fr;inline-size:var(--_tp-period-h-width);block-size:var(--_tp-period-h-height)}
-.time-picker__period-button{position:relative;box-sizing:border-box;display:grid;place-items:center;min-inline-size:0;min-block-size:0;padding:0;border:0;border-radius:0;overflow:hidden;background:transparent;color:var(--_tp-period-text);font-family:var(--_tp-period-font-family);font-size:var(--_tp-period-font-size);line-height:var(--_tp-period-line-height);font-weight:var(--_tp-period-font-weight);letter-spacing:var(--_tp-period-letter-spacing);cursor:pointer;--ripple-color:currentColor}
+.time-picker__period-button{position:relative;box-sizing:border-box;display:grid;place-items:center;min-inline-size:0;min-block-size:0;padding:0 var(--_tp-period-label-padding);border:0;border-radius:0;overflow:hidden;background:transparent;color:var(--_tp-period-text);font-family:var(--_tp-period-font-family);font-size:var(--_tp-period-font-size);line-height:var(--_tp-period-line-height-ratio);font-weight:var(--_tp-period-font-weight);letter-spacing:var(--_tp-period-letter-spacing);cursor:pointer;--ripple-color:currentColor}
 .time-picker__period-button[data-disabled],.time-picker__time-selector[data-disabled]{cursor:default}
 .time-picker__period-label,.time-picker__time-label{position:relative;z-index:1;pointer-events:none}
+.time-picker__period-label{display:block;min-inline-size:0;min-block-size:0;inline-size:100%;block-size:100%}
+.time-picker__period-label-content{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.time-picker__period-label-text{display:block;flex:none;white-space:nowrap;font-size:calc(1em * var(--_tp-period-fit,1))}
 .time-picker[data-layout="vertical"] .time-picker__period-button+.time-picker__period-button,.time-input .time-picker__period-button+.time-picker__period-button{border-block-start:1px solid var(--_tp-period-outline)}
 .time-picker[data-layout="horizontal"] .time-picker__period-button+.time-picker__period-button{border-inline-start:1px solid var(--_tp-period-outline)}
 .time-picker__period-button[data-selected]{background:var(--_tp-period-selected);color:var(--_tp-period-selected-text)}
@@ -71,5 +74,6 @@
 .time-scroll__side-controls .time-picker__period{inline-size:var(--_tp-uncontained-control-target-size);block-size:calc(2 * var(--_tp-uncontained-control-target-size));transform:translateY(calc((var(--_tp-uncontained-period-visual-size) - var(--_tp-uncontained-control-target-size)) / 2));border:0;border-radius:0;overflow:visible}
 .time-scroll__side-controls .time-picker__period-button{border:0;border-radius:var(--_tp-vibrant-period-shape);background:transparent}
 .time-scroll__side-controls .time-picker__period-label{display:grid;place-items:center;inline-size:var(--_tp-uncontained-period-visual-size);block-size:var(--_tp-uncontained-period-visual-size);border-radius:var(--_tp-vibrant-period-shape);background:var(--surface-container-lowest)}
+.time-scroll__side-controls .time-picker__period-label-content{inset-inline:var(--_tp-period-label-padding)}
 .time-scroll__side-controls .time-picker__period-button[data-selected] .time-picker__period-label{background:var(--primary-container);color:var(--on-primary-container)}
 .time-scroll__toggle{grid-row:2;display:grid;place-items:center;min-block-size:var(--_tp-uncontained-control-target-size);align-self:end}

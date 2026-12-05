@@ -1,6 +1,6 @@
 # ScrollField and TimePicker synchronization
 
-Parent: #479. Implementation: #482 / PR #488. Baseline: `279a9c6930de5b9cd52365d4a417a556ee207a0e`.
+Parent: #479. Implementation: #482 / PR #488. Original baseline: `279a9c6930de5b9cd52365d4a417a556ee207a0e`. The follow-up below includes the reviewed token/Switch stack through `a7868bf7aca697287b59d20fb103a5cccb8d6a27`.
 
 ## Source contract
 
@@ -18,7 +18,7 @@ The web baseline had a 200px ScrollField frame and derived both CSS placement an
 
 ## Implementation decisions
 
-Canonical DTCG owns immutable dimensions and semantic defaults. The new ScrollField Style Dictionary adapter emits its frame, pitch, typography, shape, colors, disabled composites and motion into the existing component CSS pipeline. TimePicker adds only the five values needed for its uncontained composition. No upstream file is a build input and no generated artifact is hand-edited.
+Canonical DTCG owns immutable dimensions and semantic defaults. The new ScrollField Style Dictionary adapter emits its frame, pitch, typography, shape, colors, disabled composites and motion into the existing component CSS pipeline. TimePicker adds the five values needed for its uncontained composition and the period-label padding/minimum size reviewed below. No upstream file is a build input and no generated artifact is hand-edited.
 
 React measures each rendered slot for pointer/wheel arithmetic. It refreshes that measurement at gesture start because CSS zoom does not reliably notify ResizeObserver. Live drag offsets are converted from viewport coordinates back to CSS coordinates. The container controls only the size of a bounded virtual window with overscan; collection length does not expand the DOM.
 
@@ -48,15 +48,36 @@ The optional `TimeScroll.toggle` slot is the minimal API necessary to represent 
 
 Additional browser proofs cover custom oversized content, bounded virtualization, pointer cancellation, line-mode wheel input, controlled external selection, 12/24-hour mode, RTL/Arabic locale, disabled toggle composition, reduced motion, shared Ripple, and existing TimeInput/dial behavior.
 
+## Period-label and direction follow-up
+
+Source review identified AndroidX [50498fe6](https://github.com/androidx/androidx/commit/50498fe64b1ce5bbbe99c3296039fd90d0954606), which adds one-line period labels, 4dp horizontal padding and a 6sp minimum auto-size, and [49096aeb](https://github.com/androidx/androidx/commit/49096aeb09f8b51a592c6e42c9e28ac63056ed92), which checks the requested font first and handles inherited typography. Both changes are present in the pinned TimePicker source.
+
+A browser reproduction enlarged only period text from 16px to 48px while retaining the target geometry. The actual text range overflowed the radio target by **24.3125px**. Whole-page zoom would not reproduce this case because it scales both text and target. This finding and the intended private fitting behavior were added to #482 and #479 before implementation.
+
+The two new immutable values live in canonical DTCG; the Style Dictionary adapter also derives a unitless line-height ratio from the existing title-medium typography. The renderer measures only live content-frame/text geometry. It retains the requested size when it fits, otherwise reduces it within the canonical minimum, and refits on locale, frame, text-size and font changes. Relative scaling permits restoration when requested text becomes smaller again. Labels keep their complete Intl day-period string; React Aria still owns their radio semantics. No Kotlin auto-size API is added to the public web API.
+
+Compose's uncontained side-control labels use one line, horizontal padding and a minimum visual width, without the fixed-toggle auto-size path. Sharing the fit behavior for this web component's fixed 40px visual is an explicit web adaptation. This prevents its narrower frame from retaining the same observed clipping defect.
+
+Integrated CI also caught an incorrect LTR override introduced with the hour/minute radio group. The previous web contract requires TimePicker and TimeInput selectors to follow their effective provider/instance direction; only TimeScroll's numeric columns deliberately stay LTR. The fix removes the override. The pre-existing hydration direction tests were not changed: their two failures reproduced locally and passed after restoring direction inheritance.
+
+| Follow-up public contract | Failure reproduced | Verified outcome |
+| --- | --- | --- |
+| Text-only enlargement | Text range exceeded the fixed target by 24.3125px | Complete one-line text fits; target dimensions remain fixed |
+| Wide localized day periods | Fixed labels had no overflow-fitting behavior | Full Nepali, Lao and Assamese names fit in all seven compositions |
+| Typography restoration | Fitting requires live size tracking | Default 16px remains unchanged; enlarged then reset text returns to 16px; inherited sizes remain finite |
+| RTL/disabled period group | Existing radio behavior must survive fit wrappers | Hebrew names, arrow selection, checked/disabled state and target behavior retained |
+| Effective direction | Two existing nested/explicit locale hydration cases failed | All nine direction hydration cases pass without weakening them |
+
 ## Verification and integration
 
-- Canonical token validation: 4,220 tokens in this isolated child branch.
+- Canonical token validation after the period-label follow-up: 4,222 tokens.
 - Focused ScrollField/TimePicker unit tests: 9 passed.
 - UI and Storybook typechecks/builds: passed.
 - Geometry/interaction run before the final integration cases: 39 passed.
 - Uncontained consumer tests: 8 passed.
 - Zoom, wheel-container, line-mode wheel, controlled selector and provider-locale cases: 5 passed.
 - Final combined affected browser run: 49 passed. After final native-click correction, 7 targeted click/drag/cancellation/custom-height/zoom cases passed. Default ScrollField, standard TimePicker, and uncontained LTR/RTL screenshots were visually inspected.
-- Token tests: 233 passed; the single provenance failure is the expected dependency on #480's global Compose pin update. This branch cites b31421bc while the isolated baseline registry still cites 059f5aff. The gate remains unchanged and must pass after integration.
+- Token tests after merging the reviewed token/Switch baseline: 238 passed. The earlier isolated-branch provenance failure is resolved by the shared b31421bc pin; the gate remains unchanged.
+- Follow-up label/browser verification: all 34 affected TimePicker browser tests passed, including four new label-fitting contracts. All nine existing direction hydration tests passed. Focused unit tests remain 9/9, and UI/Storybook typechecks and builds passed again.
 
 Root coordinates the global source revision and typography changes, integrated CI, and independent mattpocock Standards/Spec review. This child PR closes #482 only; it does not close parent #479 or merge itself.

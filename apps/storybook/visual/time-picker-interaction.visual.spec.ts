@@ -30,7 +30,7 @@ test.describe('Material 3 TimePicker shared interaction contract', () => {
     await expect(group.getByRole('radio')).toHaveCount(2);
   });
 
-  test('radio labels inherit provider messages and numbers while numeric order stays LTR', async ({ page }) => {
+  test('radio labels inherit provider messages, numbers and effective direction', async ({ page }) => {
     await openStory(page, 'components-timepicker--localized-selection');
     const group = page.getByRole('radiogroup', { name: 'حدد الحقل', exact: true });
     const values = await page.evaluate(() => {
@@ -40,10 +40,10 @@ test.describe('Material 3 TimePicker shared interaction contract', () => {
     const hour = group.getByRole('radio', { name: `ساعة: ${values[0]}`, exact: true });
     const minute = group.getByRole('radio', { name: `دقيقة: ${values[1]}`, exact: true });
     await expect(hour).toBeChecked();
-    await expect(group).toHaveCSS('direction', 'ltr');
+    await expect(group).toHaveCSS('direction', 'rtl');
     const labels = group.locator('.time-picker__time-selector');
     const [hourBox, minuteBox] = await Promise.all([labels.first().boundingBox(), labels.nth(1).boundingBox()]);
-    expect(hourBox!.x + hourBox!.width).toBeLessThan(minuteBox!.x);
+    expect(hourBox!.x).toBeGreaterThan(minuteBox!.x + minuteBox!.width);
     await hour.focus();
     await page.keyboard.press('ArrowRight');
     await expect(minute).toBeChecked();

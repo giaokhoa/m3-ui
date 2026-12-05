@@ -106,6 +106,20 @@
           "value": 40,
           "unit": "px"
         }
+      },
+      "periodLabelHorizontalPadding": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        }
+      },
+      "periodLabelMinFontSize": {
+        "$type": "dimension",
+        "$value": {
+          "value": 6,
+          "unit": "px"
+        }
       }
     }
   }
