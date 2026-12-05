@@ -5,15 +5,16 @@ import {
   type ThreePaneScaffoldProps,
 } from '../ThreePaneScaffold';
 
-export interface ListDetailPaneScaffoldProps
-  extends Omit<
-    ThreePaneScaffoldProps,
-    'paneOrder' | 'primaryPane' | 'secondaryPane' | 'tertiaryPane'
-  > {
-  listPane: ReactNode;
-  detailPane: ReactNode;
-  extraPane?: ReactNode;
-}
+// Distribute over the state-owner union so slot replacement preserves its XOR.
+type WithCanonicalPaneSlots<Props> = Props extends unknown
+  ? Omit<Props, 'paneOrder' | 'primaryPane' | 'secondaryPane' | 'tertiaryPane'> & {
+      listPane: ReactNode;
+      detailPane: ReactNode;
+      extraPane?: ReactNode;
+    }
+  : never;
+
+export type ListDetailPaneScaffoldProps = WithCanonicalPaneSlots<ThreePaneScaffoldProps>;
 
 /** Material canonical list-detail layout: List, Detail, Extra from start to end. */
 export function ListDetailPaneScaffold({

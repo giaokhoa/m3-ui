@@ -107,6 +107,19 @@ Predictive-back progress is an explicit state input. The browser renderer applie
 
 Layout components should prefer CSS Grid/Flexbox and logical properties over JavaScript measurement whenever the browser can express the Material contract natively. JavaScript measurement is used only where AndroidX itself applies a measurement algorithm that CSS cannot reproduce exactly from static declarations.
 
+## State ownership and committed frames
+
+`ThreePaneScaffold`, `ListDetailPaneScaffold` and `SupportingPaneScaffold` require exactly one of `value` or `scaffoldState`. A controlled `value` delegates animation ownership to the renderer; `scaffoldState` delegates seeking, animation and predictive-back operations to the caller. Their prop types now reject both owners and missing owners before runtime. The existing runtime guard remains for JavaScript callers. Consumer types extending these props should use an intersection (`type AppProps = ThreePaneScaffoldProps & { ... }`), because exclusive state ownership is represented by a union.
+
+`ThreePaneScaffoldState` keeps its original getters, `subscribe` and numeric `getSnapshot()` revision for existing custom progress stores. It optionally exposes a `transition` capability with two operations:
+
+- `getSnapshot()` returns a stable `ThreePaneScaffoldStateSnapshot` with current/target values, progress, predictive-back status, the animation clock, running timeline and initial-animation reset revision. The source publishes a new immutable object before notifying the owning state's subscribers. Snapshot and timeline containers are frozen by `MutableThreePaneScaffoldState`; caller-provided adapted values retain their ownership and must be treated as immutable inputs.
+- `attach(owner, resolveDuration)` attaches one renderer's geometry-dependent duration resolver after commit and returns its cleanup. The resolver receives explicit source/destination values and an immutable operation snapshot. That operation snapshot can precede the next published notification, so duration sampling sees the current frame clock without exposing intermediate mutations to React rendering. Competing owners still fail explicitly.
+
+`MutableThreePaneScaffoldState` implements this structural capability. A facade or a different controller can implement the same `ThreePaneScaffoldTransitionSource` without inheriting from the class. The renderer subscribes to the published snapshot through `useSyncExternalStore` and never probes a concrete controller class. Stores without the optional capability continue to use their original progress-only behavior; precise retained clocks require the capability. Existing controller methods and timing getters remain available for compatibility.
+
+Transition history belongs to the last committed DOM frame. Rendering derives a candidate frame from that history using the existing pure parity calculators; a layout effect publishes the candidate and drag-handle offsets only after React commits. An interrupted or suspended render cannot overwrite the baseline used by a later resize or retarget. Predictive-back callbacks also read values from committed effects. This changes lifecycle ownership without changing pane allocation, spring sampling, seek/retarget math or retained-pane semantics.
+
 ## Deliberate next slices
 
 The major adaptive pane-layout, preferred-size, pane-margin, motion, predictive-back, `AnimatedPane` visual, pane-state-retention, pane-expansion persistence/semantics/settling/handle-target, pane-boundary semantics and levitated resize semantics contracts are now represented. Further work should be driven by concrete parity gaps found by upstream audits, browser contracts or application integration rather than by mechanically translating more Compose runtime primitives.
