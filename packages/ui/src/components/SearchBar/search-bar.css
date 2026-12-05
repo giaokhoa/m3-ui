@@ -45,6 +45,7 @@
   font: inherit;
   letter-spacing: inherit;
   appearance: none;
+  text-align: start;
 }
 
 .search-bar__input::-webkit-search-cancel-button { display: none; }
@@ -229,8 +230,6 @@
   from { opacity: 0; transform: scale(.98); }
   to { opacity: 1; transform: scale(1); }
 }
-
-[dir='rtl'] .search-bar__input { text-align: right; }
 
 @media (max-width: 359px) {
   .search-bar,
