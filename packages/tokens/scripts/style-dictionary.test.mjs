@@ -61,7 +61,10 @@ test('Style Dictionary emits all baseline and emphasized Material 3 type styles'
     }
   }
   assert.equal(token.TypographyDisplayLargeFontSize, '57px');
-  assert.equal(token.TypographyDisplayLargeLetterSpacing, '-0.2px');
+  // AndroidX ac364f3 corrects generator rounding to the M3 type scale spec.
+  assert.equal(token.TypographyDisplayLargeLetterSpacing, '-0.25px');
+  assert.equal(token.TypographyTitleMediumLetterSpacing, '0.15px');
+  assert.equal(token.TypographyBodyMediumLetterSpacing, '0.25px');
   assert.equal(token.TypographyDisplayLargeEmphasizedLetterSpacing, '-0.25px');
   assert.equal(token.TypographyTitleMediumEmphasizedFontWeight, 600);
   assert.equal(token.TypographyLabelLargeEmphasizedFontWeight, 600);

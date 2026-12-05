@@ -1,0 +1,9 @@
+{
+  "family": "foundation-measurement",
+  "status": "excluded",
+  "sources": [
+    "MeasurementTokens.kt"
+  ],
+  "reason": "The new 18-entry Space scale factors upstream implementation references. m3-ui keeps reviewed semantic spacing values in component DTCG; it does not expose Android generator identifiers as a new public scale. Values are resolved for the December source audit, not copied into the canonical compiler inputs.",
+  "evidence": "audit/compose-token-refresh-2026-12-05.json"
+}

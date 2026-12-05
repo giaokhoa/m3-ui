@@ -27,6 +27,19 @@ internal object DemoTokens {
   assert.deepEqual(parsed.tokens, { disabledOpacity: 0.38, containerColor: { kind: 'color', value: 'primary' }, containerHeight: 40 });
 });
 
+test('parses explicit Float declarations emitted by the v41.1.19 generator', () => {
+  const parsed = parseAndroidXTokenFile(`
+// VERSION: 41.1.19
+internal object SwitchTokens {
+    const val DisabledSelectedHandleOpacity: Float = 1.0f
+    const val DisabledSelectedIconOpacity: Float = 0.38f
+    inline val TrackHeight: androidx.compose.ui.unit.Dp
+        get() = 32.0.dp
+}
+`, 'SwitchTokens.kt');
+  assert.deepEqual(parsed.tokens, { disabledSelectedHandleOpacity: 1, disabledSelectedIconOpacity: 0.38, trackHeight: 32 });
+});
+
 test('fails loudly instead of guessing unsupported expressions', () => {
   assert.throws(() => normalizeTokenExpression('someFunction()'), /Unsupported AndroidX token expression/);
 });
