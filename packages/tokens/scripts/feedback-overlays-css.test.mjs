@@ -25,7 +25,7 @@ test('feedback overlay generated CSS owns immutable Material defaults', async ()
   assert.match(snackbar, /\.snackbar__dismiss > \.icon-button\[data-focus-visible\]/);
 
   assert.match(dialog, /--_dialog-container-color: var\(--surface-container-high\);/);
-  assert.match(dialog, /--_dialog-radius: 28px;/);
+  assert.match(dialog, /--_dialog-radius: var\(--m3-shape-extra-large, 28px\);/);
   assert.match(dialog, /--_dialog-min-width: 280px;/);
   assert.match(dialog, /\.dialog__actions \.button\[data-hovered\]/);
 

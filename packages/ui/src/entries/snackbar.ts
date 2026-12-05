@@ -25,4 +25,5 @@ export type {
   SnackbarHostProps,
   SnackbarOutcome,
   SnackbarRequestOptions,
+  SnackbarTask,
 } from '../components/Snackbar/SnackbarHost';

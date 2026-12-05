@@ -782,16 +782,16 @@ const pickerFamilyDimensions = {
 const reviewedCapabilities = {
   dialog: [
     supportedCapability('date-picker-dialog', 'Modal transactional date and date-range picker',
-      ['DatePickerDialog'], ['packages/ui/src/issue-492.test.tsx', 'apps/docs/content/docs/components/dialog.mdx']),
+      ['DatePickerDialog'], ['packages/ui/src/issue-492.test.tsx', 'apps/storybook/hydration-browser/issue-492.spec.ts', 'apps/docs/content/docs/components/dialog.mdx']),
     supportedCapability('time-picker-dialog', 'Modal dial, scroll and numeric time picker',
-      ['TimePickerDialog'], ['packages/ui/src/issue-492.test.tsx', 'apps/docs/content/docs/components/dialog.mdx']),
+      ['TimePickerDialog'], ['packages/ui/src/issue-492.test.tsx', 'apps/storybook/hydration-browser/issue-492.spec.ts', 'apps/docs/content/docs/components/dialog.mdx']),
     supportedCapability('full-screen-dialog', 'Full-viewport Material dialog composition',
-      ['FullScreenDialog'], ['packages/ui/src/issue-492.test.tsx', 'apps/docs/content/docs/components/dialog.mdx']),
+      ['FullScreenDialog'], ['packages/ui/src/issue-492.test.tsx', 'apps/storybook/hydration-browser/issue-492.spec.ts', 'apps/docs/content/docs/components/dialog.mdx']),
   ],
   snackbar: [
     supportedCapability('host-queue', 'FIFO snackbar host and promise controller',
       ['SnackbarHost', 'SnackbarHostProvider', 'useSnackbarHost', 'SnackbarHostState'],
-      ['packages/ui/src/issue-492.test.tsx', 'apps/docs/content/docs/components/snackbar.mdx']),
+      ['packages/ui/src/issue-492.test.tsx', 'apps/storybook/hydration-browser/issue-492.spec.ts', 'apps/docs/content/docs/components/snackbar.mdx']),
   ],
   menu: [
     supportedCapability(
@@ -840,11 +840,11 @@ const reviewedCapabilities = {
   ],
   'list-item': [
     supportedCapability('expandable', 'Expandable disclosure list rows',
-      ['ExpandableListItem'], ['packages/ui/src/issue-492.test.tsx', 'apps/docs/content/docs/components/list-item.mdx']),
+      ['ExpandableListItem'], ['packages/ui/src/issue-492.test.tsx', 'apps/storybook/hydration-browser/issue-492.spec.ts', 'apps/docs/content/docs/components/list-item.mdx']),
     supportedCapability('reveal', 'Swipe and keyboard-accessible reveal rows',
-      ['RevealListItem'], ['packages/ui/src/issue-492.test.tsx', 'apps/docs/content/docs/components/list-item.mdx']),
+      ['RevealListItem'], ['packages/ui/src/issue-492.test.tsx', 'apps/storybook/hydration-browser/issue-492.spec.ts', 'apps/docs/content/docs/components/list-item.mdx']),
     supportedCapability('reorder', 'Pointer and keyboard reorder rows',
-      ['ReorderableList'], ['packages/ui/src/issue-492.test.tsx', 'apps/docs/content/docs/components/list-item.mdx']),
+      ['ReorderableList'], ['packages/ui/src/issue-492.test.tsx', 'apps/storybook/hydration-browser/issue-492.spec.ts', 'apps/docs/content/docs/components/list-item.mdx']),
     supportedCapability(
       'standard',
       'Standard passive and action rows',

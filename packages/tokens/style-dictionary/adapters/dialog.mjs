@@ -1,4 +1,4 @@
-import { cssValue, defineCssAdapter, tokenReader } from '../adapter-helpers.mjs';
+import { cssValue, defineCssAdapter, tokenReader, themeShape } from '../adapter-helpers.mjs';
 
 function typography(get, prefix, role) {
   return [
@@ -37,7 +37,7 @@ export function createDialogCss(context) {
     line('--_dialog-action-hover-color', get('component.dialog.actionHoverLabelTextColor')),
     line('--_dialog-action-pressed-color', get('component.dialog.actionPressedLabelTextColor')),
     line('--_dialog-icon-size', get('component.dialog.iconSize')),
-    line('--_dialog-radius', get(`shape.${get('component.dialog.containerShape')}`)),
+    line('--_dialog-radius', themeShape(get, get('component.dialog.containerShape'))),
     line('--_dialog-content-padding', '24px'),
     line('--_dialog-icon-bottom-spacing', '16px'),
     line('--_dialog-title-bottom-spacing', '16px'),

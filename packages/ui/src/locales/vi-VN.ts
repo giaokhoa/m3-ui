@@ -29,6 +29,7 @@ export const viVN = {
     switchToInput: 'Chuyển sang nhập số', switchToPicker: 'Chuyển sang chọn giờ',
   },
   snackbar: { dismiss: 'Đóng thông báo' },
+  list: { reorderLabel: 'Danh sách có thể sắp xếp lại' },
   bottomSheet: {
     label: 'Bảng dưới', expand: 'Mở rộng bảng dưới', collapse: 'Thu gọn bảng dưới',
     dismiss: 'Đóng bảng dưới', dragHandle: 'Tay nắm kéo bảng dưới', show: 'Hiện bảng dưới',

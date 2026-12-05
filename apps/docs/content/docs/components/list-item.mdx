@@ -101,7 +101,7 @@ import { ExpandableListItem, RevealListItem, ReorderableList } from '@m3-ui/ui';
 />
 ```
 
-Disclosure uses `aria-expanded` and a focus-excluded collapsed region. Reveal supports swipe (mirrored in RTL) and a keyboard-accessible toggle; actions receive focus only when shown. Reorder supports native drag/drop and a dedicated handle for touch and ArrowUp/ArrowDown keyboard control, with an announcement of the new position. Supply stable `getKey` values and keep the reordering state in the application.
+Disclosure uses `aria-expanded` and a focus-excluded collapsed region. Reveal supports swipe (mirrored in RTL) and a keyboard-accessible toggle; actions receive focus only when shown. Reorder supports native drag/drop and React Aria keyboard drag-and-drop (`Enter` to pick up an item, choose a drop target, `Enter` to drop or `Escape` to cancel), with live announcements and focus management. Supply stable `getKey` values, optionally `getTextValue` for complex rows, and keep reordering state in the application.
 
 ## Accessibility
 

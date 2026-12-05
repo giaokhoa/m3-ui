@@ -83,10 +83,13 @@ describe('issue 492 snackbar host contracts', () => {
     const first = state.showSnackbar('First');
     const second = state.showSnackbar('Second');
     const third = state.showSnackbar('Third');
-    state.cancel();
+    second.cancel();
+    expect(await second).toBe('dismissed');
+    expect(state.getSnapshot()?.message).toBe('First');
+    state.cancel(first.id);
     expect(await first).toBe('dismissed');
     state.clear();
-    expect(await Promise.all([second, third])).toEqual(['dismissed', 'dismissed']);
+    expect(await third).toBe('dismissed');
   });
 
   it('renders an empty host on the server with no hydration-only queue content', () => {
@@ -115,8 +118,8 @@ describe('issue 492 list and modal SSR semantics', () => {
     </UIProvider>);
     expect(html).toContain('dir="rtl"');
     expect(html).toContain('aria-expanded="false"');
-    expect(html).toContain('aria-keyshortcuts="ArrowUp ArrowDown"');
-    expect(html).toContain('aria-live="polite"');
+    expect(html).toContain('role="listbox"');
+    expect(html).toContain('data-allows-dragging="true"');
   });
 
   it('does not mount closed picker or full-screen dialogs on the server', () => {

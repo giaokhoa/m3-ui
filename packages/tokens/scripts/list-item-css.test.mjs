@@ -66,10 +66,10 @@ test('generated ListItem CSS owns immutable geometry typography paint and state 
   assert.match(css, /--_list-item-padding-block-start: 10px;/);
   assert.match(css, /--_list-item-padding-block-end: 10px;/);
   assert.match(css, /--_list-item-container-color: var\(--surface\);/);
-  assert.match(css, /--_list-item-shape: 0px;/);
+  assert.match(css, /--_list-item-shape: var\(--m3-shape-none, 0px\);/);
   assert.match(css, /--_list-item-segmented-gap: 2px;/);
-  assert.match(css, /--_list-item-segmented-shape: 4px;/);
-  assert.match(css, /--_list-item-segmented-outer-shape: 16px;/);
+  assert.match(css, /--_list-item-segmented-shape: var\(--m3-shape-extra-small, 4px\);/);
+  assert.match(css, /--_list-item-segmented-outer-shape: var\(--m3-shape-large, 16px\);/);
   assert.match(css, /--_list-item-focus-indicator-color: var\(--secondary\);/);
   assert.match(css, /--_list-item-headline-font-family: var\(--font-family-plain\);/);
   assert.match(css, /--_list-item-headline-font-size: 16px;/);
@@ -82,12 +82,12 @@ test('generated ListItem CSS owns immutable geometry typography paint and state 
     assert.match(css, new RegExp(`\\.list-item\\[data-lines='${lines}'\\] \\{[^}]*--_list-item-min-height: ${height}px;`, 's'));
   }
 
-  assert.match(css, /\.list-item\[data-hovered\]:not\(\[data-selected\]\) \{[^}]*--_list-item-shape: 12px;/s);
-  assert.match(css, /\.list-item\[data-focus-visible\]:not\(\[data-selected\]\) \{[^}]*--_list-item-shape: 16px;/s);
-  assert.match(css, /\.list-item\[data-pressed\]:not\(\[data-selected\]\) \{[^}]*--_list-item-shape: 16px;/s);
-  assert.match(css, /\.list-item\[data-dragged\]:not\(\[data-selected\]\) \{[^}]*--_list-item-shape: 16px;/s);
+  assert.match(css, /\.list-item\[data-hovered\]:not\(\[data-selected\]\) \{[^}]*--_list-item-shape: var\(--m3-shape-medium, 12px\);/s);
+  assert.match(css, /\.list-item\[data-focus-visible\]:not\(\[data-selected\]\) \{[^}]*--_list-item-shape: var\(--m3-shape-large, 16px\);/s);
+  assert.match(css, /\.list-item\[data-pressed\]:not\(\[data-selected\]\) \{[^}]*--_list-item-shape: var\(--m3-shape-large, 16px\);/s);
+  assert.match(css, /\.list-item\[data-dragged\]:not\(\[data-selected\]\) \{[^}]*--_list-item-shape: var\(--m3-shape-large, 16px\);/s);
 
-  assert.match(css, /\.list-item\[data-selected\] \{[^}]*--_list-item-container-color: var\(--secondary-container\);[^}]*--_list-item-shape: 16px;[^}]*--_list-item-label-color: var\(--on-secondary-container\);/s);
+  assert.match(css, /\.list-item\[data-selected\] \{[^}]*--_list-item-container-color: var\(--secondary-container\);[^}]*--_list-item-shape: var\(--m3-shape-large, 16px\);[^}]*--_list-item-label-color: var\(--on-secondary-container\);/s);
   assert.match(css, /\.list-item\[data-selected\]\[data-hovered\] \{[^}]*--_list-item-leading-color: var\(--on-surface\);/s);
   assert.match(css, /\.list-item\[data-selected\]\[data-focus-visible\] \{[^}]*--_list-item-leading-color: var\(--on-surface\);/s);
   assert.match(css, /\.list-item\[data-selected\]\[data-pressed\] \{[^}]*--_list-item-leading-color: var\(--on-surface\);/s);

@@ -74,7 +74,7 @@ function SaveButton() {
 </SnackbarHostProvider>
 ```
 
-`short` is 4 seconds, `long` 10 seconds, and `indefinite` persists until dismissed or acted on. FIFO means only one snackbar is presented at a time. `SnackbarHostState` supports an explicit `state` for unusual composition boundaries; `cancel()` dismisses the active entry, `clear()` resolves all outstanding promises, and provider unmount clears outstanding requests. The presentational `Snackbar` remains available independently.
+`short` is 4 seconds, `long` 10 seconds, and `indefinite` persists until dismissed or acted on. FIFO means only one snackbar is presented at a time. `SnackbarHostState` supports an explicit `state` for unusual composition boundaries; `request.cancel()` dismisses any individual queued or active request, `cancel()` dismisses the active entry, `clear()` resolves all outstanding promises, and provider unmount clears outstanding requests. The presentational `Snackbar` remains available independently.
 
 ## Accessibility
 

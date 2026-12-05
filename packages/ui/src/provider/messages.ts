@@ -56,6 +56,7 @@ export const defaultMessages = {
   snackbar: {
     dismiss: 'Dismiss notification',
   },
+  list: { reorderLabel: 'Reorderable list' },
   bottomSheet: {
     label: 'Bottom sheet',
     expand: 'Expand bottom sheet',
@@ -110,6 +111,7 @@ export function mergeMessages(
     common: mergeGroup(parent.common, overrides?.common),
     dialog: mergeGroup(parent.dialog, overrides?.dialog),
     snackbar: mergeGroup(parent.snackbar, overrides?.snackbar),
+    list: mergeGroup(parent.list, overrides?.list),
     bottomSheet: mergeGroup(parent.bottomSheet, overrides?.bottomSheet),
     paneExpansion: mergeGroup(parent.paneExpansion, overrides?.paneExpansion),
     paneResize: mergeGroup(parent.paneResize, overrides?.paneResize),

@@ -23,6 +23,12 @@ export function tokenReader({ dictionary, options }, consumer) {
   };
 }
 
+/** Project a canonical shape role through the theme cascade without losing its DTCG fallback. */
+export function themeShape(get, role) {
+  const kebab = role.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+  return `var(--m3-shape-${kebab}, ${get(`shape.${role}`)})`;
+}
+
 export function withOpacity(color, opacity) {
   const numericOpacity = Number(opacity);
   if (color === 'transparent' || numericOpacity <= 0) return 'transparent';

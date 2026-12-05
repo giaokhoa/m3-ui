@@ -1246,7 +1246,7 @@ export const publicExports = [
     from: 'src/components/Snackbar/SnackbarHost.tsx',
     tier: 'stable', scope: 'components', family: 'snackbar',
     values: ['SnackbarHost', 'SnackbarHostProvider', 'useSnackbarHost', 'SnackbarHostState'],
-    types: ['SnackbarHostProps', 'SnackbarRequestOptions', 'SnackbarDuration', 'SnackbarOutcome'],
+    types: ['SnackbarHostProps', 'SnackbarRequestOptions', 'SnackbarDuration', 'SnackbarOutcome', 'SnackbarTask'],
   },
   {
     from: 'src/components/Snackbar/Snackbar.tsx',

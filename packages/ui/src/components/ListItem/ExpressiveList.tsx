@@ -1,4 +1,6 @@
 import { useId, useRef, useState, type PointerEvent, type ReactNode } from 'react';
+import { ListBox, ListBoxItem } from 'react-aria-components';
+import { DropIndicator, useDragAndDrop } from 'react-aria-components/useDragAndDrop';
 import { useUI } from '../../provider/UIContext';
 import { ListItem } from './ListItem';
 import '@m3-ui/tokens/expressive-list.css';
@@ -45,8 +47,10 @@ export interface RevealListItemProps {
 export function RevealListItem({ children, actions, revealLabel, isRevealed, defaultRevealed = false, onRevealedChange }: RevealListItemProps) {
   const [inner, setInner] = useState(defaultRevealed);
   const revealed = isRevealed ?? inner;
-  const [drag, setDrag] = useState(0);
-  const start = useRef<{ id: number; x: number; y: number } | null>(null);
+  const [dragOffset, setDragOffset] = useState<number | null>(null);
+  const start = useRef<{
+    id: number; x: number; y: number; latestOffset: number; dragging: boolean;
+  } | null>(null);
   const { direction } = useUI();
   const sign = direction === 'rtl' ? 1 : -1;
   const setRevealed = (value: boolean) => {
@@ -54,11 +58,18 @@ export function RevealListItem({ children, actions, revealLabel, isRevealed, def
     onRevealedChange?.(value);
   };
   const finish = (event: PointerEvent<HTMLDivElement>, cancel = false) => {
-    if (!start.current || start.current.id !== event.pointerId) return;
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
-    if (!cancel && Math.abs(drag) > 48) setRevealed(drag * sign > 0);
+    const session = start.current;
+    if (!session || session.id !== event.pointerId) return;
     start.current = null;
-    setDrag(0);
+    if (!cancel && session.dragging) {
+      // Read the latest pointer position rather than an asynchronously batched
+      // React state snapshot. Works for either direction and either initial state.
+      setRevealed(session.latestOffset * sign >= 56);
+    }
+    setDragOffset(null);
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
   };
   return (
     <div className="expressive-list-reveal" data-revealed={revealed || undefined} dir={direction}>
@@ -66,17 +77,29 @@ export function RevealListItem({ children, actions, revealLabel, isRevealed, def
         {revealed ? actions : null}
       </div>
       <div className="expressive-list-reveal__foreground"
-        style={{ transform: `translateX(${drag || (revealed ? sign * 112 : 0)}px)` }}
-        onPointerDown={(event) => { if (event.isPrimary && event.button === 0) start.current = { id: event.pointerId, x: event.clientX, y: event.clientY }; }}
+        style={{ transform: `translateX(${dragOffset ?? (revealed ? sign * 112 : 0)}px)` }}
+        onPointerDown={(event) => {
+          if (event.isPrimary && event.button === 0) {
+            start.current = { id: event.pointerId, x: event.clientX, y: event.clientY,
+              latestOffset: revealed ? sign * 112 : 0, dragging: false };
+          }
+        }}
         onPointerMove={(event) => {
           const initial = start.current;
           if (!initial || initial.id !== event.pointerId) return;
           const deltaX = event.clientX - initial.x;
           const deltaY = event.clientY - initial.y;
-          if (Math.abs(deltaY) > Math.abs(deltaX) && Math.abs(deltaY) > 8) { start.current = null; return; }
+          if (Math.abs(deltaY) > Math.abs(deltaX) && Math.abs(deltaY) > 8) {
+            start.current = null;
+            setDragOffset(null);
+            return;
+          }
           if (Math.abs(deltaX) > 8) {
+            initial.dragging = true;
             if (!event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.setPointerCapture(event.pointerId);
-            setDrag(Math.max(-112, Math.min(112, deltaX)));
+            const origin = revealed ? sign * 112 : 0;
+            initial.latestOffset = Math.max(-112, Math.min(112, origin + deltaX));
+            setDragOffset(initial.latestOffset);
           }
         }}
         onPointerUp={(event) => finish(event)}
@@ -94,82 +117,59 @@ export interface ReorderableListProps<T> {
   getKey: (item: T) => string;
   renderItem: (item: T) => ReactNode;
   onReorder: (items: T[]) => void;
+  /** Accessible per-item description; defaults to the text value. */
   moveLabel?: (item: T) => string;
+  /** Text used for typeahead and screen readers when items render rich content. */
+  getTextValue?: (item: T) => string;
 }
-/** Native pointer HTML drag/drop plus ArrowUp/ArrowDown keyboard reordering. */
-export function ReorderableList<T>({ items, getKey, renderItem, onReorder, moveLabel }: ReorderableListProps<T>) {
-  const [dragged, setDragged] = useState<string | null>(null);
-  const [dropTarget, setDropTarget] = useState<number | null>(null);
-  const touchDrag = useRef<{ pointerId: number; origin: number; key: string } | null>(null);
-  const [announcement, setAnnouncement] = useState('');
-  const move = (from: number, to: number) => {
-    if (from === to || from < 0 || to < 0 || to >= items.length) return;
-    const copy = [...items];
-    const [item] = copy.splice(from, 1);
-    copy.splice(to, 0, item);
-    onReorder(copy);
-    setAnnouncement(`Moved item ${from + 1} to position ${to + 1} of ${items.length}`);
-  };
+
+/**
+ * RAC ListBox owns mouse/touch/keyboard/screen-reader DnD, cancellation,
+ * focus restoration, and drop targets. This adapter only reorders caller data
+ * and applies Material row visuals; no competing pointer state machine.
+ */
+export function ReorderableList<T>({
+  items, getKey, renderItem, onReorder, moveLabel, getTextValue,
+}: ReorderableListProps<T>) {
+  const { messages } = useUI();
+  const rows = items.map((item) => ({ id: getKey(item), item }));
+  const { dragAndDropHooks } = useDragAndDrop({
+    getItems: (keys) => [...keys].map((key) => ({ 'text/plain': String(key) })),
+    onReorder({ keys, target }) {
+      const movedKeys = new Set([...keys].map(String));
+      const moved = items.filter((item) => movedKeys.has(getKey(item)));
+      const remainder = items.filter((item) => !movedKeys.has(getKey(item)));
+      const targetIndex = remainder.findIndex((item) => getKey(item) === String(target.key));
+      if (targetIndex === -1 || moved.length === 0) return;
+      const insertion = targetIndex + (target.dropPosition === 'after' ? 1 : 0);
+      const reordered = [
+        ...remainder.slice(0, insertion), ...moved, ...remainder.slice(insertion),
+      ];
+      if (reordered.some((item, index) => item !== items[index])) onReorder(reordered);
+    },
+    renderDropIndicator: (target) => (
+      <DropIndicator target={target} className="expressive-reorder-list__drop-indicator" />
+    ),
+  });
   return (
-    <div className="expressive-reorder-list" role="list" aria-label="Reorderable list">
-      {items.map((item, index) => {
-        const key = getKey(item);
-        return (
-          <div key={key} role="listitem" className="expressive-reorder-list__item" data-reorder-key={key} data-drop-target={dropTarget === index || undefined} draggable
-            onDragStart={(event) => { setDragged(key); event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain', key); }}
-            onDragOver={(event) => { event.preventDefault(); event.dataTransfer.dropEffect = 'move'; }}
-            onDrop={(event) => {
-              event.preventDefault();
-              const source = items.findIndex((candidate) => getKey(candidate) === (dragged ?? event.dataTransfer.getData('text/plain')));
-              move(source, index);
-              setDragged(null);
-              setDropTarget(null);
-            }}
-            onDragEnter={() => setDropTarget(index)}
-            onDragEnd={() => { setDragged(null); setDropTarget(null); }}
-          >
-            <ListItem isDragged={dragged === key} trailing={<button
-              className="expressive-reorder-list__handle" type="button"
-              aria-label={moveLabel?.(item) ?? `Move item ${index + 1}`}
-              aria-keyshortcuts="ArrowUp ArrowDown"
-              onPointerDown={(event) => {
-                if (!event.isPrimary || event.button !== 0 || event.pointerType === 'mouse') return;
-                touchDrag.current = { pointerId: event.pointerId, origin: event.clientY, key };
-                event.currentTarget.setPointerCapture(event.pointerId);
-              }}
-              onPointerMove={(event) => {
-                const session = touchDrag.current;
-                if (!session || session.pointerId !== event.pointerId || Math.abs(event.clientY - session.origin) < 8) return;
-                setDragged(session.key);
-                const node = event.currentTarget.ownerDocument.elementFromPoint(event.clientX, event.clientY);
-                const target = node?.closest<HTMLElement>('[data-reorder-key]');
-                const targetIndex = items.findIndex((candidate) => getKey(candidate) === target?.dataset.reorderKey);
-                if (targetIndex >= 0) setDropTarget(targetIndex);
-              }}
-              onPointerUp={(event) => {
-                const session = touchDrag.current;
-                if (session?.pointerId !== event.pointerId) return;
-                if (dragged === session.key && dropTarget !== null) {
-                  move(items.findIndex((candidate) => getKey(candidate) === session.key), dropTarget);
-                }
-                touchDrag.current = null;
-                setDragged(null);
-                setDropTarget(null);
-                if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
-              }}
-              onPointerCancel={() => { touchDrag.current = null; setDragged(null); setDropTarget(null); }}
-              onLostPointerCapture={() => { touchDrag.current = null; setDragged(null); setDropTarget(null); }}
-              onKeyDown={(event) => {
-                if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
-                  event.preventDefault();
-                  move(index, index + (event.key === 'ArrowUp' ? -1 : 1));
-                }
-              }}
-            ><span aria-hidden="true">☰</span></button>}>{renderItem(item)}</ListItem>
-          </div>
-        );
-      })}
-      <div className="expressive-reorder-list__announcement" role="status" aria-live="polite" aria-atomic="true">{announcement}</div>
-    </div>
+    <ListBox
+      aria-label={messages.list.reorderLabel}
+      className="expressive-reorder-list"
+      selectionMode="none"
+      items={rows}
+      dragAndDropHooks={dragAndDropHooks}
+    >
+      {({ id, item }) => (
+        <ListBoxItem id={id} textValue={getTextValue?.(item) ?? (typeof item === 'string' ? item : id)}
+          aria-label={moveLabel?.(item)} className="expressive-reorder-list__item">
+          {({ isDragging }) => (
+            <ListItem isDragged={isDragging}
+              trailing={<span className="expressive-reorder-list__handle" aria-hidden="true">☰</span>}>
+              {renderItem(item)}
+            </ListItem>
+          )}
+        </ListBoxItem>
+      )}
+    </ListBox>
   );
 }

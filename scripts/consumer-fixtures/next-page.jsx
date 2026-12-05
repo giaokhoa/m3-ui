@@ -16,7 +16,7 @@ export default function Page() {
   const directive = calculatePaneScaffoldDirective(adaptive);
   const value = { primary: PaneAdaptedValue.Expanded, secondary: PaneAdaptedValue.Expanded, tertiary: PaneAdaptedValue.Hidden };
   return (
-    <ThemeProvider loadFonts={false}>
+    <ThemeProvider loadExternalFonts={false}>
       <RuntimeProbe />
       <input aria-label="Pre-hydration input" defaultValue="Server value" />
       <p style={getMaterialTypeCssProperties('bodyMedium')}>Server core: {primary}</p>

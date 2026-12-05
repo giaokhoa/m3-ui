@@ -1,10 +1,12 @@
 import clsx from 'clsx';
-import { createContext, useContext, useEffect, useRef, useSyncExternalStore, type PropsWithChildren, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type PropsWithChildren, type ReactNode } from 'react';
 import { useUI } from '../../provider/UIContext';
 import { Snackbar, SnackbarAction, SnackbarDismissAction } from './Snackbar';
 
 export type SnackbarDuration = 'short' | 'long' | 'indefinite';
 export type SnackbarOutcome = 'action' | 'dismissed';
+/** A Promise with a stable per-request cancellation handle. */
+export type SnackbarTask = Promise<SnackbarOutcome> & { readonly id: number; cancel(): void };
 export interface SnackbarRequestOptions {
   duration?: SnackbarDuration;
   actionLabel?: string;
@@ -30,16 +32,18 @@ export class SnackbarHostState {
   readonly getServerSnapshot = () => null;
   private notify() { for (const listener of this.listeners) listener(); }
 
-  showSnackbar(message: ReactNode, options: SnackbarRequestOptions = {}): Promise<SnackbarOutcome> {
-    return new Promise((resolve) => {
+  showSnackbar(message: ReactNode, options: SnackbarRequestOptions = {}): SnackbarTask {
+    const id = ++this.nextId;
+    const task = new Promise<SnackbarOutcome>((resolve) => {
       this.queue.push({
-        id: ++this.nextId, message, resolve,
+        id, message, resolve,
         duration: options.duration ?? 'short',
         actionLabel: options.actionLabel,
         withDismissAction: options.withDismissAction ?? false,
       });
       if (this.queue.length === 1) this.notify();
     });
+    return Object.assign(task, { id, cancel: () => this.cancel(id) });
   }
 
   /** Cancels any active or pending request; a completed request is a no-op. */
@@ -103,15 +107,34 @@ export function SnackbarHost({ state, className }: SnackbarHostProps) {
   if (!controller) throw new Error('SnackbarHost requires SnackbarHostProvider or state');
   const active = useSyncExternalStore(controller.subscribe, controller.getSnapshot, controller.getServerSnapshot);
   const { messages } = useUI();
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [hidden, setHidden] = useState(false);
   useEffect(() => {
-    if (!active || active.duration === 'indefinite') return;
-    const durationMs = active.duration === 'short' ? 4000 : 10000;
-    const timeout = setTimeout(() => controller.finish('dismissed'), durationMs);
+    const doc = document;
+    const update = () => setHidden(doc.hidden);
+    update();
+    doc.addEventListener('visibilitychange', update);
+    return () => doc.removeEventListener('visibilitychange', update);
+  }, []);
+  useEffect(() => {
+    if (!active || active.duration === 'indefinite' || hovered || focused || hidden) return;
+    // Extending the visible period after hover/focus is safer than expiring
+    // while a keyboard/screen-reader user is navigating an action.
+    const timeout = setTimeout(
+      () => controller.finish('dismissed'), active.duration === 'short' ? 4000 : 10000,
+    );
     return () => clearTimeout(timeout);
-  }, [active, controller]);
+  }, [active, controller, hovered, focused, hidden]);
 
   return (
-    <div className={clsx('snackbar-host', className)} data-testid="snackbar-host">
+    <div className={clsx('snackbar-host', className)} data-testid="snackbar-host"
+      onPointerEnter={() => setHovered(true)} onPointerLeave={() => setHovered(false)}
+      onFocusCapture={() => setFocused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+      }}
+    >
       {active ? (
         <Snackbar
           key={active.id}

@@ -52,7 +52,7 @@ test('generated Card CSS owns immutable paint, geometry and disabled blends', as
   const css = await readFile(new URL('dist/generated/card.css', packageRoot), 'utf8');
 
   assert.match(css, /\.card \{/);
-  assert.match(css, /--_card-container-radius: 12px;/);
+  assert.match(css, /--_card-container-radius: var\(--m3-shape-medium, 12px\);/);
   assert.match(css, /--_card-min-interactive-size: 48px;/);
   assert.match(
     css,

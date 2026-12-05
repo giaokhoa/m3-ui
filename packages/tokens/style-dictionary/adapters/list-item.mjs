@@ -2,6 +2,7 @@ import {
   cssValue,
   defineCssAdapter,
   tokenReader,
+  themeShape,
 } from '../adapter-helpers.mjs';
 
 function rule(selector, declarations) {
@@ -12,7 +13,7 @@ export function createListItemCss(context) {
   const get = tokenReader(context, 'ListItem CSS');
   const line = (name, value) => `  ${name}: ${cssValue(value)};`;
   const base = 'component.list.base';
-  const shape = (path) => get(`shape.${get(path)}`);
+  const shape = (path) => themeShape(get, get(path));
   const typography = (slot, role) => [
     line(`--_list-item-${slot}-font-family`, `var(--font-family-${get(`typography.${role}.fontFamily`)})`),
     line(`--_list-item-${slot}-font-size`, get(`typography.${role}.fontSize`)),

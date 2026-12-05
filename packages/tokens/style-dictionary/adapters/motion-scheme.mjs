@@ -58,34 +58,9 @@ export function createMotionSchemeCss(context) {
     ]),
     '  }',
   ]);
-  // Static component geometry stays in each component's canonical adapter;
-  // nearest theme scope only substitutes the corresponding shape role.
-  const shapeConsumers = {
-    '.button': { 'button-container-radius': 'full' },
-    '.card': { 'card-container-radius': 'medium' },
-    '.dialog-surface': { 'dialog-radius': 'extraLarge' },
-    '.badge': { 'badge-radius': 'full' },
-    '.chip': { 'chip-container-radius': 'small', 'chip-avatar-radius': 'full' },
-    '.icon-button': { 'icon-button-round-radius': 'full', 'icon-button-square-radius': 'medium' },
-    '.list-item': { 'list-item-shape': 'none', 'list-item-segmented-shape': 'extraSmall', 'list-item-segmented-outer-shape': 'large' },
-    '.menu': { 'menu-radius': 'extraSmall' },
-    '.snackbar': { 'snackbar-radius': 'extraSmall' },
-    '.tooltip': { 'plain-tooltip-radius': 'extraSmall', 'rich-tooltip-radius': 'medium' },
-    '.bottom-sheet': { 'bottom-sheet-radius-top-start': 'extraLarge', 'bottom-sheet-radius-top-end': 'extraLarge' },
-    '.expressive-list-expanded': { 'expanded-shape': 'large' },
-    '.expressive-list-reveal': { 'reveal-shape': 'large' },
-    '.expressive-reorder-list': { 'reorder-shape': 'large' },
-  };
-  const scopedShapes = Object.entries(shapeConsumers).flatMap(([selector, roles]) => [
-    `  :scope ${selector} {`,
-    ...Object.entries(roles).map(([property, role]) =>
-      line(`--_${property}`, `var(--m3-shape-${cssSpringName(role)})`)),
-    '  }',
-  ]);
   return [
     ':root {', ...shapeLines, '}',
     '[data-m3-theme] {', ...standardSpringLines, '}',
-    '@scope ([data-m3-theme]) to ([data-m3-theme]) {', ...scopedShapes, '}',
     '[data-m3-theme][data-m3-motion-scheme="expressive"] {', ...expressiveSpringLines, '}',
     // Nearest-theme scoping prevents an outer expressive theme from leaking into
     // a nested Standard theme. The underlying DTCG CSS remains unchanged.

@@ -2,6 +2,7 @@ import {
   cssValue,
   defineCssAdapter,
   tokenReader,
+  themeShape,
   withOpacity,
 } from '../adapter-helpers.mjs';
 
@@ -12,7 +13,7 @@ function rule(selector, declarations) {
 export function createIconButtonCss(context) {
   const get = tokenReader(context, 'IconButton CSS');
   const line = (name, value) => `  ${name}: ${cssValue(value)};`;
-  const shape = (name) => get(`shape.${name}`);
+  const shape = (name) => themeShape(get, name);
   const sizeRoot = 'component.iconButton.size';
 
   const sizes = [
