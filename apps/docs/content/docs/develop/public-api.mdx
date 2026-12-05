@@ -9,7 +9,7 @@ The public package uses named allowlists. A new export in an implementation file
 
 | Interface | Intended callers | Import |
 | --- | --- | --- |
-| Stable | Common application components, selection hooks, theme integration, and canonical scaffolds | `@m3-ui/ui`, `@m3-ui/ui/layout`, `@m3-ui/ui/theme`, or a component entry such as `@m3-ui/ui/button` |
+| Stable | Common application components, selection hooks, UI preferences, theme integration, and canonical scaffolds | `@m3-ui/ui`, `@m3-ui/ui/layout`, `@m3-ui/ui/provider`, `@m3-ui/ui/theme`, or a component entry such as `@m3-ui/ui/button` |
 | Advanced | Explicit state controllers, geometry, component defaults, motion, pane history, and renderer adapters | `@m3-ui/ui/advanced` or `@m3-ui/ui/layout/advanced` |
 | Advanced server utilities | Framework-neutral theme generation and layout/state calculations | `@m3-ui/ui/core` or `@m3-ui/ui/layout/core` |
 | Stable server typography | Material type scales and CSS property helpers | `@m3-ui/ui/typography` |
@@ -17,7 +17,7 @@ The public package uses named allowlists. A new export in an implementation file
 
 “Stable” identifies the preferred application interface during development. The package is still private and pre-release; this designation does not turn it into a published compatibility promise. Advanced APIs are intentional, documented capabilities for callers that need their extra control. Experimental APIs require an explicit import so applications can identify that dependency.
 
-The root, layout, theme, advanced, experimental, and component JavaScript entries have a client boundary for React Server Components. Render their components from a Server Component as usual; call their hooks only inside a Client Component. The core and typography utility entries remain server-callable.
+The root, layout, provider, theme, advanced, experimental, and component JavaScript entries have a client boundary for React Server Components. Render their components from a Server Component as usual; call their hooks only inside a Client Component. The core and typography utility entries remain server-callable.
 
 ## Migrate existing imports
 
