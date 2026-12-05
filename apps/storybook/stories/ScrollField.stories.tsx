@@ -15,16 +15,19 @@ export const Uncontrolled: Story = {
 export function Controlled() {
   const [selected, setSelected] = useState(1);
   const [changes, setChanges] = useState<number[]>([]);
+  const [clicks, setClicks] = useState(0);
   return (
     <div>
       <div data-testid="controlled-value">{selected}</div>
       <output data-testid="selection-changes">{changes.join(',')}</output>
+      <output data-testid="click-count">{clicks}</output>
       <ScrollField
         data-testid="scroll-field"
         items={values}
         selectedIndex={selected}
         onSelectionChange={(next) => { setSelected(next); setChanges((previous) => [...previous, next]); }}
         aria-label="Controlled minutes"
+        onClick={() => setClicks((count) => count + 1)}
       />
     </div>
   );
@@ -127,4 +130,14 @@ export const TallCustomContent: Story = {
     ),
     getItemText: (index) => `Option ${index}`,
   },
+};
+
+export const ScrollableContainer: Story = {
+  args: { items: values },
+  render: () => (
+    <div data-testid="scroll-container" style={{ height: 200, width: 240, overflow: 'auto' }}>
+      <ScrollField items={values} defaultSelectedIndex={2} aria-label="Minutes" />
+      <div style={{ height: 500 }}>Scrollable consumer content</div>
+    </div>
+  ),
 };

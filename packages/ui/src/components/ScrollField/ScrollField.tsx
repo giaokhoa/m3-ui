@@ -55,6 +55,12 @@ function nodeText(node: ReactNode): string | undefined {
   return undefined;
 }
 
+function itemIndexFromTarget(target: EventTarget | null): number | null {
+  const item = target instanceof Element ? target.closest<HTMLElement>('[data-scroll-field-item]') : null;
+  const index = item ? Number(item.dataset.index) : Number.NaN;
+  return Number.isInteger(index) ? index : null;
+}
+
 type ActivePointer = {
   pointerId: number;
   startY: number;
@@ -89,6 +95,7 @@ export function ScrollField({
   onPointerUp,
   onPointerCancel,
   onLostPointerCapture,
+  onClick,
   onClickCapture,
   tabIndex,
   role,
@@ -112,11 +119,14 @@ export function ScrollField({
   const rootRef = useRef<HTMLDivElement>(null);
   const selectedItemRef = useRef<HTMLDivElement>(null);
   const rowExtentRef = useRef(0);
+  const rowScaleRef = useRef(1);
+  const consumedWheelsRef = useRef(new WeakSet<Event>());
   const [visibleRadius, setVisibleRadius] = useState(2);
   const pointerRef = useRef<ActivePointer | null>(null);
   const wheelOffsetRef = useRef(0);
   const wheelTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const suppressClickRef = useRef(false);
+  const pendingClickIndexRef = useRef<number | null>(null);
   const [dragOffset, setDragOffset] = useState(0);
   const [isFocusVisible, setIsFocusVisible] = useState(false);
   const ripple = useRipple({ origin: 'center' });
@@ -125,15 +135,23 @@ export function ScrollField({
     optimisticIndexRef.current = selectedIndex;
   });
 
+  const measureSlot = useCallback(() => {
+    const item = selectedItemRef.current;
+    if (!item) return 0;
+    const extent = item.getBoundingClientRect().height;
+    if (extent <= 0) return 0;
+    rowExtentRef.current = extent;
+    const cssHeight = Number.parseFloat(getComputedStyle(item).height);
+    rowScaleRef.current = cssHeight > 0 ? extent / cssHeight : 1;
+    return extent;
+  }, []);
+
   useLayoutEffect(() => {
     const root = rootRef.current;
     if (!root) return;
     const measure = () => {
-      // Measure the actual CSS slot, including consumer sizing and browser zoom.
-      // Container height only controls how many options are visible.
-      const extent = selectedItemRef.current?.getBoundingClientRect().height ?? 0;
+      const extent = measureSlot();
       if (extent <= 0) return;
-      rowExtentRef.current = extent;
       const height = root.getBoundingClientRect().height;
       // Two extra slots cover the bounded drag preview at either end.
       setVisibleRadius(Math.max(2, Math.ceil(height / (2 * extent)) + 2));
@@ -144,7 +162,19 @@ export function ScrollField({
     observer.observe(root);
     if (selectedItemRef.current) observer.observe(selectedItemRef.current);
     return () => observer.disconnect();
-  }, [selectedIndex]);
+  }, [measureSlot, selectedIndex]);
+
+  useEffect(() => {
+    const eventRoot = rootRef.current?.getRootNode();
+    if (!eventRoot) return;
+    // React delegates wheel events passively. Cancel consumed native events
+    // after React handlers run so a picker does not also scroll its container.
+    const preventConsumedWheel = (event: Event) => {
+      if (consumedWheelsRef.current.has(event)) event.preventDefault();
+    };
+    eventRoot.addEventListener('wheel', preventConsumedWheel, { passive: false });
+    return () => eventRoot.removeEventListener('wheel', preventConsumedWheel);
+  }, []);
 
   useEffect(() => {
     if (controlledSelectedIndex === undefined && uncontrolledIndex >= itemCount) {
@@ -166,6 +196,7 @@ export function ScrollField({
     wheelOffsetRef.current = 0;
     const pointer = pointerRef.current;
     pointerRef.current = null;
+    pendingClickIndexRef.current = null;
     if (pointer && rootRef.current?.hasPointerCapture(pointer.pointerId)) {
       rootRef.current.releasePointerCapture(pointer.pointerId);
     }
@@ -211,8 +242,14 @@ export function ScrollField({
 
   function handleWheel(event: ReactWheelEvent<HTMLDivElement>) {
     onWheel?.(event);
-    if (event.defaultPrevented || isDisabled) return;
-    event.preventDefault();
+    if (event.defaultPrevented) {
+      consumedWheelsRef.current.add(event.nativeEvent);
+      return;
+    }
+    if (isDisabled) return;
+    consumedWheelsRef.current.add(event.nativeEvent);
+    // CSS zoom does not necessarily trigger a ResizeObserver notification.
+    measureSlot();
     const unit = event.deltaMode === 1
       ? rowExtentRef.current
       : event.deltaMode === 2
@@ -220,7 +257,7 @@ export function ScrollField({
         : 1;
     wheelOffsetRef.current += event.deltaY * unit;
     setDragOffset(
-      clampScrollFieldDrag(-wheelOffsetRef.current, rowExtentRef.current),
+      clampScrollFieldDrag(-wheelOffsetRef.current, rowExtentRef.current) / rowScaleRef.current,
     );
     if (wheelTimerRef.current) clearTimeout(wheelTimerRef.current);
     wheelTimerRef.current = setTimeout(() => {
@@ -233,18 +270,15 @@ export function ScrollField({
   function handlePointerDown(event: ReactPointerEvent<HTMLDivElement>) {
     onPointerDown?.(event);
     if (event.defaultPrevented || isDisabled || event.button !== 0 || !event.isPrimary) return;
-    const target = event.target;
-    const item =
-      target instanceof Element
-        ? (target.closest('[data-scroll-field-item]') as HTMLElement | null)
-        : null;
-    const parsedIndex = item ? Number(item.dataset.index) : Number.NaN;
+    measureSlot();
+    suppressClickRef.current = false;
+    pendingClickIndexRef.current = null;
     pointerRef.current = {
       pointerId: event.pointerId,
       startY: event.clientY,
       lastY: event.clientY,
       moved: false,
-      targetIndex: Number.isInteger(parsedIndex) ? parsedIndex : null,
+      targetIndex: itemIndexFromTarget(event.target),
     };
     event.currentTarget.setPointerCapture(event.pointerId);
   }
@@ -256,7 +290,7 @@ export function ScrollField({
     pointer.lastY = event.clientY;
     const delta = event.clientY - pointer.startY;
     if (Math.abs(delta) >= scrollFieldRuntime.dragThreshold) pointer.moved = true;
-    setDragOffset(clampScrollFieldDrag(delta, rowExtentRef.current));
+    setDragOffset(clampScrollFieldDrag(delta, rowExtentRef.current) / rowScaleRef.current);
   }
 
   function finishPointer(event: ReactPointerEvent<HTMLDivElement>, cancelled: boolean) {
@@ -267,15 +301,18 @@ export function ScrollField({
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
     if (cancelled) {
+      pendingClickIndexRef.current = null;
+      suppressClickRef.current = true;
       setDragOffset(0);
       return;
     }
 
     if (!pointer.moved) {
-      // Pointer release performs the selection; consume the following browser click.
-      suppressClickRef.current = true;
+      suppressClickRef.current = false;
       setDragOffset(0);
-      if (pointer.targetIndex !== null) commitIndex(pointer.targetIndex);
+      // Let the native click finish before changing the virtual rows. This also
+      // preserves the caller's click handler when a controlled value changes.
+      pendingClickIndexRef.current = pointer.targetIndex;
       return;
     }
 
@@ -352,6 +389,12 @@ export function ScrollField({
         onLostPointerCapture?.(event);
         finishPointer(event, true);
       }}
+      onClick={(event) => {
+        onClick?.(event);
+        const index = pendingClickIndexRef.current ?? itemIndexFromTarget(event.target);
+        pendingClickIndexRef.current = null;
+        if (!event.defaultPrevented && !isDisabled && index !== null) commitIndex(index);
+      }}
       onClickCapture={(event) => {
         onClickCapture?.(event);
         if (suppressClickRef.current) {
@@ -381,11 +424,8 @@ export function ScrollField({
               data-selected={selected || undefined}
               data-disabled={isDisabled || undefined}
               style={{ '--scroll-field-slot': offset } as CSSProperties}
-              onClick={() => {
-                if (!isDisabled && offset !== 0) commitIndex(index);
-              }}
             >
-              <span className="scroll-field__content">{render(index, selected)}</span>
+              <div className="scroll-field__content">{render(index, selected)}</div>
             </div>
           );
         })}

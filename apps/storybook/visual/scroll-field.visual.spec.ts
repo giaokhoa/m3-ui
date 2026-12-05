@@ -10,6 +10,38 @@ async function field(page: Page) {
 }
 
 test.describe('Material 3 ScrollField browser contract', () => {
+
+  test('browser zoom keeps pointer selection aligned with the rendered pitch', async ({ page }) => {
+    await openStory(page, 'components-scrollfield--controlled');
+    const control = page.getByTestId('scroll-field');
+    await control.evaluate((element) => { (element as HTMLElement).style.zoom = '1.5'; });
+    const [box, item] = await Promise.all([
+      control.boundingBox(), control.locator('[data-offset="0"]').boundingBox(),
+    ]);
+    expect(item!.height).toBe(78);
+    await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2 - item!.height, { steps: 4 });
+    await page.mouse.up();
+    await expect(page.getByTestId('controlled-value')).toHaveText('2');
+  });
+
+  test('wheel selection does not also scroll its consumer layout', async ({ page }) => {
+    await openStory(page, 'components-scrollfield--scrollable-container');
+    const control = page.getByRole('spinbutton', { name: 'Minutes', exact: true });
+    await control.hover();
+    await page.mouse.wheel(0, 52);
+    await expect(control).toHaveAttribute('aria-valuenow', '3');
+    await expect.poll(() => page.getByTestId('scroll-container').evaluate((element) => element.scrollTop)).toBe(0);
+  });
+
+  test('line-mode wheel input advances one measured slot', async ({ page }) => {
+    await openStory(page, 'components-scrollfield--uncontrolled');
+    const control = page.getByRole('spinbutton', { name: 'Minutes', exact: true });
+    await control.dispatchEvent('wheel', { deltaY: 1, deltaMode: 1, bubbles: true, cancelable: true });
+    await expect(control).toHaveAttribute('aria-valuenow', '3');
+  });
+
   test('uses a 120px frame and a 52px item pitch independent of custom height', async ({ page }) => {
     await openStory(page, 'components-scrollfield--uncontrolled');
     const control = await field(page);
@@ -58,6 +90,7 @@ test.describe('Material 3 ScrollField browser contract', () => {
     await control.locator('[data-offset="1"]').click();
     await expect(page.getByTestId('controlled-value')).toHaveText('2');
     await expect(page.getByTestId('selection-changes')).toHaveText('2');
+    await expect(page.getByTestId('click-count')).toHaveText('1');
   });
 
   test('wheel settles to nearest item', async ({ page }) => {
