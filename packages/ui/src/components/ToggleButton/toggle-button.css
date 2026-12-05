@@ -15,6 +15,6 @@
   transition: none;
 }
 
-[dir='rtl'] .toggle-button .button__content {
+.toggle-button .button__content:dir(rtl) {
   direction: rtl;
 }
