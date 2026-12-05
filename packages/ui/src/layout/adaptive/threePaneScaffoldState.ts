@@ -635,12 +635,14 @@ export class MutableThreePaneScaffoldState implements ThreePaneScaffoldState {
   }
 
   snapTo(targetState: ThreePaneScaffoldValue) {
+    const hadRunningTimeline = this.defaultAnimationTimeline !== undefined;
     this.cancelAnimation();
     this.resetCurrentAnimationTiming();
     if (this.transitionOwner === null) {
       const predictiveBackChanged = this.predictiveBack;
       this.predictiveBack = false;
-      if (predictiveBackChanged) this.notify();
+      // Cancelling a detached clock is observable even when its target is ignored.
+      if (predictiveBackChanged || hadRunningTimeline) this.notify();
       return;
     }
     if (this.updateSettledPredictiveBack(targetState, false)) return;
@@ -662,9 +664,9 @@ export class MutableThreePaneScaffoldState implements ThreePaneScaffoldState {
       this.cancelAnimation();
       this.resetCurrentAnimationTiming();
       this.clearInitialValueAnimations(true);
-      const predictiveBackChanged = this.predictiveBack !== isPredictiveBackInProgress;
       this.predictiveBack = isPredictiveBackInProgress;
-      if (predictiveBackChanged) this.notify();
+      // Clearing initial animations advances the public revision even while unbound.
+      this.notify();
       return;
     }
     if (this.updateSettledPredictiveBack(targetState, isPredictiveBackInProgress)) return;
@@ -717,9 +719,9 @@ export class MutableThreePaneScaffoldState implements ThreePaneScaffoldState {
       this.cancelAnimation();
       this.resetCurrentAnimationTiming();
       this.clearInitialValueAnimations(true);
-      const predictiveBackChanged = this.predictiveBack;
       this.predictiveBack = false;
-      if (predictiveBackChanged) this.notify();
+      // Clearing initial animations advances the public revision even while unbound.
+      this.notify();
       return;
     }
     if (this.updateSettledPredictiveBack(targetState, false)) return;
