@@ -73,6 +73,7 @@ React Aria/native host
 - AndroidX Compose, Figma, Material Web and other upstreams are read-only audit oracles, never token build inputs.
 - Style Dictionary is the only token/platform compiler.
 - `ThemeProvider` owns concrete runtime Material system colors derived from mode/sourceColor/contrast.
+- Approved web policy: `UIProvider` owns locale/library-message inheritance and `auto | reduced | full` motion, with `auto` as the root default. Reduced motion can override runtime interpolation while preserving final geometry, semantics and focus; explicit `full` preserves generated Material timing. This policy does not authorize changing immutable DTCG values or bypassing shared effects. Locale drives both RAC keyboard direction and DOM direction. ThemeProvider only mirrors UI scope into owned portals. See `packages/ui/src/provider/README.md`, [React Aria I18nProvider](https://react-aria.adobe.com/I18nProvider) and [W3C Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html).
 - Components consume dynamic color through semantic CSS role variables; they do not run Material Color Utilities themselves.
 - Static visual facts are not duplicated into handwritten `Foo.tokens.ts`, `Foo.defaults.ts`, projection maps, or large inline CSS-variable serializers when Style Dictionary/CSS can express them.
 - React Aria/native HTML is the interaction-semantics source of truth whenever it already provides the correct focus, hover, press, disabled, keyboard and accessibility abstraction.

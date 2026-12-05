@@ -15,9 +15,8 @@
 .ripple__state-layer {
   inset: 0;
   opacity: 0;
-  transition:
-    opacity var(--_ripple-hover-duration) var(--_ripple-opacity-easing),
-    background-color var(--_ripple-hover-duration) var(--_ripple-opacity-easing);
+  transition: var(--m3-motion-transition, opacity var(--_ripple-hover-duration) var(--_ripple-opacity-easing),
+    background-color var(--_ripple-hover-duration) var(--_ripple-opacity-easing));
 }
 
 .ripple[data-hovered] .ripple__state-layer {
@@ -26,7 +25,7 @@
 
 .ripple[data-focus-visible] .ripple__state-layer {
   opacity: var(--_ripple-focus-opacity);
-  transition-duration: var(--_ripple-focus-in-duration);
+  transition-duration: var(--m3-motion-duration, var(--_ripple-focus-in-duration));
 }
 
 .ripple__focus-ring {
@@ -51,7 +50,7 @@
   border-width: 0;
   border-radius: inherit;
   transition-property: inset, border-width, border-radius;
-  transition-duration: var(--_ripple-focus-ring-out-duration);
+  transition-duration: var(--m3-motion-duration, var(--_ripple-focus-ring-out-duration));
   transition-timing-function: var(--_ripple-focus-ring-out-easing);
 }
 
@@ -72,7 +71,7 @@
 .ripple[data-inset-focus-visible] .ripple__focus-ring::before {
   inset: var(--_ripple-focus-ring-inner-inset);
   border-width: var(--_ripple-focus-ring-inner-width);
-  transition-duration: var(--_ripple-focus-ring-in-duration);
+  transition-duration: var(--m3-motion-duration, var(--_ripple-focus-ring-in-duration));
   transition-timing-function: var(--_ripple-focus-ring-in-easing);
 }
 
@@ -89,7 +88,7 @@
 .ripple[data-inset-focus-visible] .ripple__focus-ring::after {
   inset: var(--_ripple-focus-ring-outer-inset);
   border-width: var(--_ripple-focus-ring-outer-width);
-  transition-duration: var(--_ripple-focus-ring-in-duration);
+  transition-duration: var(--m3-motion-duration, var(--_ripple-focus-ring-in-duration));
   transition-timing-function: var(--_ripple-focus-ring-in-easing);
 }
 
@@ -111,15 +110,14 @@
   border-radius: 50%;
   opacity: var(--_ripple-pressed-opacity);
   transform: translate(-50%, -50%) scale(var(--_ripple-start-scale));
-  animation:
-    m3-ripple-radius var(--_ripple-radius-duration) var(--_ripple-radius-easing) forwards,
+  animation: var(--m3-motion-animation, m3-ripple-radius var(--_ripple-radius-duration) var(--_ripple-radius-easing) forwards,
     m3-ripple-center var(--_ripple-radius-duration) var(--_ripple-center-easing) forwards,
-    m3-ripple-fade-in var(--_ripple-fade-in-duration) var(--_ripple-opacity-easing);
+    m3-ripple-fade-in var(--_ripple-fade-in-duration) var(--_ripple-opacity-easing));
 }
 
 .ripple__wave[data-releasing] {
   opacity: 0;
-  transition: opacity var(--_ripple-fade-out-duration) var(--_ripple-opacity-easing);
+  transition: var(--m3-motion-transition, opacity var(--_ripple-fade-out-duration) var(--_ripple-opacity-easing));
 }
 
 @keyframes m3-ripple-radius {
@@ -145,16 +143,17 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .ripple__focus-ring::before,
-  .ripple__focus-ring::after {
-    transition: none;
-  }
-}
-
 @media (forced-colors: active) {
   /* Component-level forced-colors focus affordances remain the source of truth. */
   .ripple__focus-ring {
     display: none;
   }
+}
+
+/* A reduced press still paints its final feedback; no expanding/travelling wave. */
+.ripple[data-reduced-motion] .ripple__wave {
+  left: var(--_ripple-target-x);
+  top: var(--_ripple-target-y);
+  transform: translate(-50%, -50%) scale(1);
+  animation: none;
 }

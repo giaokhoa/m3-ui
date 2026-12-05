@@ -13,6 +13,9 @@ import { schemeToCssVariables } from './cssVariables';
 import { createDynamicColorScheme } from './dynamic';
 import { ThemeContext, type RippleFocusIndication } from './ThemeContext';
 import type { ThemeMode } from './types';
+import { useUI } from '../provider/UIContext';
+import { getMotionStyle } from '../provider/motion';
+import { usePrefersReducedMotion } from '../internal/motion/usePrefersReducedMotion';
 
 export {
   useTheme,
@@ -59,6 +62,8 @@ export function ThemeProvider({
   style,
   ...props
 }: ThemeProviderProps) {
+  const { locale, direction } = useUI();
+  const reducedMotion = usePrefersReducedMotion();
   // Match the server tree during hydration; React Aria unlocks portals after it.
   const isSSR = useIsSSR();
   const scheme = useMemo(
@@ -71,10 +76,11 @@ export function ThemeProvider({
 
   const themeStyle = useMemo<ThemeStyle>(
     () => ({
+      ...getMotionStyle(reducedMotion),
       ...(sourceColor ? schemeToCssVariables(scheme) : {}),
       ...style,
     }),
-    [sourceColor, scheme, style],
+    [sourceColor, scheme, style, reducedMotion],
   );
 
   const value = useMemo(
@@ -96,7 +102,15 @@ export function ThemeProvider({
           precedence="m3-font"
           rel="stylesheet"
         />
-        <div {...props} data-m3-theme="" data-theme={mode} style={themeStyle}>
+        <div
+          lang={locale}
+          dir={direction}
+          {...props}
+          data-m3-theme=""
+          data-theme={mode}
+          data-m3-motion={reducedMotion ? 'reduced' : 'full'}
+          style={themeStyle}
+        >
           {children}
         </div>
         {externalPortalContainer !== undefined || isSSR
@@ -104,6 +118,9 @@ export function ThemeProvider({
           : createPortal(
               <div
                 ref={setInternalPortalContainer}
+                lang={props.lang ?? locale}
+                dir={props.dir ?? direction}
+                data-m3-motion={reducedMotion ? 'reduced' : 'full'}
                 data-m3-theme=""
                 data-m3-theme-portal=""
                 data-theme={mode}

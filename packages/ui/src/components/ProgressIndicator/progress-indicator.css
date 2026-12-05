@@ -65,15 +65,14 @@
 
 .progress-indicator--standard .progress-indicator__active:not(.progress-indicator__circular-indeterminate-active),
 .progress-indicator--standard .progress-indicator__track {
-  transition:
-    stroke-dasharray var(--_progress-determinate-duration)
+  transition: var(--m3-motion-transition, stroke-dasharray var(--_progress-determinate-duration)
       var(--_progress-determinate-easing),
     stroke-dashoffset var(--_progress-determinate-duration)
-      var(--_progress-determinate-easing);
+      var(--_progress-determinate-easing));
 }
 
 .progress-indicator--linear .progress-indicator__wave-path {
-  animation: m3-progress-wave-phase var(--_progress-wave-duration) linear infinite;
+  animation: var(--m3-motion-animation, m3-progress-wave-phase var(--_progress-wave-duration) linear infinite);
   transform-box: fill-box;
 }
 
@@ -125,41 +124,40 @@
 }
 
 .progress-indicator__linear-bar--primary {
-  animation: m3-progress-primary-translate linear infinite
-    var(--_progress-linear-indeterminate-duration);
+  animation: var(--m3-motion-animation, m3-progress-primary-translate linear infinite
+    var(--_progress-linear-indeterminate-duration));
   inset-inline-start: -145.167%;
 }
 
 .progress-indicator__linear-bar--primary
   > .progress-indicator__linear-bar-inner {
-  animation: m3-progress-primary-scale linear infinite
-    var(--_progress-linear-indeterminate-duration);
+  animation: var(--m3-motion-animation, m3-progress-primary-scale linear infinite
+    var(--_progress-linear-indeterminate-duration));
 }
 
 .progress-indicator__linear-bar--secondary {
-  animation: m3-progress-secondary-translate linear infinite
-    var(--_progress-linear-indeterminate-duration);
+  animation: var(--m3-motion-animation, m3-progress-secondary-translate linear infinite
+    var(--_progress-linear-indeterminate-duration));
   inset-inline-start: -54.8889%;
 }
 
 .progress-indicator__linear-bar--secondary
   > .progress-indicator__linear-bar-inner {
-  animation: m3-progress-secondary-scale linear infinite
-    var(--_progress-linear-indeterminate-duration);
+  animation: var(--m3-motion-animation, m3-progress-secondary-scale linear infinite
+    var(--_progress-linear-indeterminate-duration));
 }
 
 .progress-indicator__linear-indeterminate--four-color
   .progress-indicator__linear-bar-inner {
-  animation-name: m3-progress-primary-scale, m3-progress-four-color-background;
-  animation-duration:
-    var(--_progress-linear-indeterminate-duration),
-    calc(var(--_progress-linear-indeterminate-duration) * 2);
+  animation-name: var(--m3-motion-animation, m3-progress-primary-scale, m3-progress-four-color-background);
+  animation-duration: var(--m3-motion-duration, var(--_progress-linear-indeterminate-duration),
+    calc(var(--_progress-linear-indeterminate-duration) * 2));
 }
 
 .progress-indicator__linear-indeterminate--four-color
   .progress-indicator__linear-bar--secondary
   > .progress-indicator__linear-bar-inner {
-  animation-name: m3-progress-secondary-scale, m3-progress-four-color-background;
+  animation-name: var(--m3-motion-animation, m3-progress-secondary-scale, m3-progress-four-color-background);
 }
 
 @keyframes m3-progress-primary-scale {
@@ -236,15 +234,15 @@
 .progress-indicator__buffer-active {
   background: var(--_progress-active-color);
   border-radius: var(--_progress-active-radius);
-  transition: transform var(--_progress-determinate-duration)
-    var(--_progress-determinate-easing);
+  transition: var(--m3-motion-transition, transform var(--_progress-determinate-duration)
+    var(--_progress-determinate-easing));
 }
 
 .progress-indicator__buffer-track {
   background: var(--_progress-track-color);
   border-radius: var(--_progress-track-radius);
-  transition: transform var(--_progress-determinate-duration)
-    var(--_progress-determinate-easing);
+  transition: var(--m3-motion-transition, transform var(--_progress-determinate-duration)
+    var(--_progress-determinate-easing));
 }
 
 .progress-indicator__buffer-dots {
@@ -272,32 +270,31 @@
 }
 
 .progress-indicator__circular-global-rotation {
-  animation: m3-progress-circular-global var(--_progress-circular-duration) linear infinite;
+  animation: var(--m3-motion-animation, m3-progress-circular-global var(--_progress-circular-duration) linear infinite);
 }
 
 .progress-indicator__circular-additional-rotation {
-  animation: m3-progress-circular-additional var(--_progress-circular-duration) linear infinite;
+  animation: var(--m3-motion-animation, m3-progress-circular-additional var(--_progress-circular-duration) linear infinite);
 }
 
 .progress-indicator__circular-indeterminate-track {
-  animation: m3-progress-circular-track var(--_progress-circular-duration)
-    var(--_progress-easing-standard) infinite;
+  animation: var(--m3-motion-animation, m3-progress-circular-track var(--_progress-circular-duration)
+    var(--_progress-easing-standard) infinite);
   stroke-dasharray: var(--_progress-circular-track-dash-min);
   stroke-dashoffset: var(--_progress-circular-track-offset-min);
 }
 
 .progress-indicator__circular-indeterminate-active {
-  animation: m3-progress-circular-sweep var(--_progress-circular-duration)
-    var(--_progress-easing-standard) infinite;
+  animation: var(--m3-motion-animation, m3-progress-circular-sweep var(--_progress-circular-duration)
+    var(--_progress-easing-standard) infinite);
   stroke-dasharray: 10 90;
 }
 
 .progress-indicator__circular-indeterminate--four-color
   .progress-indicator__circular-indeterminate-active {
-  animation-name: m3-progress-circular-sweep, m3-progress-four-color-stroke;
-  animation-duration:
-    var(--_progress-circular-duration),
-    var(--_progress-circular-four-color-duration);
+  animation-name: var(--m3-motion-animation, m3-progress-circular-sweep, m3-progress-four-color-stroke);
+  animation-duration: var(--m3-motion-duration, var(--_progress-circular-duration),
+    var(--_progress-circular-four-color-duration));
   animation-timing-function: var(--_progress-easing-standard), linear;
 }
 
@@ -376,11 +373,11 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .progress-indicator *,
-  .progress-indicator__wave-path {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition: none !important;
-  }
+/* The indeterminate status remains visible when its clock is disabled. */
+.progress-indicator[data-reduced-motion] .progress-indicator__linear-bar--primary {
+  inset-inline-start: 25%;
+  inline-size: 50%;
+}
+.progress-indicator[data-reduced-motion] .progress-indicator__linear-bar--secondary {
+  display: none;
 }

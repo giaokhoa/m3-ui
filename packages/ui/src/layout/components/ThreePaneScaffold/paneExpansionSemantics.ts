@@ -1,3 +1,4 @@
+import { defaultMessages } from '../../../provider/messages';
 import type {
   PaneExpansionAnchor,
   PaneExpansionState,
@@ -16,13 +17,7 @@ export interface PaneExpansionHandleAriaStrings {
  * Applications can override any formatter through ThreePaneScaffold.
  */
 export const defaultPaneExpansionHandleAriaStrings: PaneExpansionHandleAriaStrings =
-  Object.freeze({
-    proportionAnchor: (percent: number) => `${percent} percent`,
-    startOffsetAnchor: (offset: number) => `${offset} DPs from start`,
-    endOffsetAnchor: (offset: number) => `${offset} DPs from end`,
-    currentSplit: (anchorDescription: string) => `Current pane split, ${anchorDescription}`,
-    changeSplit: (anchorDescription: string) => `Change pane split to ${anchorDescription}`,
-  });
+  Object.freeze(defaultMessages.paneExpansion);
 
 const ComposeIntMax = 2147483647;
 const ComposeIntMin = -2147483648;

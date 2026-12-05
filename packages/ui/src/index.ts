@@ -811,6 +811,24 @@ export {
 export type {
   AnimatedPaneProps,
 } from './layout/components/ThreePaneScaffold/AnimatedPane';
+export type {
+  UIMessageOverrides,
+  UIMessages,
+} from './provider/messages';
+export {
+  useUI,
+} from './provider/UIContext';
+export type {
+  MotionPolicy,
+  UIDirection,
+  UIPreferences,
+} from './provider/UIContext';
+export {
+  UIProvider,
+} from './provider/UIProvider';
+export type {
+  UIProviderProps,
+} from './provider/UIProvider';
 export {
   useTheme,
 } from './theme/ThemeContext';

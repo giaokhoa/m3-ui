@@ -1,3 +1,4 @@
+import { useUI } from '../../provider/UIContext';
 import clsx from 'clsx';
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import { type ButtonProps as AriaButtonProps } from 'react-aria-components';
@@ -48,9 +49,12 @@ export function NavigationRail({
   className,
   style,
   children,
-  'aria-label': ariaLabel = 'Primary navigation',
+  'aria-label': ariaLabelProp,
   ...props
 }: NavigationRailProps) {
+  const { messages } = useUI();
+  const ariaLabel = ariaLabelProp ?? messages.navigation.primary;
+
   const navigationStyle = {
     ...getNavigationRailStyle({ containerColor, contentColor }),
     ...style,

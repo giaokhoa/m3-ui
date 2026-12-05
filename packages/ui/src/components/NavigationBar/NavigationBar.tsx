@@ -1,3 +1,4 @@
+import { useUI } from '../../provider/UIContext';
 import clsx from 'clsx';
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import {
@@ -49,9 +50,12 @@ export function NavigationBar({
   className,
   style,
   children,
-  'aria-label': ariaLabel = 'Primary navigation',
+  'aria-label': ariaLabelProp,
   ...props
 }: NavigationBarProps) {
+  const { messages } = useUI();
+  const ariaLabel = ariaLabelProp ?? messages.navigation.primary;
+
   const navigationStyle = {
     ...getNavigationBarStyle({ containerColor, contentColor }),
     ...style,

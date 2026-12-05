@@ -1,3 +1,4 @@
+import { useUI } from '../../provider/UIContext';
 import clsx from 'clsx';
 import { Children, type CSSProperties, type HTMLAttributes, type ReactNode } from 'react';
 import {
@@ -52,9 +53,12 @@ export function ShortNavigationBar({
   className,
   style,
   children,
-  'aria-label': ariaLabel = 'Primary navigation',
+  'aria-label': ariaLabelProp,
   ...props
 }: ShortNavigationBarProps) {
+  const { messages } = useUI();
+  const ariaLabel = ariaLabelProp ?? messages.navigation.primary;
+
   const count = Children.count(children);
   const navigationStyle = {
     ...getShortNavigationBarStyle({ containerColor, contentColor }),

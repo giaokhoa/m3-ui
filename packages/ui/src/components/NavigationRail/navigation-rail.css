@@ -83,11 +83,10 @@
   block-size: var(--_navigation-rail-indicator-height);
   border-radius: var(--_navigation-rail-indicator-radius);
   transform: translateX(-50%);
-  transition:
-    inset-block-start var(--_navigation-rail-indicator-size-duration)
+  transition: var(--m3-motion-transition, inset-block-start var(--_navigation-rail-indicator-size-duration)
       var(--_navigation-rail-indicator-size-easing),
     block-size var(--_navigation-rail-indicator-size-duration)
-      var(--_navigation-rail-indicator-size-easing);
+      var(--_navigation-rail-indicator-size-easing));
   --ripple-color: var(--_ripple-color);
 }
 
@@ -100,9 +99,8 @@
   opacity: 0;
   transform: scaleX(0);
   transition-property: transform, opacity;
-  transition-duration:
-    var(--_navigation-rail-indicator-size-duration),
-    var(--_navigation-rail-indicator-opacity-duration);
+  transition-duration: var(--m3-motion-duration, var(--_navigation-rail-indicator-size-duration),
+    var(--_navigation-rail-indicator-opacity-duration));
   transition-timing-function:
     var(--_navigation-rail-indicator-size-easing),
     var(--_navigation-rail-indicator-opacity-easing);
@@ -127,8 +125,8 @@
   block-size: var(--_navigation-rail-icon-size);
   color: var(--_navigation-rail-icon-color);
   opacity: var(--_navigation-rail-content-opacity);
-  transition: color var(--_navigation-rail-indicator-opacity-duration)
-    var(--_navigation-rail-indicator-opacity-easing);
+  transition: var(--m3-motion-transition, color var(--_navigation-rail-indicator-opacity-duration)
+    var(--_navigation-rail-indicator-opacity-easing));
 }
 
 .navigation-rail-item__icon > svg {
@@ -158,7 +156,7 @@
   white-space: nowrap;
   transform: translateX(-50%);
   transition-property: color, opacity;
-  transition-duration: var(--_navigation-rail-indicator-opacity-duration);
+  transition-duration: var(--m3-motion-duration, var(--_navigation-rail-indicator-opacity-duration));
   transition-timing-function: var(--_navigation-rail-indicator-opacity-easing);
 }
 
@@ -175,13 +173,4 @@
 
 .navigation-rail-item[data-label-hidden] .navigation-rail-item__indicator-ripple {
   inset-block-start: var(--_navigation-rail-indicator-centered-top);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .navigation-rail-item__indicator-ripple,
-  .navigation-rail-item__indicator,
-  .navigation-rail-item__icon,
-  .navigation-rail-item__label {
-    transition-duration: 0ms;
-  }
 }

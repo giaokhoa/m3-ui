@@ -48,24 +48,21 @@
   opacity: 0;
   transform: scaleX(0.6);
   transition-property: opacity, transform;
-  transition-duration:
-    var(--_fab-menu-item-effects-duration),
-    var(--_fab-menu-item-spatial-duration);
+  transition-duration: var(--m3-motion-duration, var(--_fab-menu-item-effects-duration),
+    var(--_fab-menu-item-spatial-duration));
   transition-timing-function:
     var(--_fab-menu-item-effects-easing),
     var(--_fab-menu-item-spatial-easing);
-  transition-delay:
-    var(--_fab-menu-close-delay),
-    var(--_fab-menu-close-delay);
+  transition-delay: var(--m3-motion-delay, var(--_fab-menu-close-delay),
+    var(--_fab-menu-close-delay));
   pointer-events: none;
 }
 
 .fab-menu[data-expanded] .fab-menu__item-slot {
   opacity: 1;
   transform: scaleX(1);
-  transition-delay:
-    var(--_fab-menu-open-delay),
-    var(--_fab-menu-open-delay);
+  transition-delay: var(--m3-motion-delay, var(--_fab-menu-open-delay),
+    var(--_fab-menu-open-delay));
   pointer-events: auto;
 }
 
@@ -132,17 +129,15 @@
 }
 
 .fab-menu-toggle .fab__visual {
-  transition:
-    inline-size var(--_fab-toggle-spatial-duration) var(--_fab-toggle-spatial-easing),
+  transition: var(--m3-motion-transition, inline-size var(--_fab-toggle-spatial-duration) var(--_fab-toggle-spatial-easing),
     block-size var(--_fab-toggle-spatial-duration) var(--_fab-toggle-spatial-easing),
-    border-radius var(--_fab-toggle-spatial-duration) var(--_fab-toggle-spatial-easing);
+    border-radius var(--_fab-toggle-spatial-duration) var(--_fab-toggle-spatial-easing));
 }
 
 .fab-menu-toggle .fab__surface {
-  transition:
-    background-color var(--_fab-toggle-effects-duration) var(--_fab-toggle-effects-easing),
+  transition: var(--m3-motion-transition, background-color var(--_fab-toggle-effects-duration) var(--_fab-toggle-effects-easing),
     color var(--_fab-toggle-effects-duration) var(--_fab-toggle-effects-easing),
-    border-radius var(--_fab-toggle-spatial-duration) var(--_fab-toggle-spatial-easing);
+    border-radius var(--_fab-toggle-spatial-duration) var(--_fab-toggle-spatial-easing));
 }
 
 .fab-menu-toggle__icon-stack,
@@ -156,9 +151,8 @@
 }
 
 .fab-menu-toggle__icon {
-  transition:
-    opacity var(--_fab-toggle-effects-duration) var(--_fab-toggle-effects-easing),
-    transform var(--_fab-toggle-spatial-duration) var(--_fab-toggle-spatial-easing);
+  transition: var(--m3-motion-transition, opacity var(--_fab-toggle-effects-duration) var(--_fab-toggle-effects-easing),
+    transform var(--_fab-toggle-spatial-duration) var(--_fab-toggle-spatial-easing));
 }
 
 .fab-menu-toggle__icon--checked {
@@ -180,14 +174,4 @@
 
 .fab-menu-toggle[data-checked] .fab-menu-toggle__icon--unchecked:not(:has(+ .fab-menu-toggle__icon--checked)) {
   transform: rotate(45deg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fab-menu__item-slot,
-  .fab-menu-toggle .fab__visual,
-  .fab-menu-toggle .fab__surface,
-  .fab-menu-toggle__icon {
-    transition-duration: 0s !important;
-    transition-delay: 0s !important;
-  }
 }

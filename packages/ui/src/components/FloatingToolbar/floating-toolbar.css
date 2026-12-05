@@ -4,9 +4,8 @@
   align-items: center;
   gap: var(--_floating-toolbar-fab-gap);
   max-inline-size: 100%;
-  transition:
-    transform var(--_floating-toolbar-snap-duration) var(--_floating-toolbar-snap-easing),
-    gap var(--_floating-toolbar-motion-duration) var(--_floating-toolbar-motion-easing);
+  transition: var(--m3-motion-transition, transform var(--_floating-toolbar-snap-duration) var(--_floating-toolbar-snap-easing),
+    gap var(--_floating-toolbar-motion-duration) var(--_floating-toolbar-motion-easing));
   will-change: transform;
 }
 
@@ -35,7 +34,7 @@
 }
 
 .floating-toolbar__surface-shell > .elevation {
-  transition: box-shadow var(--_floating-toolbar-motion-duration) var(--_floating-toolbar-motion-easing);
+  transition: var(--m3-motion-transition, box-shadow var(--_floating-toolbar-motion-duration) var(--_floating-toolbar-motion-easing));
 }
 
 .floating-toolbar__surface {
@@ -49,11 +48,10 @@
   border-radius: inherit;
   background: var(--_floating-toolbar-container-color);
   color: var(--_floating-toolbar-content-color);
-  transition:
-    max-inline-size var(--_floating-toolbar-motion-duration) var(--_floating-toolbar-motion-easing),
+  transition: var(--m3-motion-transition, max-inline-size var(--_floating-toolbar-motion-duration) var(--_floating-toolbar-motion-easing),
     max-block-size var(--_floating-toolbar-motion-duration) var(--_floating-toolbar-motion-easing),
     opacity var(--_floating-toolbar-motion-duration) var(--_floating-toolbar-motion-easing),
-    padding var(--_floating-toolbar-motion-duration) var(--_floating-toolbar-motion-easing);
+    padding var(--_floating-toolbar-motion-duration) var(--_floating-toolbar-motion-easing));
 }
 
 .floating-toolbar[data-orientation='vertical'] .floating-toolbar__surface {
@@ -79,10 +77,9 @@
   opacity: 1;
   overflow: hidden;
   visibility: visible;
-  transition:
-    max-inline-size var(--_floating-toolbar-motion-duration) var(--_floating-toolbar-motion-easing),
+  transition: var(--m3-motion-transition, max-inline-size var(--_floating-toolbar-motion-duration) var(--_floating-toolbar-motion-easing),
     max-block-size var(--_floating-toolbar-motion-duration) var(--_floating-toolbar-motion-easing),
-    opacity var(--_floating-toolbar-motion-duration) var(--_floating-toolbar-motion-easing);
+    opacity var(--_floating-toolbar-motion-duration) var(--_floating-toolbar-motion-easing));
 }
 
 .floating-toolbar[data-orientation='horizontal']:not([data-expanded]) .floating-toolbar__conditional {
@@ -117,10 +114,9 @@
   inline-size: var(--_floating-toolbar-fab-size);
   block-size: var(--_floating-toolbar-fab-size);
   flex: 0 0 var(--_floating-toolbar-fab-size);
-  transition:
-    inline-size var(--_floating-toolbar-motion-duration) var(--_floating-toolbar-motion-easing),
+  transition: var(--m3-motion-transition, inline-size var(--_floating-toolbar-motion-duration) var(--_floating-toolbar-motion-easing),
     block-size var(--_floating-toolbar-motion-duration) var(--_floating-toolbar-motion-easing),
-    flex-basis var(--_floating-toolbar-motion-duration) var(--_floating-toolbar-motion-easing);
+    flex-basis var(--_floating-toolbar-motion-duration) var(--_floating-toolbar-motion-easing));
 }
 
 .floating-toolbar__fab > * {
@@ -137,14 +133,4 @@
 .floating-toolbar__fab > .fab .fab__visual {
   inline-size: 100%;
   block-size: 100%;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .floating-toolbar,
-  .floating-toolbar__surface,
-  .floating-toolbar__surface-shell > .elevation,
-  .floating-toolbar__conditional,
-  .floating-toolbar__fab {
-    transition-duration: 0s !important;
-  }
 }

@@ -9,7 +9,7 @@
   background: var(--_wide-navigation-rail-container-color);
   color: var(--_wide-navigation-rail-content-color);
   transition-property: inline-size, min-inline-size;
-  transition-duration: var(--_wide-navigation-rail-spatial-duration);
+  transition-duration: var(--m3-motion-duration, var(--_wide-navigation-rail-spatial-duration));
   transition-timing-function: var(--_wide-navigation-rail-spatial-easing);
 }
 
@@ -46,8 +46,8 @@
   inline-size: 100%;
   min-block-size: 0;
   gap: var(--_wide-navigation-rail-collapsed-item-space);
-  transition: gap var(--_wide-navigation-rail-spatial-duration)
-    var(--_wide-navigation-rail-spatial-easing);
+  transition: var(--m3-motion-transition, gap var(--_wide-navigation-rail-spatial-duration)
+    var(--_wide-navigation-rail-spatial-easing));
 }
 
 .wide-navigation-rail[data-expanded] .wide-navigation-rail__items {
@@ -87,7 +87,7 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition-property: inline-size, block-size, min-block-size;
-  transition-duration: var(--_wide-navigation-rail-spatial-duration);
+  transition-duration: var(--m3-motion-duration, var(--_wide-navigation-rail-spatial-duration));
   transition-timing-function: var(--_wide-navigation-rail-spatial-easing);
 }
 
@@ -152,7 +152,7 @@
   block-size: var(--_wide-navigation-rail-indicator-height);
   border-radius: 9999px;
   transition-property: inline-size, block-size;
-  transition-duration: var(--_wide-navigation-rail-spatial-duration);
+  transition-duration: var(--m3-motion-duration, var(--_wide-navigation-rail-spatial-duration));
   transition-timing-function: var(--_wide-navigation-rail-spatial-easing);
   --ripple-color: var(--_ripple-color);
 }
@@ -174,9 +174,8 @@
   opacity: 0;
   transform: scaleX(0);
   transition-property: transform, opacity;
-  transition-duration:
-    var(--_wide-navigation-rail-spatial-duration),
-    var(--_wide-navigation-rail-effects-duration);
+  transition-duration: var(--m3-motion-duration, var(--_wide-navigation-rail-spatial-duration),
+    var(--_wide-navigation-rail-effects-duration));
   transition-timing-function:
     var(--_wide-navigation-rail-spatial-easing),
     var(--_wide-navigation-rail-effects-easing);
@@ -208,10 +207,9 @@
   color: var(--_wide-navigation-rail-icon-color);
   opacity: var(--_wide-navigation-rail-content-opacity);
   transition-property: inset-block-start, color, opacity;
-  transition-duration:
-    var(--_wide-navigation-rail-spatial-duration),
+  transition-duration: var(--m3-motion-duration, var(--_wide-navigation-rail-spatial-duration),
     var(--_wide-navigation-rail-effects-duration),
-    var(--_wide-navigation-rail-effects-duration);
+    var(--_wide-navigation-rail-effects-duration));
   transition-timing-function:
     var(--_wide-navigation-rail-spatial-easing),
     var(--_wide-navigation-rail-effects-easing),
@@ -253,7 +251,7 @@
   white-space: nowrap;
   transform: translateX(-50%);
   transition-property: color, opacity;
-  transition-duration: var(--_wide-navigation-rail-effects-duration);
+  transition-duration: var(--m3-motion-duration, var(--_wide-navigation-rail-effects-duration));
   transition-timing-function: var(--_wide-navigation-rail-effects-easing);
 }
 
@@ -267,16 +265,4 @@
     var(--_wide-navigation-rail-expanded-max-width) - 104px
   );
   transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .wide-navigation-rail,
-  .wide-navigation-rail__items,
-  .wide-navigation-rail-item,
-  .wide-navigation-rail-item__indicator-ripple,
-  .wide-navigation-rail-item__indicator,
-  .wide-navigation-rail-item__icon,
-  .wide-navigation-rail-item__label {
-    transition-duration: 0ms;
-  }
 }

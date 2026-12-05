@@ -37,12 +37,6 @@
     0
   );
   transition-property: transform;
-  transition-duration: var(--motion-spring-default-spatial-duration, 500ms);
+  transition-duration: var(--m3-motion-duration, var(--motion-spring-default-spatial-duration, 500ms));
   transition-timing-function: var(--motion-spring-default-spatial-easing, ease);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bottom-sheet-scaffold__snackbar-host {
-    transition: none;
-  }
 }

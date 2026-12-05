@@ -50,7 +50,7 @@
   border: var(--_radio-stroke-width) solid currentColor;
   border-radius: 50%;
   color: var(--_radio-unselected-color);
-  transition: color var(--_radio-color-duration) var(--_radio-color-easing);
+  transition: var(--m3-motion-transition, color var(--_radio-color-duration) var(--_radio-color-easing));
 }
 
 .radio-button[data-selected] .radio-button__control {
@@ -63,7 +63,7 @@
   border-radius: 50%;
   background: currentColor;
   transform: scale(0);
-  transition: transform var(--_radio-dot-duration) var(--_radio-dot-easing);
+  transition: var(--m3-motion-transition, transform var(--_radio-dot-duration) var(--_radio-dot-easing));
 }
 
 .radio-button[data-selected] .radio-button__dot {
@@ -139,13 +139,6 @@
 .radio-group[data-invalid]:has(.radio-group__error)
   .radio-group__description {
   display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .radio-button__control,
-  .radio-button__dot {
-    transition: none;
-  }
 }
 
 @media (forced-colors: active) {

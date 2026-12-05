@@ -1,3 +1,4 @@
+import { useUI } from '../../provider/UIContext';
 import '@m3-ui/tokens/button-group.css';
 import '@m3-ui/tokens/elevation.css';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type HTMLAttributes, type Key, type ReactNode, type RefObject } from 'react';
@@ -37,7 +38,9 @@ function Action({ item, size, ...events }: { item: ButtonGroupActionItem; size: 
 }
 
 function Measure({ items, size, rowRef, overflowRef }: { items: readonly ButtonGroupActionItem[]; size: ButtonGroupSize; rowRef: RefObject<HTMLDivElement | null>; overflowRef: RefObject<HTMLSpanElement | null> }) {
-  return <div aria-hidden="true" className="button-group__measure" ref={rowRef}>{items.map(i => <span className="button-group__measure-item" key={i.id}><Action item={i} size={size}/></span>)}<span className="button-group__measure-overflow" ref={overflowRef}><FilledIconButton aria-label="More options" size={size}><MoreIcon/></FilledIconButton></span></div>;
+  const { messages } = useUI();
+
+  return <div aria-hidden="true" className="button-group__measure" ref={rowRef}>{items.map(i => <span className="button-group__measure-item" key={i.id}><Action item={i} size={size}/></span>)}<span className="button-group__measure-overflow" ref={overflowRef}><FilledIconButton aria-label={messages.common.moreOptions} size={size}><MoreIcon/></FilledIconButton></span></div>;
 }
 
 function Overflow({ items, label, size, triggerRef }: { items: readonly ButtonGroupActionItem[]; label: string; size: ButtonGroupSize; triggerRef: RefObject<HTMLSpanElement | null> }) {
@@ -69,7 +72,10 @@ function Overflow({ items, label, size, triggerRef }: { items: readonly ButtonGr
   );
 }
 
-function Standard({ items, size='small', expandedRatio=defaultButtonGroupExpandedRatio, overflowLabel='More options', className, style, ...props }: StandardButtonGroupProps) {
+function Standard({ items, size='small', expandedRatio=defaultButtonGroupExpandedRatio, overflowLabel:overflowLabelProp, className, style, ...props }: StandardButtonGroupProps) {
+  const { messages } = useUI();
+  const overflowLabel = overflowLabelProp ?? messages.common.moreOptions;
+
   const root=useRef<HTMLDivElement>(null), measure=useRef<HTMLDivElement>(null), overflowMeasure=useRef<HTMLSpanElement>(null), overflowTrigger=useRef<HTMLSpanElement>(null);
   const [metrics,setMetrics]=useState<Array<{width:number;start:number;end:number}>>([]), [visible,setVisible]=useState(items.length), [pressed,setPressed]=useState<Key|null>(null); const focused=useRef<Key|null>(null), focusOverflow=useRef(false);
   const recalc=useCallback(()=>{ if(!root.current||!measure.current)return; const els=[...measure.current.querySelectorAll<HTMLElement>('.button-group__measure-item')]; if(els.length!==items.length)return; const next=els.map(el=>{const b=el.querySelector<HTMLElement>('.button');const c=b?getComputedStyle(b):null;return{width:el.getBoundingClientRect().width,start:Number.parseFloat(c?.paddingInlineStart??'0')||0,end:Number.parseFloat(c?.paddingInlineEnd??'0')||0};}); const gap=Number.parseFloat(getComputedStyle(root.current).columnGap)||0; const count=visiblePrefixCount(next.map(m=>m.width),root.current.getBoundingClientRect().width,gap,overflowMeasure.current?.getBoundingClientRect().width??0); const fi=focused.current==null?-1:items.findIndex(i=>i.id===focused.current); if(fi>=count&&count<items.length)focusOverflow.current=true; setMetrics(next);setVisible(count);},[items]);

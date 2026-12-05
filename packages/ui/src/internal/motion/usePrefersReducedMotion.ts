@@ -1,4 +1,6 @@
-import { useSyncExternalStore } from 'react';
+import '../../provider/motion.css';
+import { useContext, useSyncExternalStore } from 'react';
+import { UIContext } from '../../provider/UIContext';
 
 const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
 const subscribers = new Set<() => void>();
@@ -35,5 +37,7 @@ function getSnapshot(): boolean {
 }
 
 export function usePrefersReducedMotion(): boolean {
-  return useSyncExternalStore(subscribe, getSnapshot, () => true);
+  const { motion } = useContext(UIContext);
+  const systemReduced = useSyncExternalStore(subscribe, getSnapshot, () => true);
+  return motion === 'auto' ? systemReduced : motion === 'reduced';
 }

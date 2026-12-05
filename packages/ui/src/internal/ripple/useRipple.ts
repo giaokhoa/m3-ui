@@ -4,6 +4,7 @@ import {
 } from '@m3-ui/tokens';
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { msNumber } from '../tokenValues';
+import { usePrefersReducedMotion } from '../motion/usePrefersReducedMotion';
 import { getRippleWaveGeometry } from './geometry';
 import type { RippleOrigin, RipplePressEvent, RippleWave } from './types';
 
@@ -65,6 +66,7 @@ export function useRipple({
   origin = 'press',
   radius,
 }: UseRippleOptions = {}): RippleController {
+  const reducedMotion = usePrefersReducedMotion();
   const containerRef = useRef<HTMLSpanElement>(null);
   const [waves, setWaves] = useState<RippleWave[]>([]);
   const nextId = useRef(0);
@@ -91,9 +93,9 @@ export function useRipple({
       schedule(() => {
         setWaves((current) => current.filter((wave) => wave.id !== id));
         startedAt.current.delete(id);
-      }, fadeOutDurationMs);
+      }, reducedMotion ? 0 : fadeOutDurationMs);
     },
-    [schedule],
+    [schedule, reducedMotion],
   );
 
   const onPressStart = useCallback(
@@ -124,9 +126,9 @@ export function useRipple({
 
     activeWaveId.current = null;
     const now = Date.now();
-    const remaining = getRippleReleaseDelay(startedAt.current.get(id) ?? now, now);
+    const remaining = reducedMotion ? 0 : getRippleReleaseDelay(startedAt.current.get(id) ?? now, now);
     schedule(() => releaseWave(id), remaining);
-  }, [releaseWave, schedule]);
+  }, [releaseWave, schedule, reducedMotion]);
 
   useEffect(
     () => () => {

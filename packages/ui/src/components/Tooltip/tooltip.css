@@ -61,9 +61,8 @@
   line-height: var(--_plain-tooltip-line-height);
   pointer-events: none;
   transition-property: opacity, scale;
-  transition-duration:
-    var(--_plain-tooltip-opacity-duration),
-    var(--_plain-tooltip-scale-duration);
+  transition-duration: var(--m3-motion-duration, var(--_plain-tooltip-opacity-duration),
+    var(--_plain-tooltip-scale-duration));
   transition-timing-function:
     var(--_plain-tooltip-opacity-easing),
     var(--_plain-tooltip-scale-easing);
@@ -78,9 +77,8 @@
   background: var(--_rich-tooltip-container-color);
   color: var(--_rich-tooltip-content-color);
   transition-property: opacity, scale;
-  transition-duration:
-    var(--_rich-tooltip-opacity-duration),
-    var(--_rich-tooltip-scale-duration);
+  transition-duration: var(--m3-motion-duration, var(--_rich-tooltip-opacity-duration),
+    var(--_rich-tooltip-scale-duration));
   transition-timing-function:
     var(--_rich-tooltip-opacity-easing),
     var(--_rich-tooltip-scale-easing);
@@ -136,27 +134,12 @@
 
 .plain-tooltip[data-entering],
 .plain-tooltip[data-exiting] {
-  opacity: 0;
-  scale: var(--_plain-tooltip-hidden-scale);
+  opacity: var(--m3-motion-tooltip-opacity, 0);
+  scale: var(--m3-motion-tooltip-scale, var(--_plain-tooltip-hidden-scale));
 }
 
 .rich-tooltip[data-entering],
 .rich-tooltip[data-exiting] {
-  opacity: 0;
-  scale: var(--_rich-tooltip-hidden-scale);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .plain-tooltip,
-  .rich-tooltip {
-    transition: none;
-  }
-
-  .plain-tooltip[data-entering],
-  .plain-tooltip[data-exiting],
-  .rich-tooltip[data-entering],
-  .rich-tooltip[data-exiting] {
-    opacity: 1;
-    scale: 1;
-  }
+  opacity: var(--m3-motion-tooltip-opacity, 0);
+  scale: var(--m3-motion-tooltip-scale, var(--_rich-tooltip-hidden-scale));
 }

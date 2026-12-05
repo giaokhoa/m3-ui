@@ -22,7 +22,7 @@
 
 .bottom-sheet[data-ready]:not([data-dragging]) {
   transition-property: transform;
-  transition-duration: var(--_bottom-sheet-settle-duration);
+  transition-duration: var(--m3-motion-duration, var(--_bottom-sheet-settle-duration));
   transition-timing-function: var(--_bottom-sheet-settle-easing);
 }
 
@@ -31,7 +31,7 @@
 }
 
 .bottom-sheet[data-ready][data-state='hidden']:not([data-dragging]) {
-  transition-duration: var(--_bottom-sheet-hide-duration);
+  transition-duration: var(--m3-motion-duration, var(--_bottom-sheet-hide-duration));
   transition-timing-function: var(--_bottom-sheet-hide-easing);
 }
 
@@ -104,7 +104,7 @@
   opacity: calc(var(--_scrim-container-opacity) * var(--_scrim-alpha, 1));
   pointer-events: none;
   transition-property: opacity;
-  transition-duration: var(--_modal-bottom-sheet-scrim-duration);
+  transition-duration: var(--m3-motion-duration, var(--_modal-bottom-sheet-scrim-duration));
   transition-timing-function: var(--_modal-bottom-sheet-scrim-easing);
 }
 
@@ -119,15 +119,6 @@
 
 .modal-bottom-sheet-dialog > .bottom-sheet:not([data-state='hidden']) {
   pointer-events: auto;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bottom-sheet,
-  .bottom-sheet[data-ready]:not([data-dragging]),
-  .bottom-sheet[data-ready][data-state='hidden']:not([data-dragging]),
-  .modal-bottom-sheet-overlay::before {
-    transition: none;
-  }
 }
 
 @media (forced-colors: active) {

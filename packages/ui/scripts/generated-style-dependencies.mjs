@@ -1,6 +1,7 @@
 import { listCssAdapterNames } from '../../tokens/style-dictionary/adapter-registry.mjs';
 
 const themeFoundationCss = '../tokens/dist/generated/theme.css';
+const motionFoundationCss = 'src/provider/motion.css';
 const generatedAdapterNames = new Set(listCssAdapterNames());
 
 // Structural dependencies come from the runtime source graph; this layer only
@@ -16,7 +17,7 @@ function generatedAdapterFor(source) {
 }
 
 export function expandStyleSources(sources) {
-  const expanded = [themeFoundationCss];
+  const expanded = [themeFoundationCss, motionFoundationCss];
   const add = (source) => {
     const generatedAdapter = generatedAdapterFor(source);
     if (generatedAdapter && !expanded.includes(generatedAdapter)) {

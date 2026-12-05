@@ -44,10 +44,9 @@
   inline-size: var(--_switch-unchecked-thumb-size);
   block-size: var(--_switch-unchecked-thumb-size);
   transform: translateY(-50%);
-  transition:
-    inset-inline-start var(--_switch-geometry-duration) var(--_switch-geometry-easing),
+  transition: var(--m3-motion-transition, inset-inline-start var(--_switch-geometry-duration) var(--_switch-geometry-easing),
     inline-size var(--_switch-geometry-duration) var(--_switch-geometry-easing),
-    block-size var(--_switch-geometry-duration) var(--_switch-geometry-easing);
+    block-size var(--_switch-geometry-duration) var(--_switch-geometry-easing));
 }
 
 .switch__state-layer {
@@ -165,12 +164,6 @@
 
 .switch[data-readonly] {
   cursor: default;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .switch__thumb-shell {
-    transition: none;
-  }
 }
 
 @media (forced-colors: active) {

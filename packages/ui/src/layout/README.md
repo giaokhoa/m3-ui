@@ -135,3 +135,7 @@ Transition history belongs to the last committed DOM frame. Rendering derives a 
 The major adaptive pane-layout, preferred-size, pane-margin, motion, predictive-back, `AnimatedPane` visual, pane-state-retention, pane-expansion persistence/semantics/settling/handle-target, pane-boundary semantics and levitated resize semantics contracts are now represented. Further work should be driven by concrete parity gaps found by upstream audits, browser contracts or application integration rather than by mechanically translating more Compose runtime primitives.
 
 Generic `Box`/`Row`/`Column` wrappers remain deferred until they demonstrate semantic/API value beyond native CSS Flexbox/Grid.
+
+## Application locale and motion
+
+The lightweight [UIProvider](../provider/README.md) supplies pane titles, resize action/state formatters and motion policy. Explicit scaffold label/formatter props win over provider messages. `auto` respects reduced motion; `full` retains the pinned interpolation. Measurement and motion-selection functions remain pure Material contracts. Runtime reduction is applied by the renderer, including the default transition driver's completion behavior.

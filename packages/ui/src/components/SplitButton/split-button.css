@@ -132,9 +132,3 @@
     var(--_split-button-inner-pressed-corner)
     var(--_split-button-outer-corner);
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .split-button__button {
-    transition: none !important;
-  }
-}

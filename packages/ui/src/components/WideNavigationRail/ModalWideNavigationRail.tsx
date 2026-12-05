@@ -1,3 +1,5 @@
+import { usePrefersReducedMotion } from '../../internal/motion/usePrefersReducedMotion';
+import { useUI } from '../../provider/UIContext';
 import clsx from 'clsx';
 import {
   useEffect,
@@ -110,9 +112,14 @@ export function ModalWideNavigationRail({
   className,
   style,
   children,
-  'aria-label': ariaLabel = 'Primary navigation',
+  'aria-label': ariaLabelProp,
   ...props
 }: ModalWideNavigationRailProps) {
+  const reducedMotion = usePrefersReducedMotion();
+
+  const { messages } = useUI();
+  const ariaLabel = ariaLabelProp ?? messages.navigation.primary;
+
   // The active collection moves between in-layout and modal hosts. Keep its
   // uncontrolled selection here so expanding/collapsing does not reset it.
   const [uncontrolledSelectedKey, setUncontrolledSelectedKey] =
@@ -197,7 +204,6 @@ export function ModalWideNavigationRail({
     setDragOffset(null);
     if (!overlayMounted) return;
 
-    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const motionDuration = hideOnCollapse
       ? modalWideNavigationRailRuntime.motion.slide.duration
       : modalWideNavigationRailRuntime.motion.expandWidth.duration;
@@ -214,7 +220,7 @@ export function ModalWideNavigationRail({
       }
     }, delay);
     return clearCloseTimer;
-  }, [expanded, hideOnCollapse, overlayMounted, railState]);
+  }, [expanded, hideOnCollapse, overlayMounted, railState, reducedMotion]);
 
   useEffect(() => {
     modalRailState.snapTo(

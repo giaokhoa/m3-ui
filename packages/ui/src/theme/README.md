@@ -144,3 +144,7 @@ Visual behavior of theme-sensitive components is additionally covered through St
 - Repository overview and commands: root `README.md`
 
 For agent implementation work, root `AGENTS.md` selects the required Material parity/compiler skills.
+
+## Application UI scope
+
+Locale, library messages and motion policy are owned by the separate lightweight `UIProvider`. Place it outside ThemeProvider so the theme's owned body portal mirrors its `lang`, `dir` and resolved motion CSS variables. ThemeProvider does not compute or override those preferences. A nested UI scope that owns overlays should contain its own ThemeProvider; external portal hosts remain caller-owned. See [UI preferences](../provider/README.md).

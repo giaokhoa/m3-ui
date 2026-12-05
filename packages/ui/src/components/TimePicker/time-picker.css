@@ -38,8 +38,8 @@
 .time-input[data-variant="vibrant"] .time-picker__period{border-radius:var(--_tp-vibrant-period-shape);background:var(--surface-container-lowest)}
 .time-input[data-variant="vibrant"] .time-picker__period-button[data-selected]{background:var(--primary-container);color:var(--on-primary-container)}
 [dir="rtl"] .time-picker__selectors,[dir="rtl"] .time-input{direction:rtl}
-@media (prefers-reduced-motion:no-preference){.time-picker__track{transition:transform var(--_tp-spatial-duration) var(--_tp-spatial-easing),inline-size var(--_tp-spatial-duration) var(--_tp-spatial-easing)}.time-picker__dial-label,.time-picker__time-selector,.time-picker__period-button{transition:background-color var(--_tp-effects-duration) var(--_tp-effects-easing),color var(--_tp-effects-duration) var(--_tp-effects-easing)}}
-@media (prefers-reduced-motion:reduce){.time-picker__track,.time-picker__dial-label,.time-picker__time-selector,.time-picker__period-button{transition:none}}
+.time-picker__track{transition: var(--m3-motion-transition, transform var(--_tp-spatial-duration) var(--_tp-spatial-easing),inline-size var(--_tp-spatial-duration) var(--_tp-spatial-easing))}.time-picker__dial-label,.time-picker__time-selector,.time-picker__period-button{transition: var(--m3-motion-transition, background-color var(--_tp-effects-duration) var(--_tp-effects-easing),color var(--_tp-effects-duration) var(--_tp-effects-easing))}
+
 /* Current expressive time fields use the same geometry across dial, input, and scroll modes. */
 .time-picker[data-variant="vibrant"] .time-picker__selectors{gap:0;grid-template-columns:auto auto auto auto}
 .time-picker[data-variant="vibrant"] .time-picker__time-selector{inline-size:var(--_tp-vibrant-time-field-width);block-size:var(--_tp-vibrant-time-field-height)}

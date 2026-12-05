@@ -32,6 +32,10 @@
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
+    "./provider": {
+      "types": "./dist/provider/index.d.ts",
+      "import": "./dist/entries/provider.js"
+    },
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"

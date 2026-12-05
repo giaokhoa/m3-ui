@@ -1,5 +1,14 @@
 {
   "title": "Foundations",
   "defaultOpen": true,
-  "pages": ["index", "color", "typography", "shape", "motion", "elevation", "theming"]
+  "pages": [
+    "index",
+    "color",
+    "typography",
+    "shape",
+    "motion",
+    "elevation",
+    "theming",
+    "ui-provider"
+  ]
 }
