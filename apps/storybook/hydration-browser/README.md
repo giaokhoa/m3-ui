@@ -1,6 +1,6 @@
 # Public hydration contracts
 
-These fixtures server-render the built `@m3-ui/ui` package with React DOM, then hydrate the same tree in Chromium. Theme fixtures cover retaining server content, portal ownership, nested theme scopes and cleanup. Layout fixtures cover seeking through both a legacy progress store and a structural transition adapter, then abandoning a concurrent resize after the scaffold renders but before its Suspense boundary can commit. The visible pane/handle frame and input state must survive unchanged. Tests use the shared browser runtime guard and public component interfaces.
+These fixtures server-render the built `@m3-ui/ui` package with React DOM, then hydrate the same tree in Chromium. Theme fixtures cover retaining server content, portal ownership, nested theme scopes and cleanup. Layout fixtures cover seeking through both a legacy progress store and a structural transition adapter, then abandoning a concurrent resize after the scaffold renders but before its Suspense boundary can commit. The visible pane/handle frame and input state must survive unchanged. Live locale fixtures also switch inherited direction at a fixed size, preserving native/CSS direction overrides and retained inputs without resize or scroll events. Tests use the shared browser runtime guard and public component interfaces.
 
 Build the UI and its token dependency first, then run:
 
