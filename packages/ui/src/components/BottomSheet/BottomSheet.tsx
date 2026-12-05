@@ -191,7 +191,7 @@ export function BottomSheet({
 
   const internalState = useSheetState();
   const sheetState = state ?? internalState;
-  useSyncExternalStore(
+  const sheetRevision = useSyncExternalStore(
     sheetState.subscribe,
     sheetState.getSnapshot,
     sheetState.getSnapshot,
@@ -256,7 +256,7 @@ export function BottomSheet({
       observer.observe(sheet.offsetParent);
     }
     return () => observer.disconnect();
-  }, [partialExpandedHeight, sheetState]);
+  }, [partialExpandedHeight, sheetState, sheetRevision]);
 
   const beginDrag = (event: ReactPointerEvent<HTMLButtonElement>) => {
     if (

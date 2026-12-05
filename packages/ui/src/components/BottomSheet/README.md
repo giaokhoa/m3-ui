@@ -20,6 +20,18 @@ That host choice is a web implementation detail, not a Material API contract. A 
 
 `@m3-ui/tokens/elevation.css` owns immutable shadow geometry/opacities, shared elevation CSS applies the generated recipe, and `ThemeProvider` owns the concrete `--shadow` role.
 
+## Partial anchors and reconciliation
+
+The default `PartiallyExpanded` anchor exposes half the measured sheet height, capped at half the containing viewport height. A 200px sheet in an 800px container therefore exposes 100px and retains `PartiallyExpanded`; its expanded anchor exposes all 200px. Zero-height content has neither a partial nor an expanded anchor.
+
+This follows AndroidX [02b1dbcaeba872cf5c0f92b5e8eac799c3733431](https://github.com/androidx/androidx/commit/02b1dbcaeba872cf5c0f92b5e8eac799c3733431), included in the reviewed `b31421bc22fc24b2f987f9858e397c2d426ee1b8` source. The source change applies to the current deterministic `enabledValues` contract; the web API does not emulate deprecated Kotlin factories.
+
+`partialExpandedHeight` remains an explicit visible-height override, clamped to the measured sheet and viewport. `BottomSheetScaffold` supplies its configured peek height through this prop, including its 56px default. If an explicit peek reaches the full sheet height, measuring or releasing an unmoved drag preserves the selected state. Drag settling advances between distinct positions.
+
+Reconciliation retains a state while its anchor exists. If an anchor disappears, it chooses an enabled available fallback through `confirmValueChange`; an empty sheet can settle to `Hidden` when allowed. A persistent sheet with no available anchor retains its requested state until it has geometry again. State changes remeasure current DOM geometry, so an imperative open cannot revive a missing empty-content anchor, and a simultaneous content/open update uses the new size.
+
+See [the December 2026 behavior review](../../../../../docs/research/material-2026-12-05/bottom-sheet.md) for worked examples and regression evidence.
+
 ## Runtime and color ownership
 
 `getBottomSheetElevationLevel()` currently selects the standard/modal semantic level. `getBottomSheetStyle()` owns surface/handle/shape/motion projection and remains independent of shadow serialization.
