@@ -3,6 +3,10 @@ import clsx from 'clsx';
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react';
 import {
   Link as AriaLink,
+  composeRenderProps,
+  type ButtonRenderProps,
+  type LinkRenderProps,
+  type RenderProps,
   type LinkProps as AriaLinkProps,
   type ButtonProps as AriaButtonProps,
 } from 'react-aria-components';
@@ -15,6 +19,7 @@ import { Ripple, useRipple } from '../../internal/ripple';
 import {
   getNavigationBarItemStyle,
   getNavigationBarStyle,
+  type NavigationBarItemInteractionState,
   type NavigationBarItemStyleOptions,
   type NavigationBarStyleOptions,
 } from './NavigationBar.defaults';
@@ -88,6 +93,71 @@ export function NavigationBar({
   );
 }
 
+type NavigationBarItemVisualProps<State> = NavigationBarItemStyleOptions &
+  Pick<RenderProps<State>, 'className' | 'style'> &
+  Pick<NavigationBarItemProps, 'icon' | 'label'> & {
+    selected: boolean;
+  };
+
+function useNavigationBarItemVisuals<
+  State extends NavigationBarItemInteractionState,
+>({
+  selected,
+  icon,
+  label,
+  className,
+  style,
+  ...options
+}: NavigationBarItemVisualProps<State>) {
+  const ripple = useRipple({ origin: 'center' });
+
+  return {
+    ripple,
+    className: composeRenderProps(className, (userClassName) =>
+      userClassName
+        ? `navigation-bar-item ${userClassName}`
+        : 'navigation-bar-item',
+    ),
+    style: composeRenderProps(style, (userStyle, renderProps) => ({
+      ...getNavigationBarItemStyle(
+        selected,
+        {
+          isHovered: renderProps.isHovered,
+          isPressed: renderProps.isPressed,
+          isFocusVisible: renderProps.isFocusVisible,
+          isDisabled: renderProps.isDisabled,
+        },
+        options,
+      ),
+      ...userStyle,
+    })),
+    children: (renderProps: State) => (
+      <span className="navigation-bar-item__layout">
+        <span className="navigation-bar-item__indicator-ripple">
+          <span className="navigation-bar-item__indicator" />
+          <Ripple
+            controller={ripple}
+            focusRingRadius="var(--_navigation-bar-indicator-radius)"
+            state={{
+              isFocusVisible: renderProps.isFocusVisible,
+              isHovered: renderProps.isHovered,
+            }}
+          />
+          <span
+            aria-hidden={label !== undefined ? true : undefined}
+            className="navigation-bar-item__icon"
+          >
+            {icon}
+          </span>
+        </span>
+        {label !== undefined ? (
+          <span className="navigation-bar-item__label">{label}</span>
+        ) : null}
+      </span>
+    ),
+  };
+}
+
 export function NavigationBarItem({
   selected = false,
   icon,
@@ -106,7 +176,18 @@ export function NavigationBarItem({
   isDisabled,
   ...props
 }: NavigationBarItemProps) {
-  const ripple = useRipple({ origin: 'center' });
+  const { ripple, ...visualProps } = useNavigationBarItemVisuals<ButtonRenderProps>({
+    selected,
+    icon,
+    label,
+    selectedIconColor,
+    selectedLabelColor,
+    indicatorColor,
+    unselectedIconColor,
+    unselectedLabelColor,
+    className,
+    style,
+  });
   const ripplePressProps = ripple.getPressProps({ onPressStart, onPressEnd });
 
   return (
@@ -117,62 +198,8 @@ export function NavigationBarItem({
       hideUnselectedLabel={!alwaysShowLabel}
       selected={selected}
       render={render}
-      className={(renderProps) => {
-        const userClassName =
-          typeof className === 'function' ? className(renderProps) : className;
-        return userClassName
-          ? `navigation-bar-item ${userClassName}`
-          : 'navigation-bar-item';
-      }}
-      style={(renderProps) => {
-        const userStyle =
-          typeof style === 'function' ? style(renderProps) : style;
-        return {
-          ...getNavigationBarItemStyle(
-            selected,
-            {
-              isHovered: renderProps.isHovered,
-              isPressed: renderProps.isPressed,
-              isFocusVisible: renderProps.isFocusVisible,
-              isDisabled: renderProps.isDisabled,
-            },
-            {
-              selectedIconColor,
-              selectedLabelColor,
-              indicatorColor,
-              unselectedIconColor,
-              unselectedLabelColor,
-            },
-          ),
-          ...userStyle,
-        };
-      }}
-    >
-      {(renderProps) => (
-        <span className="navigation-bar-item__layout">
-          <span className="navigation-bar-item__indicator-ripple">
-            <span className="navigation-bar-item__indicator" />
-            <Ripple
-              controller={ripple}
-              focusRingRadius="var(--_navigation-bar-indicator-radius)"
-              state={{
-                isFocusVisible: renderProps.isFocusVisible,
-                isHovered: renderProps.isHovered,
-              }}
-            />
-            <span
-              aria-hidden={label !== undefined ? true : undefined}
-              className="navigation-bar-item__icon"
-            >
-              {icon}
-            </span>
-          </span>
-          {label !== undefined ? (
-            <span className="navigation-bar-item__label">{label}</span>
-          ) : null}
-        </span>
-      )}
-    </NavigationItemHost>
+      {...visualProps}
+    />
   );
 }
 
@@ -203,7 +230,18 @@ export function NavigationBarLink({
   isDisabled,
   ...props
 }: NavigationBarLinkProps) {
-  const ripple = useRipple({ origin: 'center' });
+  const { ripple, ...visualProps } = useNavigationBarItemVisuals<LinkRenderProps>({
+    selected,
+    icon,
+    label,
+    selectedIconColor,
+    selectedLabelColor,
+    indicatorColor,
+    unselectedIconColor,
+    unselectedLabelColor,
+    className,
+    style,
+  });
   const ripplePressProps = ripple.getPressProps({ onPressStart, onPressEnd });
 
   return (
@@ -215,61 +253,7 @@ export function NavigationBarLink({
       aria-current={selected ? 'page' : undefined}
       data-selected={selected || undefined}
       render={render}
-      className={(renderProps) => {
-        const userClassName =
-          typeof className === 'function' ? className(renderProps) : className;
-        return userClassName
-          ? `navigation-bar-item ${userClassName}`
-          : 'navigation-bar-item';
-      }}
-      style={(renderProps) => {
-        const userStyle =
-          typeof style === 'function' ? style(renderProps) : style;
-        return {
-          ...getNavigationBarItemStyle(
-            selected,
-            {
-              isHovered: renderProps.isHovered,
-              isPressed: renderProps.isPressed,
-              isFocusVisible: renderProps.isFocusVisible,
-              isDisabled: renderProps.isDisabled,
-            },
-            {
-              selectedIconColor,
-              selectedLabelColor,
-              indicatorColor,
-              unselectedIconColor,
-              unselectedLabelColor,
-            },
-          ),
-          ...userStyle,
-        };
-      }}
-    >
-      {(renderProps) => (
-        <span className="navigation-bar-item__layout">
-          <span className="navigation-bar-item__indicator-ripple">
-            <span className="navigation-bar-item__indicator" />
-            <Ripple
-              controller={ripple}
-              focusRingRadius="var(--_navigation-bar-indicator-radius)"
-              state={{
-                isFocusVisible: renderProps.isFocusVisible,
-                isHovered: renderProps.isHovered,
-              }}
-            />
-            <span
-              aria-hidden={label !== undefined ? true : undefined}
-              className="navigation-bar-item__icon"
-            >
-              {icon}
-            </span>
-          </span>
-          {label !== undefined ? (
-            <span className="navigation-bar-item__label">{label}</span>
-          ) : null}
-        </span>
-      )}
-    </AriaLink>
+      {...visualProps}
+    />
   );
 }
